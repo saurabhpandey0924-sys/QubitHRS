@@ -64,40 +64,51 @@
       }
     }
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
-      // Simple validation
-      if (!nameInput.value.trim() || !emailInput.value.trim() || !messageInput.value.trim()) {
+      const payload = {
+        name: nameInput ? nameInput.value.trim() : '',
+        email: emailInput ? emailInput.value.trim() : '',
+        phone: phoneInput ? phoneInput.value.trim() : '',
+        timeline: timelineSelect ? timelineSelect.value : '',
+        service: serviceSelect ? serviceSelect.value : '',
+        message: messageInput ? messageInput.value.trim() : ''
+      };
+
+      if (!payload.name || !payload.email || !payload.message) {
         showToast('Please fill out all required fields.', 'error');
         return;
       }
 
-      // Email format validation
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(emailInput.value.trim())) {
+      if (!emailRegex.test(payload.email)) {
         showToast('Please enter a valid email address.', 'error');
         return;
       }
 
-      // Show loading state
       const originalText = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite;">
-          <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
-          <path d="M12 2a10 10 0 0 1 10 10"/>
-        </svg>
-        <span>Sending Inquiry...</span>
-      `;
+      submitBtn.innerHTML = '<span>Sending Inquiry...</span>';
 
-      // Simulate sending inquiry (2s)
-      setTimeout(() => {
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.ok) {
+          throw new Error(result.error || 'Unable to send inquiry right now.');
+        }
+        showToast(`Inquiry received (${result.id}). Our solutions team will respond within 4-6 hours.`, 'success');
+        form.reset();
+      } catch (err) {
+        showToast(err.message || 'Unable to send inquiry. Please email qubithrs@gmail.com.', 'error');
+      } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
-        showToast('Thank you. Your inquiry has been received. Our solutions team will respond within 4-6 hours.', 'success');
-        form.reset();
-      }, 1500);
+      }
     });
   }
 
@@ -133,9 +144,10 @@
     `;
 
     toast.innerHTML = `
-      <span>${isSuccess ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'}</span>
-      <span>${message}</span>
+      <span>${isSuccess ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'}</span>
+      <span class="toast-msg"></span>
     `;
+    toast.querySelector('.toast-msg').textContent = message;
 
     // Trigger animation
     requestAnimationFrame(() => {
