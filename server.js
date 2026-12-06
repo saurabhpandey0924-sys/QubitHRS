@@ -8,6 +8,12 @@ const ROOT_DIR = path.resolve(__dirname);
 const DATA_DIR = path.resolve(process.env.QUBITHRS_DATA_DIR || path.join(ROOT_DIR, 'data'));
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.jsonl');
 const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
+const LEAD_WEBHOOK_URL = process.env.LEAD_WEBHOOK_URL || '';
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://qubithrs.com,https://saurabhpandey0924-sys.github.io')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 const MAX_BODY_BYTES = 16 * 1024;
 const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX_REQUESTS = 8;
@@ -45,8 +51,29 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function getCorsOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return null;
+  if (ALLOWED_ORIGINS.includes(origin)) return origin;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return origin;
+  return null;
+}
+
+function applyCorsHeaders(req, res) {
+  const allowedOrigin = getCorsOrigin(req);
+  if (allowedOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Vary', 'Origin');
+  }
+}
+
 function sendJson(res, status, payload) {
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-cache, no-store, must-revalidate'
+  });
   res.end(JSON.stringify(payload));
 }
 
@@ -59,7 +86,6 @@ function getClientIp(req) {
 
 function isRateLimited(ip) {
   const now = Date.now();
-  // Prune expired windows to prevent unbounded memory growth
   if (rateBucket.size > 500) {
     for (const [key, val] of rateBucket.entries()) {
       if (now > val.resetAt) rateBucket.delete(key);
@@ -72,6 +98,17 @@ function isRateLimited(ip) {
   }
   entry.count += 1;
   return entry.count > RATE_MAX_REQUESTS;
+}
+
+function notifyWebhook(record) {
+  if (!LEAD_WEBHOOK_URL || typeof fetch !== 'function') return;
+  fetch(LEAD_WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(record)
+  }).catch((err) => {
+    console.error('Lead webhook notification failed:', err.message);
+  });
 }
 
 function handleContactPost(req, res) {
@@ -139,6 +176,7 @@ function handleContactPost(req, res) {
     try {
       fs.mkdirSync(DATA_DIR, { recursive: true });
       fs.appendFileSync(INQUIRIES_FILE, JSON.stringify(record) + '\n', 'utf8');
+      notifyWebhook(record);
       sendJson(res, 201, { ok: true, id: record.id });
     } catch (err) {
       console.error('Failed to persist inquiry:', err);
@@ -152,9 +190,18 @@ function isWithinRoot(targetPath) {
   return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
 }
 
+function getCacheControlForExt(ext) {
+  if (ext === '.html' || ext === '.txt' || ext === '.xml') {
+    return 'no-cache, no-store, must-revalidate';
+  }
+  if (ext === '.css' || ext === '.js') {
+    return 'public, max-age=86400';
+  }
+  return 'public, max-age=604800';
+}
+
 function createServer(port) {
   const server = http.createServer((req, res) => {
-    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -166,6 +213,15 @@ function createServer(port) {
       res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('400 Bad Request');
       return;
+    }
+
+    if (reqUrl.pathname.startsWith('/api/')) {
+      applyCorsHeaders(req, res);
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204);
+        res.end();
+        return;
+      }
     }
 
     if (reqUrl.pathname === '/api/health' && req.method === 'GET') {
@@ -234,7 +290,10 @@ function createServer(port) {
           }
         }
 
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.writeHead(404, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-cache, no-store, must-revalidate'
+        });
         res.end(`<!DOCTYPE html>
 <html lang="en">
   <head><meta charset="UTF-8"><title>404 Not Found</title></head>
@@ -254,28 +313,47 @@ function createServer(port) {
   function serveFile(targetPath, stats, req, res) {
     const ext = path.extname(targetPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const cacheControl = getCacheControlForExt(ext);
     const totalSize = stats.size;
     const rangeHeader = req.headers.range;
 
     if (rangeHeader && totalSize > 0) {
       const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader);
-      if (!match) {
+      if (!match || (!match[1] && !match[2])) {
         res.writeHead(416, { 'Content-Range': `bytes */${totalSize}` });
         res.end();
         return;
       }
-      const start = match[1] ? parseInt(match[1], 10) : 0;
-      const end = match[2] ? Math.min(parseInt(match[2], 10), totalSize - 1) : totalSize - 1;
+
+      let start;
+      let end;
+      if (!match[1]) {
+        // Suffix byte range: bytes=-500 -> last 500 bytes
+        const suffixLen = parseInt(match[2], 10);
+        if (!Number.isFinite(suffixLen) || suffixLen <= 0) {
+          res.writeHead(416, { 'Content-Range': `bytes */${totalSize}` });
+          res.end();
+          return;
+        }
+        start = Math.max(0, totalSize - suffixLen);
+        end = totalSize - 1;
+      } else {
+        start = parseInt(match[1], 10);
+        end = match[2] ? Math.min(parseInt(match[2], 10), totalSize - 1) : totalSize - 1;
+      }
+
       if (start >= totalSize || end < start) {
         res.writeHead(416, { 'Content-Range': `bytes */${totalSize}` });
         res.end();
         return;
       }
+
       res.writeHead(206, {
         'Content-Range': `bytes ${start}-${end}/${totalSize}`,
         'Accept-Ranges': 'bytes',
         'Content-Length': end - start + 1,
-        'Content-Type': contentType
+        'Content-Type': contentType,
+        'Cache-Control': cacheControl
       });
       if (req.method === 'HEAD') {
         res.end();
@@ -288,7 +366,8 @@ function createServer(port) {
     res.writeHead(200, {
       'Content-Type': contentType,
       'Content-Length': totalSize,
-      'Accept-Ranges': 'bytes'
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': cacheControl
     });
     if (req.method === 'HEAD') {
       res.end();

@@ -60,7 +60,7 @@
         messageInput.value = `Hi QUBITHRS, our team is interested in exploring a custom technology solution and architecture for the ${indName} vertical.`;
       }
       if (serviceSelect) {
-        serviceSelect.value = 'Custom SaaS & Cloud Architecture';
+        serviceSelect.value = industryParam === 'saas' ? 'Cloud & DevOps Engineering' : 'Software & Custom Web Development';
       }
     }
 
@@ -115,7 +115,7 @@
         if (!res.ok || !result.ok) {
           throw new Error(result.error || 'Unable to send inquiry right now.');
         }
-        showToast(`Inquiry received (${result.id}). Our solutions team will respond within 4-6 hours.`, 'success');
+        showToast(`Inquiry received (${result.id}). Our solutions team will respond within 24 hours.`, 'success');
         form.reset();
       } catch (err) {
         if (!window.QUBITHRS_CONTACT_ENDPOINT && err instanceof TypeError) {

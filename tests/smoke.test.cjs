@@ -8,14 +8,10 @@ const { spawn, execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 
 function checkJsSyntax() {
-  const jsFiles = [
-    'server.js',
-    'scripts/data.js',
-    'scripts/main.js',
-    'scripts/contact.js',
-    'scripts/modal.js',
-    'scripts/service-detail-clean.js'
-  ];
+  const scriptFiles = fs.readdirSync(path.join(ROOT, 'scripts'))
+    .filter((f) => f.endsWith('.js'))
+    .map((f) => path.join('scripts', f));
+  const jsFiles = ['server.js', ...scriptFiles];
   for (const rel of jsFiles) {
     execFileSync(process.execPath, ['-c', path.join(ROOT, rel)], { stdio: 'pipe' });
   }
@@ -37,13 +33,23 @@ function checkCssBrackets() {
 }
 
 function checkHtmlAndAssets() {
-  const pages = ['index.html', 'about.html', 'industries.html', 'portfolio.html', 'service-detail.html', 'contact.html'];
+  const pages = [
+    'index.html',
+    'about.html',
+    'industries.html',
+    'portfolio.html',
+    'service-detail.html',
+    'contact.html',
+    'privacy.html',
+    'terms.html'
+  ];
   for (const p of pages) {
     const html = fs.readFileSync(path.join(ROOT, p), 'utf8');
+    assert.ok(html.includes('rel="canonical"'), `Missing canonical link in ${p}`);
     const refs = [
       ...[...html.matchAll(/<script[^>]+src=["']([^"'?]+)/g)].map(m => m[1]),
       ...[...html.matchAll(/<link[^>]+href=["']([^"'?]+)/g)].map(m => m[1]).filter(x => !x.startsWith('http')),
-      ...[...html.matchAll(/href=["']([^"'#?]+)/g)].map(m => m[1]).filter(x => x.endsWith('.html')),
+      ...[...html.matchAll(/href=["']([^"'#?]+)/g)].map(m => m[1]).filter(x => !x.startsWith('http') && x.endsWith('.html')),
       ...[...html.matchAll(/src=["']([^"'?]+)/g)].map(m => m[1]).filter(x => !x.startsWith('http'))
     ];
     for (const ref of refs) {
@@ -56,7 +62,7 @@ function checkHtmlAndAssets() {
   for (const img of dataImages) {
     assert.ok(fs.existsSync(path.join(ROOT, img)), `Missing image "${img}" referenced in scripts/data.js`);
   }
-  console.log('[PASS] All HTML links, scripts, media, and data.js assets exist on disk');
+  console.log('[PASS] All 8 HTML pages, canonicals, links, scripts, media, and data.js assets verified');
 }
 
 function req(port, method, reqPath, body, extraHeaders = {}) {
@@ -68,11 +74,15 @@ function req(port, method, reqPath, body, extraHeaders = {}) {
     const r = http.request({ hostname: '127.0.0.1', port, path: reqPath, method, headers }, (res) => {
       const chunks = [];
       res.on('data', (c) => chunks.push(c));
-      res.on('end', () => resolve({
-        status: res.statusCode,
-        headers: res.headers,
-        body: Buffer.concat(chunks).toString('utf8')
-      }));
+      res.on('end', () => {
+        const raw = Buffer.concat(chunks);
+        resolve({
+          status: res.statusCode,
+          headers: res.headers,
+          raw,
+          body: raw.toString('utf8')
+        });
+      });
     });
     r.on('error', reject);
     if (body) r.write(body);
@@ -119,18 +129,38 @@ async function checkLiveServer() {
   const { srv, port } = await startIsolatedServer(tempDataDir);
 
   try {
-    for (const p of ['/index.html', '/about.html', '/industries.html', '/portfolio.html', '/service-detail.html', '/contact.html', '/api/health']) {
+    for (const p of [
+      '/index.html',
+      '/about.html',
+      '/industries.html',
+      '/portfolio.html',
+      '/service-detail.html',
+      '/contact.html',
+      '/privacy.html',
+      '/terms.html',
+      '/api/health'
+    ]) {
       const res = await req(port, 'GET', p);
       assert.strictEqual(res.status, 200, `Expected 200 for ${p}, got ${res.status}`);
     }
 
+    // CORS preflight
+    const preflight = await req(port, 'OPTIONS', '/api/contact', null, { Origin: 'https://qubithrs.com' });
+    assert.strictEqual(preflight.status, 204, 'OPTIONS preflight should return 204');
+    assert.strictEqual(preflight.headers['access-control-allow-origin'], 'https://qubithrs.com');
+
+    // Oversized body (413)
+    const big = await req(port, 'POST', '/api/contact', JSON.stringify({ name: 'Big', email: 'a@b.com', message: 'x'.repeat(17000) }));
+    assert.strictEqual(big.status, 413, 'Payload > 16KB should return 413');
+
+    // Invalid email (400)
     const bad = await req(port, 'POST', '/api/contact', JSON.stringify({ name: 'Test', email: 'not-an-email', message: 'Hi' }));
     assert.strictEqual(bad.status, 400, 'Invalid email should return 400');
 
-    const ok = await req(port, 'POST', '/api/contact', JSON.stringify({ name: 'Smoke Test', email: 'smoke@example.com', service: 'software-web', message: 'Isolated test inquiry' }));
+    // Valid submission (201)
+    const ok = await req(port, 'POST', '/api/contact', JSON.stringify({ name: 'Smoke Test', email: 'smoke@example.com', service: 'Software & Custom Web Development', message: 'Isolated test inquiry' }));
     assert.strictEqual(ok.status, 201, `Valid contact POST should return 201, got ${ok.status}`);
 
-    // Verify inquiry was written to isolated tempDataDir, NOT repo data/
     const tempInquiries = fs.readFileSync(path.join(tempDataDir, 'inquiries.jsonl'), 'utf8');
     assert.ok(tempInquiries.includes('Isolated test inquiry'), 'Test inquiry should be stored in tempDataDir');
 
@@ -138,17 +168,45 @@ async function checkLiveServer() {
       assert.strictEqual(fs.readFileSync(prodDataFile, 'utf8'), prodDataBefore, 'Existing repo inquiries must never be modified or deleted');
     }
 
-    // Verify HTTP 206 byte-range video streaming
-    const rangeRes = await req(port, 'GET', '/assets/videos/hero-combined-enterprise.mp4', null, { Range: 'bytes=0-1023' });
-    assert.strictEqual(rangeRes.status, 206, `Expected 206 Partial Content for Range request, got ${rangeRes.status}`);
+    // Byte-range checks: prefix, open, and suffix
+    const videoPath = '/assets/videos/hero-combined-enterprise.mp4';
+    const videoSize = fs.statSync(path.join(ROOT, 'assets/videos/hero-combined-enterprise.mp4')).size;
 
+    const r1 = await req(port, 'GET', videoPath, null, { Range: 'bytes=0-1023' });
+    assert.strictEqual(r1.status, 206);
+    assert.strictEqual(r1.raw.length, 1024);
+
+    const r2 = await req(port, 'GET', videoPath, null, { Range: `bytes=${videoSize - 256}-` });
+    assert.strictEqual(r2.status, 206);
+    assert.strictEqual(r2.raw.length, 256);
+
+    const r3 = await req(port, 'GET', videoPath, null, { Range: 'bytes=-500' });
+    assert.strictEqual(r3.status, 206, 'Suffix range bytes=-500 should return 206');
+    assert.strictEqual(r3.raw.length, 500, 'Suffix range bytes=-500 must return last 500 bytes');
+    assert.strictEqual(r3.headers['content-range'], `bytes ${videoSize - 500}-${videoSize - 1}/${videoSize}`);
+
+    // Private dirs & dotfile checks
     const priv = await req(port, 'GET', '/data/inquiries.jsonl');
     assert.strictEqual(priv.status, 403, 'Private data/ directory must return 403');
+    const dot = await req(port, 'GET', '/.git/config');
+    assert.strictEqual(dot.status, 403, 'Dotfiles must return 403');
 
+    // Rate limit (9th request within 60s -> 429)
+    let hit429 = false;
+    for (let i = 0; i < 8; i++) {
+      const rr = await req(port, 'POST', '/api/contact', JSON.stringify({ name: 'Rate', email: 'r@example.com', message: 'Check' }));
+      if (rr.status === 429) {
+        hit429 = true;
+        break;
+      }
+    }
+    assert.ok(hit429, 'Rate limiter should return 429 after exceeding 8 req/min');
+
+    // 404 check
     const notFound = await req(port, 'GET', '/nonexistent-test-page');
-    assert.strictEqual(notFound.status, 404, 'Unknown path should return 404');
+    assert.strictEqual(notFound.status, 404);
 
-    console.log('[PASS] Isolated live server, 206 byte-range, contact API, and data-preservation checks passed');
+    console.log('[PASS] Isolated server, CORS preflight, 413/429/400/201, suffix/open 206 ranges, and 403/404 checks passed');
   } finally {
     srv.kill();
     fs.rmSync(tempDataDir, { recursive: true, force: true });
