@@ -271,7 +271,7 @@ const PORTFOLIO_DATA = {
       glowColor: "rgba(56, 189, 248, 0.35)",
       title: "Sub-Second Headless Commerce & Flash Sales",
       desc: "Ultra-fast headless architectures that skyrocket conversion rates, sync multi-warehouse inventory across marketplaces, and handle viral flash sales.",
-      image: "assets/images/ecommerce-bg.jpg",
+      image: "assets/images/project-ecommerce.jpg",
       metricsList: [
         { value: "3.4x", label: "Average GMV Lift" },
         { value: "0.8s", label: "Load Speed" },

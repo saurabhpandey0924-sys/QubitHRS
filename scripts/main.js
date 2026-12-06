@@ -1335,7 +1335,6 @@ function initScrollAnimations() {
 
     // 2. IntersectionObserver for active viewport slide video management (skip autoplay on reduced motion / save-data)
     if (!prefersReducedMotion && !saveDataEnabled && 'IntersectionObserver' in window) {
-    if ('IntersectionObserver' in window) {
       const videoObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           const vid = entry.target;
