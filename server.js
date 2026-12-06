@@ -9,6 +9,7 @@ const DATA_DIR = path.resolve(process.env.QUBITHRS_DATA_DIR || path.join(ROOT_DI
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.jsonl');
 const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
 const LEAD_WEBHOOK_URL = process.env.LEAD_WEBHOOK_URL || '';
+const INQUIRY_RETENTION_DAYS = Number(process.env.INQUIRY_RETENTION_DAYS || 730);
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://qubithrs.com,https://saurabhpandey0924-sys.github.io')
   .split(',')
   .map((s) => s.trim())
@@ -98,6 +99,29 @@ function isRateLimited(ip) {
   }
   entry.count += 1;
   return entry.count > RATE_MAX_REQUESTS;
+}
+
+function pruneExpiredInquiries() {
+  if (!Number.isFinite(INQUIRY_RETENTION_DAYS) || INQUIRY_RETENTION_DAYS <= 0) return;
+  if (!fs.existsSync(INQUIRIES_FILE)) return;
+  try {
+    const cutoffMs = Date.now() - INQUIRY_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+    const lines = fs.readFileSync(INQUIRIES_FILE, 'utf8').split('\n').filter(Boolean);
+    const kept = lines.filter((line) => {
+      try {
+        const rec = JSON.parse(line);
+        const ts = Date.parse(rec.createdAt);
+        return Number.isNaN(ts) || ts >= cutoffMs;
+      } catch {
+        return true;
+      }
+    });
+    if (kept.length !== lines.length) {
+      fs.writeFileSync(INQUIRIES_FILE, kept.length ? kept.join('\n') + '\n' : '', 'utf8');
+    }
+  } catch (err) {
+    console.error('Failed to prune expired inquiries:', err.message);
+  }
 }
 
 function notifyWebhook(record) {
@@ -398,6 +422,10 @@ function createServer(port) {
       console.error('Server error:', err);
     }
   });
+
+  pruneExpiredInquiries();
+  const retentionTimer = setInterval(pruneExpiredInquiries, 24 * 60 * 60 * 1000);
+  if (typeof retentionTimer.unref === 'function') retentionTimer.unref();
 
   server.listen(port, () => {
     const actualPort = server.address().port;
