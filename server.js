@@ -126,8 +126,14 @@ function handleContactPost(req, res) {
     body += chunk;
     if (Buffer.byteLength(body, 'utf8') > MAX_BODY_BYTES) {
       aborted = true;
-      sendJson(res, 413, { ok: false, error: 'Payload too large.' });
-      req.destroy();
+      body = '';
+      res.writeHead(413, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Connection': 'close'
+      });
+      res.end(JSON.stringify({ ok: false, error: 'Payload too large.' }));
+      req.resume();
     }
   });
 
@@ -205,6 +211,7 @@ function createServer(port) {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
     let reqUrl;
     try {
