@@ -8,10 +8,18 @@ Thumbs.db
 *.zip
 *.tar.gz
 
+# Dependencies, build output, and environment files
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+data/
+
 # Agent workspace data
 .agents/
 
 # Permanently banned images
 assets/images/project-saas.jpg
 project-saas.jpg
-data/

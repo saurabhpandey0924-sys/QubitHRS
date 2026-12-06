@@ -3,10 +3,11 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const DEFAULT_PORT = Number(process.env.PORT) || 3000;
+const DEFAULT_PORT = Number(process.env.PORT || 3000);
 const ROOT_DIR = path.resolve(__dirname);
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const DATA_DIR = path.resolve(process.env.QUBITHRS_DATA_DIR || path.join(ROOT_DIR, 'data'));
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.jsonl');
+const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
 const MAX_BODY_BYTES = 16 * 1024;
 const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX_REQUESTS = 8;
@@ -31,7 +32,8 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
   '.otf': 'font/otf',
-  '.txt': 'text/plain; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8'
 };
 
 function escapeHtml(str) {
@@ -48,20 +50,32 @@ function sendJson(res, status, payload) {
   res.end(JSON.stringify(payload));
 }
 
+function getClientIp(req) {
+  if (TRUST_PROXY && req.headers['x-forwarded-for']) {
+    return String(req.headers['x-forwarded-for']).split(',')[0].trim();
+  }
+  return req.socket.remoteAddress || 'unknown';
+}
+
 function isRateLimited(ip) {
   const now = Date.now();
-  const entry = rateBucket.get(ip) || { count: 0, resetAt: now + RATE_WINDOW_MS };
-  if (now > entry.resetAt) {
-    entry.count = 0;
-    entry.resetAt = now + RATE_WINDOW_MS;
+  // Prune expired windows to prevent unbounded memory growth
+  if (rateBucket.size > 500) {
+    for (const [key, val] of rateBucket.entries()) {
+      if (now > val.resetAt) rateBucket.delete(key);
+    }
+  }
+  const entry = rateBucket.get(ip);
+  if (!entry || now > entry.resetAt) {
+    rateBucket.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return false;
   }
   entry.count += 1;
-  rateBucket.set(ip, entry);
   return entry.count > RATE_MAX_REQUESTS;
 }
 
 function handleContactPost(req, res) {
-  const ip = req.socket.remoteAddress || 'unknown';
+  const ip = getClientIp(req);
   if (isRateLimited(ip)) {
     sendJson(res, 429, { ok: false, error: 'Too many requests. Please wait a minute and try again.' });
     return;
@@ -133,10 +147,17 @@ function handleContactPost(req, res) {
   });
 }
 
+function isWithinRoot(targetPath) {
+  const rel = path.relative(ROOT_DIR, targetPath);
+  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+}
+
 function createServer(port) {
   const server = http.createServer((req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
     let reqUrl;
     try {
@@ -178,12 +199,20 @@ function createServer(port) {
 
     const safeRel = path.normalize(decodedPath).replace(/^(\.\.[/\\])+/, '');
     const resolvedFile = path.resolve(ROOT_DIR, '.' + path.sep + safeRel);
+    const blockedDirs = [
+      DATA_DIR,
+      path.join(ROOT_DIR, 'data'),
+      path.join(ROOT_DIR, 'tests'),
+      path.join(ROOT_DIR, 'node_modules')
+    ];
+    const isBlockedDir = blockedDirs.some((dir) => {
+      const rel = path.relative(dir, resolvedFile);
+      return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+    });
+    const relFromRoot = path.relative(ROOT_DIR, resolvedFile);
+    const hasDotSegment = relFromRoot.split(path.sep).some((seg) => seg.startsWith('.'));
 
-    if (
-      (resolvedFile !== ROOT_DIR && !resolvedFile.startsWith(ROOT_DIR + path.sep)) ||
-      resolvedFile === DATA_DIR ||
-      resolvedFile.startsWith(DATA_DIR + path.sep)
-    ) {
+    if (!isWithinRoot(resolvedFile) || isBlockedDir || hasDotSegment) {
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('403 Forbidden');
       return;
@@ -193,14 +222,14 @@ function createServer(port) {
       if (err || !stats.isFile()) {
         const htmlFilePath = resolvedFile + '.html';
         if (fs.existsSync(htmlFilePath) && fs.statSync(htmlFilePath).isFile()) {
-          serveFile(htmlFilePath, res);
+          serveFile(htmlFilePath, fs.statSync(htmlFilePath), req, res);
           return;
         }
 
         if (stats && stats.isDirectory()) {
           const indexFilePath = path.join(resolvedFile, 'index.html');
           if (fs.existsSync(indexFilePath)) {
-            serveFile(indexFilePath, res);
+            serveFile(indexFilePath, fs.statSync(indexFilePath), req, res);
             return;
           }
         }
@@ -218,16 +247,54 @@ function createServer(port) {
         return;
       }
 
-      serveFile(resolvedFile, res);
+      serveFile(resolvedFile, stats, req, res);
     });
   });
 
-  function serveFile(targetPath, res) {
+  function serveFile(targetPath, stats, req, res) {
     const ext = path.extname(targetPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const totalSize = stats.size;
+    const rangeHeader = req.headers.range;
 
+    if (rangeHeader && totalSize > 0) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader);
+      if (!match) {
+        res.writeHead(416, { 'Content-Range': `bytes */${totalSize}` });
+        res.end();
+        return;
+      }
+      const start = match[1] ? parseInt(match[1], 10) : 0;
+      const end = match[2] ? Math.min(parseInt(match[2], 10), totalSize - 1) : totalSize - 1;
+      if (start >= totalSize || end < start) {
+        res.writeHead(416, { 'Content-Range': `bytes */${totalSize}` });
+        res.end();
+        return;
+      }
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${totalSize}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': end - start + 1,
+        'Content-Type': contentType
+      });
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
+      fs.createReadStream(targetPath, { start, end }).pipe(res);
+      return;
+    }
+
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Content-Length': totalSize,
+      'Accept-Ranges': 'bytes'
+    });
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
     const stream = fs.createReadStream(targetPath);
-    res.writeHead(200, { 'Content-Type': contentType });
     stream.pipe(res);
     stream.on('error', () => {
       if (!res.headersSent) {
@@ -238,7 +305,7 @@ function createServer(port) {
   }
 
   server.on('error', (err) => {
-    if (err.code === 'EADDRINUSE') {
+    if (err.code === 'EADDRINUSE' && port !== 0) {
       console.log(`Port ${port} is in use, trying port ${port + 1}...`);
       createServer(port + 1);
     } else {
@@ -247,10 +314,12 @@ function createServer(port) {
   });
 
   server.listen(port, () => {
+    const actualPort = server.address().port;
+    console.log(`LISTENING_PORT=${actualPort}`);
     console.log('\n==================================================');
     console.log('  QUBITHRS TECHNOLOGY SOLUTIONS Development Server');
     console.log('==================================================');
-    console.log(`  Local URL:   http://localhost:${port}`);
+    console.log(`  Local URL:   http://localhost:${actualPort}`);
     console.log('  Serving:     ' + ROOT_DIR);
     console.log('==================================================\n');
   });

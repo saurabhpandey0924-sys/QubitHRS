@@ -91,6 +91,15 @@
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span>Sending Inquiry...</span>';
 
+      const openMailtoFallback = () => {
+        const subject = encodeURIComponent(`[Project Inquiry] ${payload.service || 'General'} - ${payload.name}`);
+        const body = encodeURIComponent(
+          `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'N/A'}\nTimeline: ${payload.timeline || 'N/A'}\nService: ${payload.service || 'General'}\n\n${payload.message}`
+        );
+        window.location.href = `mailto:qubithrs@gmail.com?subject=${subject}&body=${body}`;
+        showToast('Opening your email client to send directly to qubithrs@gmail.com.', 'success');
+      };
+
       try {
         const endpoint = window.QUBITHRS_CONTACT_ENDPOINT || '/api/contact';
         const res = await fetch(endpoint, {
@@ -99,12 +108,7 @@
           body: JSON.stringify(payload)
         });
         if (res.status === 404 || res.status === 405) {
-          const subject = encodeURIComponent(`[Project Inquiry] ${payload.service || 'General'} - ${payload.name}`);
-          const body = encodeURIComponent(
-            `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'N/A'}\nTimeline: ${payload.timeline || 'N/A'}\nService: ${payload.service || 'General'}\n\n${payload.message}`
-          );
-          window.location.href = `mailto:qubithrs@gmail.com?subject=${subject}&body=${body}`;
-          showToast('Opening your email client to send directly to qubithrs@gmail.com.', 'success');
+          openMailtoFallback();
           return;
         }
         const result = await res.json().catch(() => ({}));
@@ -114,6 +118,10 @@
         showToast(`Inquiry received (${result.id}). Our solutions team will respond within 4-6 hours.`, 'success');
         form.reset();
       } catch (err) {
+        if (!window.QUBITHRS_CONTACT_ENDPOINT && err instanceof TypeError) {
+          openMailtoFallback();
+          return;
+        }
         showToast(err.message || 'Unable to send inquiry. Please email qubithrs@gmail.com.', 'error');
       } finally {
         submitBtn.disabled = false;

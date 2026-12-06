@@ -79,13 +79,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Clean up any legacy preview video storage keys
   try {
     localStorage.removeItem('qh_hero_video');
-  } catch (e) {}
+  } catch (e) { }
 
   const data = window.PORTFOLIO_DATA;
   if (!data) return;
 
   // 1. Navigation & Mobile Menu (Priority #1: Defensively initialized first so menu NEVER fails)
-  
+
   // Floating Chat Smooth Scroll on Contact Page
   const floatingChat = document.getElementById('floating-chat');
   if (floatingChat) {
@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (err) {
     console.error('Failed to init scroll animations:', err);
   }
-  
+
   // 12. Welcome Popup
   try {
     initWelcomePopup();
@@ -533,7 +533,7 @@ function renderServices(services) {
   checkServiceSlideHash();
 }
 
-window.openServiceSlide = function(serviceId) {
+window.openServiceSlide = function (serviceId) {
   const data = window.PORTFOLIO_DATA;
   if (!data || !data.services) return;
 
@@ -688,7 +688,7 @@ window.openServiceSlide = function(serviceId) {
   }
 };
 
-window.closeServiceSlide = function() {
+window.closeServiceSlide = function () {
   const gridContainer = document.getElementById('services-container');
   const slideWrapper = document.getElementById('service-slide-wrapper');
   currentOpenServiceId = null;
@@ -903,8 +903,8 @@ function renderProjects(projects, filter = 'all') {
   const container = document.getElementById('projects-container');
   if (!container) return;
 
-  const filtered = filter === 'all' 
-    ? projects 
+  const filtered = filter === 'all'
+    ? projects
     : projects.filter(p => p.category === filter);
 
   if (!filtered || filtered.length === 0) {
@@ -1296,7 +1296,7 @@ function initScrollAnimations() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('active');
-        
+
         // If it's a skill card or contains skill bars, animate width
         const bars = entry.target.querySelectorAll('.skill-bar-fill');
         bars.forEach(bar => {
@@ -1311,7 +1311,7 @@ function initScrollAnimations() {
   });
 
   reveals.forEach(el => observer.observe(el));
-  
+
   // Also observe skill columns directly
   document.querySelectorAll('.skills-column').forEach(el => observer.observe(el));
 
@@ -1333,65 +1333,65 @@ function initScrollAnimations() {
       }
     });
 
-    // 2. IntersectionObserver for active viewport slide video management (skip autoplay on reduced motion / save-data)
-    if (!prefersReducedMotion && !saveDataEnabled && 'IntersectionObserver' in window) {
-      const videoObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const vid = entry.target;
-          if (entry.isIntersecting) {
-            vid.muted = true;
-            vid.defaultMuted = true;
-            const playPromise = vid.play();
-            if (playPromise !== undefined) {
-              playPromise.catch(() => {});
+    // 2. Skip all playback triggers when reduced-motion or save-data is active
+    if (!prefersReducedMotion && !saveDataEnabled) {
+      if ('IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              vid.muted = true;
+              vid.defaultMuted = true;
+              const playPromise = vid.play();
+              if (playPromise !== undefined) {
+                playPromise.catch(() => { });
+              }
+            } else {
+              vid.pause();
             }
-          } else {
-            vid.pause();
-          }
+          });
+        }, { threshold: 0.1 });
+
+        slideVideos.forEach(vid => {
+          videoObserver.observe(vid);
         });
-      }, { threshold: 0.1 });
+      }
 
-      slideVideos.forEach(vid => {
-        videoObserver.observe(vid);
-      });
+      // 3. Immediate eager start for hero video
+      const heroVid = document.getElementById('hero-bg-video');
+      if (heroVid) {
+        heroVid.muted = true;
+        heroVid.defaultMuted = true;
+        heroVid.playsInline = true;
+        if (!heroVid.src && heroVid.querySelector('source')) {
+          heroVid.src = heroVid.querySelector('source').src;
+        }
+        try { heroVid.load(); } catch (e) { }
+        const initialPlay = heroVid.play();
+        if (initialPlay !== undefined) {
+          initialPlay.catch(() => { });
+        }
+      }
+
+      // 4. Mobile User-Interaction Unlock (only when motion & data-saving allow playback)
+      const unlockMobileVideos = () => {
+        slideVideos.forEach(v => {
+          v.muted = true;
+          v.defaultMuted = true;
+        });
+        const firstVid = document.querySelector('.qh-slide video');
+        if (firstVid && firstVid.paused) {
+          firstVid.play().catch(() => { });
+        }
+        window.removeEventListener('touchstart', unlockMobileVideos);
+        window.removeEventListener('scroll', unlockMobileVideos);
+        window.removeEventListener('click', unlockMobileVideos);
+      };
+
+      window.addEventListener('touchstart', unlockMobileVideos, { passive: true, once: true });
+      window.addEventListener('scroll', unlockMobileVideos, { passive: true, once: true });
+      window.addEventListener('click', unlockMobileVideos, { passive: true, once: true });
     }
-
-    // 3. Immediate eager start for hero video
-    const heroVid = document.getElementById('hero-bg-video');
-    if (heroVid) {
-      heroVid.muted = true;
-      heroVid.defaultMuted = true;
-      heroVid.playsInline = true;
-      if (!heroVid.src && heroVid.querySelector('source')) {
-        heroVid.src = heroVid.querySelector('source').src;
-      }
-      try { heroVid.load(); } catch (e) {}
-      const initialPlay = heroVid.play();
-      if (initialPlay !== undefined) {
-        initialPlay.catch(() => {});
-      }
-    }
-
-    // 4. Mobile User-Interaction Unlock: if low-power mode or background data saver blocked initial autoplay,
-    // the first user touch or scroll immediately unlocks and starts the active video
-    const unlockMobileVideos = () => {
-      slideVideos.forEach(v => {
-        v.muted = true;
-        v.defaultMuted = true;
-      });
-      // Start hero or visible video
-      const firstVid = document.querySelector('.qh-slide video');
-      if (firstVid && firstVid.paused) {
-        firstVid.play().catch(() => {});
-      }
-      window.removeEventListener('touchstart', unlockMobileVideos);
-      window.removeEventListener('scroll', unlockMobileVideos);
-      window.removeEventListener('click', unlockMobileVideos);
-    };
-
-    window.addEventListener('touchstart', unlockMobileVideos, { passive: true, once: true });
-    window.addEventListener('scroll', unlockMobileVideos, { passive: true, once: true });
-    window.addEventListener('click', unlockMobileVideos, { passive: true, once: true });
   }
 }
 
@@ -1401,9 +1401,9 @@ function initScrollAnimations() {
 function initWelcomePopup() {
   const welcomeModal = document.getElementById('welcome-modal');
   const closeBtn = document.getElementById('welcome-modal-close');
-  
+
   if (!welcomeModal || !closeBtn) return;
-  
+
   // Show popup after 1.5 seconds if not already shown in this session
   if (!sessionStorage.getItem('welcomePopupShown')) {
     setTimeout(() => {
@@ -1411,15 +1411,15 @@ function initWelcomePopup() {
       sessionStorage.setItem('welcomePopupShown', 'true');
     }, 1500);
   }
-  
+
   const closeModal = () => welcomeModal.classList.remove('active');
-  
+
   closeBtn.addEventListener('click', closeModal);
-  
+
   welcomeModal.addEventListener('click', (e) => {
     if (e.target === welcomeModal) closeModal();
   });
-  
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && welcomeModal.classList.contains('active')) {
       closeModal();
