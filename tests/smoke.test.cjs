@@ -138,7 +138,21 @@ async function checkLiveServer() {
   const hadProdData = fs.existsSync(prodDataFile);
   const prodDataBefore = hadProdData ? fs.readFileSync(prodDataFile, 'utf8') : null;
 
+  // Seed 1 expired (>24 months) and 1 recent inquiry in tempDataDir to verify retention pruning
+  const oldDate = new Date(Date.now() - 800 * 24 * 60 * 60 * 1000).toISOString();
+  const recentDate = new Date().toISOString();
+  fs.writeFileSync(
+    path.join(tempDataDir, 'inquiries.jsonl'),
+    JSON.stringify({ id: 'inq_old', createdAt: oldDate, name: 'Old', email: 'old@example.com', message: 'Expired' }) + '\n' +
+    JSON.stringify({ id: 'inq_fresh', createdAt: recentDate, name: 'Fresh', email: 'fresh@example.com', message: 'Active' }) + '\n',
+    'utf8'
+  );
+
   const { srv, port } = await startIsolatedServer(tempDataDir);
+
+  const afterStartupInquiries = fs.readFileSync(path.join(tempDataDir, 'inquiries.jsonl'), 'utf8');
+  assert.ok(!afterStartupInquiries.includes('inq_old'), 'Expired inquiry (>24 months) must be pruned on startup');
+  assert.ok(afterStartupInquiries.includes('inq_fresh'), 'Recent inquiry must be preserved');
 
   try {
     for (const p of [
