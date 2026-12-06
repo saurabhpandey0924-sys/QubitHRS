@@ -92,11 +92,21 @@
       submitBtn.innerHTML = '<span>Sending Inquiry...</span>';
 
       try {
-        const res = await fetch('/api/contact', {
+        const endpoint = window.QUBITHRS_CONTACT_ENDPOINT || '/api/contact';
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
+        if (res.status === 404 || res.status === 405) {
+          const subject = encodeURIComponent(`[Project Inquiry] ${payload.service || 'General'} - ${payload.name}`);
+          const body = encodeURIComponent(
+            `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'N/A'}\nTimeline: ${payload.timeline || 'N/A'}\nService: ${payload.service || 'General'}\n\n${payload.message}`
+          );
+          window.location.href = `mailto:qubithrs@gmail.com?subject=${subject}&body=${body}`;
+          showToast('Opening your email client to send directly to qubithrs@gmail.com.', 'success');
+          return;
+        }
         const result = await res.json().catch(() => ({}));
         if (!res.ok || !result.ok) {
           throw new Error(result.error || 'Unable to send inquiry right now.');
@@ -117,6 +127,8 @@
     if (!toast) {
       toast = document.createElement('div');
       toast.id = 'site-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
       document.body.appendChild(toast);
     }
 

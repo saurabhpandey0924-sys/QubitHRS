@@ -1317,6 +1317,9 @@ function initScrollAnimations() {
 
   // Defensively ensure background slide videos play smoothly & efficiently on desktop & mobile
   const slideVideos = document.querySelectorAll('video.qh-slide-bg');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveDataEnabled = Boolean(navigator.connection && navigator.connection.saveData);
+
   if (slideVideos.length > 0) {
     // 1. Force audio muted state on JavaScript property level for iOS Safari & Android WebKit
     slideVideos.forEach(vid => {
@@ -1324,9 +1327,14 @@ function initScrollAnimations() {
       vid.defaultMuted = true;
       vid.setAttribute('playsinline', 'true');
       vid.setAttribute('webkit-playsinline', 'true');
+      if (prefersReducedMotion || saveDataEnabled) {
+        vid.removeAttribute('autoplay');
+        vid.pause();
+      }
     });
 
-    // 2. IntersectionObserver for active viewport slide video management
+    // 2. IntersectionObserver for active viewport slide video management (skip autoplay on reduced motion / save-data)
+    if (!prefersReducedMotion && !saveDataEnabled && 'IntersectionObserver' in window) {
     if ('IntersectionObserver' in window) {
       const videoObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {

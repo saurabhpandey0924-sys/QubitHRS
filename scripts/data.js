@@ -13,9 +13,9 @@ const PORTFOLIO_DATA = {
     location: "Global / Remote (IST / UTC+5:30)",
     email: "qubithrs@gmail.com",
     supportEmail: "supportqubithrs@gmail.com",
-    linkedin: "https://linkedin.com",
-    twitter: "https://x.com",
-    instagram: "https://instagram.com"
+    linkedin: "",
+    twitter: "",
+    instagram: ""
   },
 
   about: {
@@ -71,7 +71,7 @@ const PORTFOLIO_DATA = {
         role: "Principal Systems Architect & Lead Engineer",
         badge: "Lead Architect",
         bio: "Specializing in distributed systems, Next.js/React architectures, cloud microservices, and high-concurrency database modeling. 7+ years of engineering leadership.",
-        avatar: "assets/images/qubithrs-team-avatar.png",
+        avatar: "assets/images/qh-logo-badge.png",
         skills: ["System Architecture", "Next.js / React 19", "Node.js / Go", "PostgreSQL & Redis"]
       },
       {
@@ -80,7 +80,7 @@ const PORTFOLIO_DATA = {
         role: "Senior Full-Stack & Cloud Engineer",
         badge: "Full-Stack Core",
         bio: "Expert in building robust REST/GraphQL APIs, multi-tenant databases, Docker containerization, and automated CI/CD cloud pipelines on AWS & Vercel.",
-        avatar: "assets/images/qubithrs-app-icon.png",
+        avatar: "assets/images/qh-logo-square-transparent.png",
         skills: ["Node.js / Express", "FastAPI / Python", "Docker & Kubernetes", "AWS & Cloudflare"]
       },
       {
@@ -89,7 +89,7 @@ const PORTFOLIO_DATA = {
         role: "Lead UI/UX Engineer & Motion Specialist",
         badge: "Design Systems",
         bio: "Obsessed with micro-interactions, responsive typography, WCAG AAA accessibility, and translating complex workflows into intuitive, beautiful user journeys.",
-        avatar: "assets/images/qubithrs-brand-badge.png",
+        avatar: "assets/images/qh-logo-monogram.png",
         skills: ["Figma to Code", "Tailwind CSS", "Framer Motion", "Accessibility & Design Systems"]
       },
       {
@@ -98,7 +98,7 @@ const PORTFOLIO_DATA = {
         role: "AI Solutions & Performance Specialist",
         badge: "AI & Performance",
         bio: "Focused on LLM integrations, RAG pipelines, Pinecone vector search, automated test coverage, and driving 95+ Google Lighthouse scores.",
-        avatar: "assets/images/qubithrs-d-mark.png",
+        avatar: "assets/images/qh-logo-transparent.png",
         skills: ["Gemini & OpenAI API", "LangChain & Vector DBs", "Lighthouse Optimization", "End-to-End QA"]
       }
     ],
