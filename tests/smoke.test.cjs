@@ -62,7 +62,19 @@ function checkHtmlAndAssets() {
   for (const img of dataImages) {
     assert.ok(fs.existsSync(path.join(ROOT, img)), `Missing image "${img}" referenced in scripts/data.js`);
   }
-  console.log('[PASS] All 8 HTML pages, canonicals, links, scripts, media, and data.js assets verified');
+
+  for (const cssFile of ['styles/main.css', 'styles/components.css', 'styles/responsive.css', 'styles/service-clean.css']) {
+    const css = fs.readFileSync(path.join(ROOT, cssFile), 'utf8');
+    const urls = [...css.matchAll(/url\((["']?)([^"')]+)\1\)/g)].map(m => m[2]).filter(u => !u.startsWith('http') && !u.startsWith('data:'));
+    for (const u of urls) {
+      const resolved = path.resolve(ROOT, 'styles', u.split('?')[0].split('#')[0]);
+      assert.ok(fs.existsSync(resolved), `Missing CSS asset "${u}" referenced in ${cssFile}`);
+    }
+  }
+
+  assert.ok(fs.existsSync(path.join(ROOT, 'robots.txt')), 'Missing robots.txt');
+  assert.ok(fs.existsSync(path.join(ROOT, 'sitemap.xml')), 'Missing sitemap.xml');
+  console.log('[PASS] All 8 HTML pages, canonicals, CSS urls, SEO files, and data.js assets verified');
 }
 
 function req(port, method, reqPath, body, extraHeaders = {}) {

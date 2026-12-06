@@ -97,7 +97,7 @@
           `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'N/A'}\nTimeline: ${payload.timeline || 'N/A'}\nService: ${payload.service || 'General'}\n\n${payload.message}`
         );
         window.location.href = `mailto:qubithrs@gmail.com?subject=${subject}&body=${body}`;
-        showToast('Opening your email client to send directly to qubithrs@gmail.com.', 'success');
+        showToast('Direct API unavailable here — opening your email client to send to qubithrs@gmail.com.', 'success');
       };
 
       try {
