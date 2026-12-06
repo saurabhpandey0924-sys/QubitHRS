@@ -169,15 +169,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 11. Navigation Scroll Observers & Animations
   try {
     initScrollAnimations();
+    initPageSectionRail();
   } catch (err) {
     console.error('Failed to init scroll animations:', err);
-  }
-  
-  // 12. Welcome Popup
-  try {
-    initWelcomePopup();
-  } catch (err) {
-    console.error('Failed to init welcome popup:', err);
   }
 });
 
@@ -426,85 +420,332 @@ function renderServices(services) {
   const container = document.getElementById('services-container');
   if (!container) return;
 
-  container.innerHTML = services.map(s => `
-    <div class="glass-card service-card reveal" onclick="window.location.href='service-detail.html?id=${s.id}'" tabindex="0" role="button" aria-label="Explore ${s.title}">
-      <div class="service-top">
-        <div class="service-icon-wrap">
-          ${s.icon}
+  const tabsContainer = document.getElementById('services-slide-tabs');
+  const prevBtn = document.getElementById('services-prev-btn');
+  const nextBtn = document.getElementById('services-next-btn');
+  const currSlideEl = document.getElementById('curr-slide-num');
+  const totalSlidesEl = document.getElementById('total-slides-num');
+  const dotsContainer = document.getElementById('services-carousel-dots');
+  const viewport = document.getElementById('services-slider-viewport') || container.parentElement;
+
+  if (totalSlidesEl) {
+    totalSlidesEl.textContent = String(services.length).padStart(2, '0');
+  }
+
+  // Render Tabs
+  if (tabsContainer) {
+    tabsContainer.innerHTML = services.map((s, idx) => `
+      <button type="button" class="service-tab-btn ${idx === 0 ? 'active' : ''}" data-index="${idx}" role="tab" aria-selected="${idx === 0}">
+        <span class="service-tab-num">${String(idx + 1).padStart(2, '0')}</span>
+        <span>${s.title.split('&')[0].trim()}</span>
+      </button>
+    `).join('');
+  }
+
+  // Render Single Slides (1 per service, 100% full width)
+  container.innerHTML = services.map((s, idx) => `
+    <div class="service-single-slide glass-card" data-index="${idx}" role="tabpanel" aria-label="${s.title}">
+      <!-- Slide Top Bar -->
+      <div class="single-slide-top">
+        <div class="single-slide-brand-group">
+          <div class="single-slide-icon-wrap">
+            ${s.icon}
+          </div>
+          <div class="single-slide-meta-info">
+            <span class="single-slide-division">${s.division || ('Division ' + String(idx + 1).padStart(2, '0'))}</span>
+            <div class="single-slide-badges">
+              <span class="service-badge">${s.badge}</span>
+            </div>
+          </div>
         </div>
-        <span class="service-badge ${s.badge === 'Popular' ? 'badge-tangerine' : (s.badge === 'Trending' ? 'badge-lime' : 'badge-plum')}">${s.badge}</span>
+
+        <div class="single-slide-timeline-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Delivery: ${s.timeline || '2 - 4 Weeks'}</span>
+        </div>
       </div>
-      <h3 class="service-title">${s.title}</h3>
-      <p class="service-desc">${s.description}</p>
-      <div class="service-tags">
-        ${s.tags.slice(0, 3).map(t => `<span class="service-tag">${t}</span>`).join('')}
+
+      <!-- Slide Main 2-Column Body -->
+      <div class="single-slide-body">
+        <!-- Left: Title, Description & Key Capabilities -->
+        <div class="single-slide-main-col">
+          <h3 class="single-slide-heading">${s.title}</h3>
+          <p class="single-slide-paragraph">${s.description}</p>
+
+          <div class="single-slide-features">
+            ${(s.capabilities || []).slice(0, 3).map(cap => `
+              <div class="single-slide-feature-row">
+                <div class="single-slide-feature-icon">
+                  ${cap.icon || '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'}
+                </div>
+                <div class="single-slide-feature-content">
+                  <h4>${cap.title}</h4>
+                  <p>${cap.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Right: Specifications, Tech Stack, & Actions -->
+        <div class="single-slide-side-col">
+          <div class="single-slide-spec-item">
+            <span class="single-slide-spec-label">Target Profile</span>
+            <span class="single-slide-spec-value">${s.bestFor || 'Founders, scale-ups, and operations teams.'}</span>
+          </div>
+
+          <div class="single-slide-spec-item">
+            <span class="single-slide-spec-label">Core Tech Stack</span>
+            <div class="single-slide-tags-box">
+              ${(s.tags || []).slice(0, 5).map(t => `<span class="service-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="single-slide-spec-item">
+            <span class="single-slide-spec-label">Delivery Guarantee</span>
+            <span class="single-slide-spec-value single-slide-guarantee">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent-success)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>100% Code &amp; IP Ownership</span>
+            </span>
+          </div>
+
+          <div class="single-slide-actions">
+            <a href="service-detail.html?id=${s.id}" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              <span>Explore Architecture &amp; Details</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="contact.html?service=${s.id}" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+              <span>Inquire About This Division</span>
+            </a>
+          </div>
+        </div>
       </div>
-      <a href="service-detail.html?id=${s.id}" class="service-card-action" onclick="event.stopPropagation();">
-        <span>LEARN MORE</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </a>
     </div>
   `).join('');
 
-  // Mobile Swipe Carousel Dots (Only on Mobile <= 768px)
-  let dotsContainer = document.getElementById('services-carousel-dots');
-  if (!dotsContainer && container.parentNode) {
-    dotsContainer = document.createElement('div');
-    dotsContainer.id = 'services-carousel-dots';
-    dotsContainer.className = 'services-carousel-dots';
-    container.parentNode.insertBefore(dotsContainer, container.nextSibling);
-  }
-
+  // Setup Dots
   if (dotsContainer) {
     dotsContainer.innerHTML = services.map((_, idx) => `
-      <button class="carousel-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}" aria-label="Go to service slide ${idx + 1}"></button>
+      <button type="button" class="carousel-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}" aria-label="Go to service slide ${idx + 1}"></button>
     `).join('');
+  }
 
-    const dots = dotsContainer.querySelectorAll('.carousel-dot');
-    const cards = container.querySelectorAll('.service-card');
+  const tabs = tabsContainer ? tabsContainer.querySelectorAll('.service-tab-btn') : [];
+  const dots = dotsContainer ? dotsContainer.querySelectorAll('.carousel-dot') : [];
 
-    dots.forEach((dot, idx) => {
-      dot.addEventListener('click', () => {
-        if (cards[idx]) {
-          cards[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  let currentSlide = 0;
+  const totalSlides = services.length;
+
+  function goToSlide(targetIdx, shouldScrollTabs = false) {
+    if (targetIdx < 0) targetIdx = 0;
+    if (targetIdx >= totalSlides) targetIdx = totalSlides - 1;
+    currentSlide = targetIdx;
+
+    // Slide 100% per slide smoothly
+    container.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+    // Update Counter
+    if (currSlideEl) {
+      currSlideEl.textContent = String(currentSlide + 1).padStart(2, '0');
+    }
+
+    // Update Tabs (scroll horizontally inside tabsContainer only, never jump the page vertically)
+    tabs.forEach((tab, idx) => {
+      const isActive = (idx === currentSlide);
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', isActive);
+      if (isActive && shouldScrollTabs && tabsContainer) {
+        const tabLeft = tab.offsetLeft;
+        const tabWidth = tab.offsetWidth;
+        const wrapWidth = tabsContainer.clientWidth;
+        if (tabLeft < tabsContainer.scrollLeft || tabLeft + tabWidth > tabsContainer.scrollLeft + wrapWidth) {
+          tabsContainer.scrollTo({
+            left: Math.max(0, tabLeft - (wrapWidth - tabWidth) / 2),
+            behavior: 'smooth'
+          });
         }
-      });
+      }
     });
 
-    // Track active slide on swipe
-    let scrollDebounce = null;
-    container.addEventListener('scroll', () => {
-      if (scrollDebounce) cancelAnimationFrame(scrollDebounce);
-      scrollDebounce = requestAnimationFrame(() => {
-        const containerRect = container.getBoundingClientRect();
-        const center = containerRect.left + containerRect.width / 2;
-        let closestIdx = 0;
-        let minDiff = Infinity;
+    // Update Dots
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentSlide);
+    });
 
-        cards.forEach((card, idx) => {
-          const cardRect = card.getBoundingClientRect();
-          const cardCenter = cardRect.left + cardRect.width / 2;
-          const diff = Math.abs(center - cardCenter);
-          if (diff < minDiff) {
-            minDiff = diff;
-            closestIdx = idx;
-          }
-        });
+    // Update Buttons
+    if (prevBtn) prevBtn.disabled = (currentSlide === 0);
+    if (nextBtn) nextBtn.disabled = (currentSlide === totalSlides - 1);
+  }
 
-        dots.forEach((d, i) => d.classList.toggle('active', i === closestIdx));
-      });
+  if (prevBtn) {
+    prevBtn.onclick = () => goToSlide(currentSlide - 1, true);
+  }
+
+  if (nextBtn) {
+    nextBtn.onclick = () => goToSlide(currentSlide + 1, true);
+  }
+
+  // Tab click handlers
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => goToSlide(idx, true));
+  });
+
+  // Dots click handlers
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => goToSlide(idx, true));
+  });
+
+  // Touch Swipe on Viewport
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let hasSwiped = false;
+
+  if (viewport) {
+    viewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        hasSwiped = false;
+      }
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e) => {
+      if (!touchStartX || e.touches.length !== 1) return;
+      const deltaX = e.touches[0].clientX - touchStartX;
+      const deltaY = e.touches[0].clientY - touchStartY;
+      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 35) {
+        hasSwiped = true;
+      }
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', (e) => {
+      if (hasSwiped && e.changedTouches.length === 1) {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (deltaX < -30) {
+          goToSlide(currentSlide + 1);
+        } else if (deltaX > 30) {
+          goToSlide(currentSlide - 1);
+        }
+      }
+      touchStartX = 0;
+      touchStartY = 0;
     }, { passive: true });
   }
+
+  // Keyboard navigation
+  if (viewport) {
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      }
+    });
+  }
+
+  // Whole-page wheel / trackpad horizontal slide-lock until reaching first or last slide
+  const servicesSection = document.getElementById('services') || viewport;
+  let lastWheelTime = 0;
+  let wheelAccum = 0;
+  let wheelResetTimer = null;
+
+  function ensureFullCardVisible() {
+    if (!viewport) return;
+    const cardRect = viewport.getBoundingClientRect();
+    const tabsRect = tabsContainer ? tabsContainer.getBoundingClientRect() : cardRect;
+    const dotsRect = dotsContainer ? dotsContainer.getBoundingClientRect() : cardRect;
+
+    const availTop = 86; // Below fixed 74px navbar + breathing room
+    const availBottom = window.innerHeight - 14;
+    const availHeight = availBottom - availTop;
+
+    const groupTop = Math.min(tabsRect.top, cardRect.top);
+    const groupBottom = Math.max(cardRect.bottom, dotsRect.bottom);
+    const groupHeight = groupBottom - groupTop;
+
+    // Check if the card (or its tabs) is clipped at top or bottom
+    const isClipped = cardRect.top < availTop || cardRect.bottom > availBottom || groupTop < availTop - 8;
+    if (!isClipped) return;
+
+    let scrollDelta = 0;
+    if (groupHeight <= availHeight) {
+      // Center [tabs + card + dots] cleanly inside the visible viewport
+      const desiredTop = availTop + Math.round((availHeight - groupHeight) / 2);
+      scrollDelta = groupTop - desiredTop;
+    } else if (cardRect.height <= availHeight) {
+      // If viewport is tight, prioritize showing 100% of the card itself
+      const desiredCardTop = availTop + Math.round((availHeight - cardRect.height) / 2);
+      scrollDelta = cardRect.top - desiredCardTop;
+    } else {
+      scrollDelta = cardRect.top - availTop;
+    }
+
+    if (Math.abs(scrollDelta) > 6) {
+      window.scrollTo({
+        top: Math.max(0, window.scrollY + scrollDelta),
+        behavior: 'smooth'
+      });
+    }
+  }
+
+  if (servicesSection && viewport) {
+    window.addEventListener('wheel', (e) => {
+      if (servicesSection.style.display === 'none') return;
+      const slideWrapper = document.getElementById('service-slide-wrapper');
+      if (slideWrapper && slideWrapper.style.display !== 'none') return;
+
+      const cardRect = viewport.getBoundingClientRect();
+      const inFocusZone =
+        cardRect.top < window.innerHeight * 0.78 &&
+        cardRect.bottom > Math.min(window.innerHeight * 0.25, 220);
+      const insideViewport = viewport.contains(e.target);
+
+      if (!inFocusZone && !insideViewport) {
+        return;
+      }
+
+      const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      const delta = isHorizontal ? e.deltaX : e.deltaY;
+      if (delta === 0) return;
+
+      const goingForward = delta > 0;
+      const canAdvance = goingForward ? (currentSlide < totalSlides - 1) : (currentSlide > 0);
+      if (!canAdvance) {
+        wheelAccum = 0;
+        return;
+      }
+
+      // Stop whole-page vertical scroll while stepping through divisions
+      e.preventDefault();
+
+      // Ensure the complete card is framed on screen (never covered by navbar or cut off at bottom)
+      if (!isHorizontal) {
+        ensureFullCardVisible();
+      }
+
+      wheelAccum += delta;
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 220);
+
+      const now = Date.now();
+      if (now - lastWheelTime > 320 && Math.abs(wheelAccum) >= 40) {
+        goToSlide(currentSlide + (wheelAccum > 0 ? 1 : -1), true);
+        wheelAccum = 0;
+        lastWheelTime = now;
+      }
+    }, { passive: false });
+  }
+
+  // Initialize first slide
+  goToSlide(0);
 
   // Check URL hash on init
   checkServiceSlideHash();
 }
 
-window.openServiceSlide = function(serviceId) {
+window.openServiceSlide = function (serviceId) {
   const data = window.PORTFOLIO_DATA;
   if (!data || !data.services) return;
 
@@ -628,7 +869,7 @@ window.openServiceSlide = function(serviceId) {
 
         <!-- Action Buttons Footer -->
         <div class="slide-action-footer">
-          <a href="contact.html?service=${service.id}" class="btn btn-primary btn-lg btn-glow">
+          <a href="contact.html?service=${service.id}" class="btn btn-primary btn-lg">
             <span>Inquire About This Service</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -659,7 +900,7 @@ window.openServiceSlide = function(serviceId) {
   }
 };
 
-window.closeServiceSlide = function() {
+window.closeServiceSlide = function () {
   const gridContainer = document.getElementById('services-container');
   const slideWrapper = document.getElementById('service-slide-wrapper');
   currentOpenServiceId = null;
@@ -825,7 +1066,7 @@ function initServiceDetailPage() {
 
         <!-- Action Buttons Footer -->
         <div class="slide-action-footer">
-          <a href="contact.html?service=${service.id}" class="btn btn-primary btn-lg btn-glow">
+          <a href="contact.html?service=${service.id}" class="btn btn-primary btn-lg">
             <span>Inquire About This Service</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -864,8 +1105,8 @@ function renderProjects(projects, filter = 'all') {
   const container = document.getElementById('projects-container');
   if (!container) return;
 
-  const filtered = filter === 'all' 
-    ? projects 
+  const filtered = filter === 'all'
+    ? projects
     : projects.filter(p => p.category === filter);
 
   if (!filtered || filtered.length === 0) {
@@ -940,6 +1181,7 @@ function initProjectFilters(projects) {
       const category = btn.getAttribute('data-filter');
       renderProjects(projects, category);
       initScrollAnimations();
+      initScrollAnimations();
     });
   });
 }
@@ -959,7 +1201,7 @@ function renderSkills(skills) {
           <div class="skill-item">
             <div class="skill-item-header">
               <span>${s.icon} ${s.name}</span>
-              <span style="color: var(--accent-primary); font-weight:700;">${s.level}%</span>
+              <span style="color: var(--accent-primary); font-weight: 600;">${s.level}%</span>
             </div>
             <div class="skill-bar-track">
               <div class="skill-bar-fill" data-level="${s.level}"></div>
@@ -971,9 +1213,9 @@ function renderSkills(skills) {
   `;
 
   container.innerHTML = `
-    ${renderGroup('Frontend Architecture', '⚡', skills.frontend)}
-    ${renderGroup('Backend & APIs', '🗄️', skills.backend)}
-    ${renderGroup('AI, Cloud & DevOps', '🤖', skills.aiAndDevops)}
+    ${renderGroup('Frontend Architecture', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>', skills.frontend)}
+    ${renderGroup('Backend & APIs', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>', skills.backend)}
+    ${renderGroup('AI, Cloud & DevOps', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M9 2v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></svg>', skills.aiAndDevops)}
   `;
 }
 
@@ -1002,7 +1244,7 @@ function renderTestimonials(testimonials) {
     <div class="glass-card testimonial-card reveal">
       <div>
         <div class="testimonial-stars">
-          ${'★'.repeat(t.rating)}
+          ${String(t.rating) + '/5'}
         </div>
         <p class="testimonial-quote">"${t.quote}"</p>
       </div>
@@ -1064,7 +1306,7 @@ function renderAbout(about) {
       <div class="about-grid">
         <!-- Profile Column -->
         <div class="about-profile-card reveal">
-          <div class="about-profile-header-badge" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 9999px; background: rgba(56, 189, 248, 0.12); color: var(--accent-primary); border: 1px solid rgba(56, 189, 248, 0.35); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px;">
+          <div class="about-profile-header-badge" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 9999px; background: rgba(230, 228, 225, 0.08); color: var(--accent-primary); border: 1px solid rgba(230, 228, 225, 0.25); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; margin-bottom: 18px;">
             <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981;"></span>
             <span>ENTERPRISE SOLUTIONS STUDIO</span>
           </div>
@@ -1083,7 +1325,7 @@ function renderAbout(about) {
           <div class="about-trust-badges">
             ${about.trustHighlights.map(t => `
               <div class="about-trust-item">
-                <span class="about-trust-icon">✓</span>
+                <span class="about-trust-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
                 <span>${t}</span>
               </div>
             `).join('')}
@@ -1235,38 +1477,12 @@ function initNavigation() {
 
   // Sticky Navbar on scroll
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-
-    if (isHomePage) {
-      // Scrollspy active link on home page
-      let current = '';
-      const sections = document.querySelectorAll('section[id]');
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop - 120;
-        if (window.scrollY >= sectionTop) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      desktopLinks.forEach(link => {
-        link.classList.remove('active');
-        const href = link.getAttribute('href');
-        if (href === `#${current}` || (current === 'projects' && href === '#projects')) {
-          link.classList.add('active');
-        }
-      });
-
-      modalLinks.forEach(link => {
-        link.classList.remove('active');
-        const href = link.getAttribute('href');
-        if (href === `#${current}` || (current === 'projects' && href === '#projects')) {
-          link.classList.add('active');
-        }
-      });
+    if (navbar) {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
     }
   });
 
@@ -1356,7 +1572,7 @@ function initScrollAnimations() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('active');
-        
+
         // If it's a skill card or contains skill bars, animate width
         const bars = entry.target.querySelectorAll('.skill-bar-fill');
         bars.forEach(bar => {
@@ -1371,39 +1587,65 @@ function initScrollAnimations() {
   });
 
   reveals.forEach(el => observer.observe(el));
-  
+
   // Also observe skill columns directly
   document.querySelectorAll('.skills-column').forEach(el => observer.observe(el));
 }
 
 /* --------------------------------------------------------------------------
-   13. WELCOME POPUP
+   13. WHOLE-PAGE SECTION PROGRESS RAIL
 -------------------------------------------------------------------------- */
-function initWelcomePopup() {
-  const welcomeModal = document.getElementById('welcome-modal');
-  const closeBtn = document.getElementById('welcome-modal-close');
-  
-  if (!welcomeModal || !closeBtn) return;
-  
-  // Show popup after 1.5 seconds if not already shown in this session
-  if (!sessionStorage.getItem('welcomePopupShown')) {
-    setTimeout(() => {
-      welcomeModal.classList.add('active');
-      sessionStorage.setItem('welcomePopupShown', 'true');
-    }, 1500);
-  }
-  
-  const closeModal = () => welcomeModal.classList.remove('active');
-  
-  closeBtn.addEventListener('click', closeModal);
-  
-  welcomeModal.addEventListener('click', (e) => {
-    if (e.target === welcomeModal) closeModal();
+function initPageSectionRail() {
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  if (sections.length < 3) return;
+
+  const labelMap = {
+    home: 'Overview',
+    standards: 'Standards',
+    technologies: 'Stack',
+    services: 'Divisions',
+    process: 'Workflow',
+    start: 'Start'
+  };
+
+  const rail = document.createElement('nav');
+  rail.className = 'page-section-rail';
+  rail.setAttribute('aria-label', 'Page sections');
+  rail.innerHTML = sections.map((sec, idx) => {
+    const id = sec.id;
+    const label = labelMap[id] || id.charAt(0).toUpperCase() + id.slice(1);
+    return `<button type="button" class="rail-item ${idx === 0 ? 'active' : ''}" data-target="${id}" aria-label="Jump to ${label}">
+      <span class="rail-label">${label}</span>
+      <span class="rail-pip"></span>
+    </button>`;
+  }).join('');
+
+  document.body.appendChild(rail);
+
+  const items = rail.querySelectorAll('.rail-item');
+  items.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('data-target'));
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    });
   });
-  
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && welcomeModal.classList.contains('active')) {
-      closeModal();
-    }
-  });
+
+  const updateRail = () => {
+    const scrollMid = window.scrollY + window.innerHeight * 0.35;
+    let activeId = sections[0].id;
+    sections.forEach(sec => {
+      if (sec.offsetTop <= scrollMid) {
+        activeId = sec.id;
+      }
+    });
+    items.forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-target') === activeId);
+    });
+  };
+
+  window.addEventListener('scroll', updateRail, { passive: true });
+  updateRail();
 }

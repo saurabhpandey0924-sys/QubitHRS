@@ -7,3 +7,6 @@ Thumbs.db
 # Archives and build artifacts
 *.zip
 *.tar.gz
+node_modules/
+dist/
+data/

@@ -13,10 +13,10 @@ const PORTFOLIO_DATA = {
     location: "Global / Remote (IST / UTC+5:30)",
     email: "qubithrs@gmail.com",
     supportEmail: "supportqubithrs@gmail.com",
-    calendly: "https://calendly.com",
-    linkedin: "https://linkedin.com",
-    twitter: "https://x.com",
-    instagram: "https://instagram.com"
+    calendly: "contact.html",
+    linkedin: "",
+    twitter: "",
+    instagram: ""
   },
 
   about: {
@@ -106,24 +106,24 @@ const PORTFOLIO_DATA = {
 
     principles: [
       {
-        icon: "⚡",
-        title: "Sub-Second Speed & 95+ Core Web Vitals",
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        title: "Sub-second speed and 95+ Core Web Vitals",
         desc: "Every web app and portal is tuned for instant loading, optimized asset bundles, and peak SEO visibility on all mobile and desktop devices."
       },
       {
-        icon: "🛡️",
-        title: "Clean, Modular Architecture (Zero Debt)",
-        desc: "Strict typing, modular components, and comprehensive documentation ensure your codebase is future-proof and effortless to maintain or scale."
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        title: "Clean, modular architecture",
+        desc: "Strict typing, modular components, and clear documentation ensure your codebase stays maintainable as your team grows."
       },
       {
-        icon: "🔥",
-        title: "100% Intellectual Property & Code Ownership",
-        desc: "You retain total ownership of all source code, design assets, databases, and deployment repositories from day one with zero vendor lock-in."
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+        title: "Full intellectual property and code ownership",
+        desc: "You retain total ownership of all source code, design assets, databases, and deployment repositories from day one."
       },
       {
-        icon: "🤝",
-        title: "Direct Communication & Sprint Transparency",
-        desc: "Direct access to the lead developer with weekly video walkthroughs, clear milestone tracking, and a guaranteed sub-24h response time."
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+        title: "Direct communication and sprint transparency",
+        desc: "Direct access to the lead engineer with weekly walkthroughs, clear milestones, and a sub-24h response SLA."
       }
     ],
     stats: [
@@ -164,12 +164,12 @@ const PORTFOLIO_DATA = {
       category: "healthcare",
       accentColor: "#10B981",
       glowColor: "rgba(16, 185, 129, 0.35)",
-      title: "HIP⚡ Telehealth & Encrypted Medical Portals",
+      title: "HIPAA Telehealth & Encrypted Medical Portals",
       desc: "End-to-end encrypted telemedicine platforms, automated doctor scheduling, WebRTC live video consultations, and HL7/FHIR health sync.",
       image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop",
       metricsList: [
         { value: "250K+", label: "Consultations" },
-        { value: "100%", label: "HIP⚡ Compliant" },
+        { value: "100%", label: "HIPAA Compliant" },
         { value: "0 Leak", label: "Security Record" }
       ],
       metric: { value: "250K+", label: "Patient Consults" }
@@ -196,8 +196,8 @@ const PORTFOLIO_DATA = {
       num: "04",
       badge: "Restaurants & FoodTech",
       category: "restaurants",
-      accentColor: "#38BDF8",
-      glowColor: "rgba(56, 189, 248, 0.35)",
+      accentColor: "#E6E4E1",
+      glowColor: "rgba(230, 228, 225, 0.25)",
       title: "Smart Kitchen KDS & Digital Tabletop Ordering",
       desc: "QR-based digital tabletop ordering, real-time Kitchen Display Systems (KDS), automated aggregator sync (Zomato/Swiggy), and table reservation engines.",
       image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop",
@@ -248,7 +248,7 @@ const PORTFOLIO_DATA = {
       badge: "Startups & SaaS",
       category: "startups",
       accentColor: "#8B5CF6",
-      glowColor: "rgba(139, 92, 246, 0.35)",
+      glowColor: "rgba(230, 228, 225, 0.25)",
       title: "Rapid MVP & Scalable Multi-Tenant Platforms",
       desc: "Production-ready web apps shipped in 2-3 weeks with multi-tenant databases, Stripe subscription billing, and investor-grade analytics.",
       image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=1200&auto=format&fit=crop",
@@ -264,8 +264,8 @@ const PORTFOLIO_DATA = {
       num: "08",
       badge: "E-Commerce & D2C",
       category: "ecommerce",
-      accentColor: "#38BDF8",
-      glowColor: "rgba(56, 189, 248, 0.35)",
+      accentColor: "#E6E4E1",
+      glowColor: "rgba(230, 228, 225, 0.25)",
       title: "Sub-Second Headless Commerce & Flash Sales",
       desc: "Ultra-fast headless architectures that skyrocket conversion rates, sync multi-warehouse inventory across marketplaces, and handle viral flash sales.",
       image: "assets/images/ecommerce-bg.jpg",
@@ -954,28 +954,28 @@ const PORTFOLIO_DATA = {
 
     skills: {
     frontend: [
-      { name: "React / Next.js", level: 96, icon: "⚛️" },
-      { name: "TypeScript / JavaScript ES6+", level: 95, icon: "⚡" },
-      { name: "Tailwind CSS / Vanilla CSS", level: 98, icon: "🎨" },
-      { name: "HTML5 / Semantic SEO / WCAG", level: 99, icon: "💎" },
-      { name: "Framer Motion & GSAP Animations", level: 90, icon: "✨" },
-      { name: "State Management (Redux, Zustand)", level: 94, icon: "📦" }
+      { name: "React / Next.js", level: 96, icon: "" },
+      { name: "TypeScript / JavaScript ES6+", level: 95, icon: "" },
+      { name: "Tailwind CSS / Vanilla CSS", level: 98, icon: "" },
+      { name: "HTML5 / Semantic SEO / WCAG", level: 99, icon: "" },
+      { name: "Framer Motion & GSAP Animations", level: 90, icon: "" },
+      { name: "State Management (Redux, Zustand)", level: 94, icon: "" }
     ],
     backend: [
-      { name: "Node.js & Express", level: 94, icon: "🟢" },
-      { name: "Python / FastAPI / Flask", level: 90, icon: "🐍" },
-      { name: "RESTful & GraphQL APIs", level: 96, icon: "🔌" },
-      { name: "PostgreSQL, MySQL & MongoDB", level: 92, icon: "🗄️" },
-      { name: "Redis Caching & Pub/Sub", level: 88, icon: "⚡" },
-      { name: "Auth (JWT, OAuth2, NextAuth, Clerk)", level: 95, icon: "🔐" }
+      { name: "Node.js & Express", level: 94, icon: "" },
+      { name: "Python / FastAPI / Flask", level: 90, icon: "" },
+      { name: "RESTful & GraphQL APIs", level: 96, icon: "" },
+      { name: "PostgreSQL, MySQL & MongoDB", level: 92, icon: "" },
+      { name: "Redis Caching & Pub/Sub", level: 88, icon: "" },
+      { name: "Auth (JWT, OAuth2, NextAuth, Clerk)", level: 95, icon: "" }
     ],
     aiAndDevops: [
-      { name: "AI/LLM Integration (Gemini, OpenAI)", level: 92, icon: "🤖" },
-      { name: "LangChain & Vector Databases", level: 88, icon: "🧠" },
-      { name: "Docker & Containerization", level: 86, icon: "🐳" },
-      { name: "Cloud (AWS, Vercel, Supabase, GCP)", level: 90, icon: "☁️" },
-      { name: "Git / GitHub Actions CI/CD", level: 94, icon: "🔄" },
-      { name: "Performance & Lighthouse Optimization", level: 98, icon: "🚀" }
+      { name: "AI/LLM Integration (Gemini, OpenAI)", level: 92, icon: "" },
+      { name: "LangChain & Vector Databases", level: 88, icon: "" },
+      { name: "Docker & Containerization", level: 86, icon: "" },
+      { name: "Cloud (AWS, Vercel, Supabase, GCP)", level: 90, icon: "" },
+      { name: "Git / GitHub Actions CI/CD", level: 94, icon: "" },
+      { name: "Performance & Lighthouse Optimization", level: 98, icon: "" }
     ]
   },
 

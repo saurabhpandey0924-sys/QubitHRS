@@ -1,5 +1,5 @@
 /**
- * QUBITHRS TECHNOLOGY SOLUTIONS Platform - Contact & Lead Handling
+ * QUBITHRS TECHNOLOGY SOLUTIONS - Contact Form & Toast Notifications
  */
 
 (function () {
@@ -15,61 +15,99 @@
     const messageInput = document.getElementById('contact-message');
     const submitBtn = document.getElementById('contact-submit-btn');
 
-    // Check URL parameters for industry prefill on page load
+    // Populate service select options from PORTFOLIO_DATA if empty
+    const data = window.PORTFOLIO_DATA;
+    if (serviceSelect && data && Array.isArray(data.services) && serviceSelect.options.length <= 1) {
+      data.services.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = s.title;
+        serviceSelect.appendChild(opt);
+      });
+    }
+
+    // Prefill from ?industry= or ?service= query params
     const urlParams = new URLSearchParams(window.location.search);
     const industryParam = urlParams.get('industry');
-    if (industryParam && messageInput) {
-      const industryNames = {
-        fintech: 'FinTech & Banking',
-        healthcare: 'Healthcare & MedTech',
-        ecommerce: 'E-Commerce & D2C',
-        proptech: 'PropTech & Real Estate',
-        logistics: 'Logistics & Supply Chain',
-        edtech: 'EdTech & Learning'
-      };
-      const indName = industryNames[industryParam] || industryParam;
-      if (!messageInput.value) {
-        messageInput.value = `Hi QUBITHRS, our team is interested in exploring a custom technology solution and architecture for the ${indName} vertical.`;
+    const serviceParam = urlParams.get('service');
+
+    if (serviceParam && serviceSelect) {
+      const matchingOption = Array.from(serviceSelect.options).find((o) => o.value === serviceParam);
+      if (matchingOption) {
+        serviceSelect.value = serviceParam;
       }
-      if (serviceSelect) {
-        serviceSelect.value = 'saas';
+      if (messageInput && !messageInput.value) {
+        const serviceTitle = matchingOption ? matchingOption.textContent : serviceParam;
+        messageInput.value = `We would like to discuss a project under ${serviceTitle}.`;
       }
     }
 
-    form.addEventListener('submit', function (e) {
+    if (industryParam && messageInput && !messageInput.value) {
+      const industryNames = {
+        retail: 'Retail & Omnichannel',
+        healthcare: 'Health & MedTech',
+        education: 'Education & EdTech',
+        hospitality: 'Food & Hospitality',
+        manufacturing: 'Industrial & Manufacturing',
+        fintech: 'FinTech & Banking',
+        ecommerce: 'E-Commerce & D2C',
+        saas: 'SaaS & B2B Cloud'
+      };
+      const indName = industryNames[industryParam] || industryParam;
+      messageInput.value = `We are exploring a custom software solution for the ${indName} sector.`;
+    }
+
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
-      // Simple validation
-      if (!nameInput.value.trim() || !emailInput.value.trim() || !messageInput.value.trim()) {
+      const payload = {
+        name: nameInput ? nameInput.value.trim() : '',
+        email: emailInput ? emailInput.value.trim() : '',
+        phone: phoneInput ? phoneInput.value.trim() : '',
+        timeline: timelineSelect ? timelineSelect.value : '',
+        service: serviceSelect ? serviceSelect.value : '',
+        message: messageInput ? messageInput.value.trim() : ''
+      };
+
+      if (!payload.name || !payload.email || !payload.message) {
         showToast('Please fill out all required fields.', 'error');
         return;
       }
 
-      // Email format validation
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(emailInput.value.trim())) {
+      if (!emailRegex.test(payload.email)) {
         showToast('Please enter a valid email address.', 'error');
         return;
       }
 
-      // Show loading state
-      const originalText = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite;">
-          <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
-          <path d="M12 2a10 10 0 0 1 10 10"/>
-        </svg>
-        <span>Sending Inquiry...</span>
-      `;
+      const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Sending inquiry...</span>';
+      }
 
-      // Simulate sending inquiry (2s)
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-        showToast('🎉 Thank you! Your message has been sent. QUBITHRS will respond within 4-6 hours.', 'success');
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json().catch(() => ({}));
+
+        if (!res.ok || !result.ok) {
+          throw new Error(result.error || 'Unable to send inquiry right now.');
+        }
+
+        showToast(`Inquiry received (${result.id}). We will reply within 24 hours.`, 'success');
         form.reset();
-      }, 1500);
+      } catch (err) {
+        showToast(err.message || 'Unable to send inquiry. Please email qubithrs@gmail.com.', 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHtml;
+        }
+      }
     });
   }
 
@@ -84,39 +122,41 @@
     const isSuccess = type === 'success';
     toast.style.cssText = `
       position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: ${isSuccess ? '#0F172A' : '#7F1D1D'};
-      color: #FFFFFF;
-      border: 1px solid ${isSuccess ? '#10B981' : '#EF4444'};
+      bottom: 24px;
+      right: 24px;
+      background: ${isSuccess ? '#13141D' : '#2A1215'};
+      color: #F4F4F6;
+      border: 1px solid ${isSuccess ? 'rgba(52, 211, 153, 0.45)' : 'rgba(248, 113, 113, 0.45)'};
       border-radius: 12px;
-      padding: 16px 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      font-size: 0.95rem;
+      padding: 14px 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      font-size: 0.92rem;
       font-weight: 500;
       z-index: 9999;
       max-width: 400px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      transform: translateY(100px);
+      gap: 10px;
+      transform: translateY(24px);
       opacity: 0;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     `;
 
-    toast.innerHTML = `
-      <span>${isSuccess ? '✅' : '⚠️'}</span>
-      <span>${message}</span>
-    `;
+    const icon = isSuccess
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
 
-    // Trigger animation
+    toast.innerHTML = `${icon}<span class="toast-msg"></span>`;
+    toast.querySelector('.toast-msg').textContent = message;
+
     requestAnimationFrame(() => {
       toast.style.transform = 'translateY(0)';
       toast.style.opacity = '1';
     });
 
-    setTimeout(() => {
-      toast.style.transform = 'translateY(100px)';
+    clearTimeout(toast._hideTimer);
+    toast._hideTimer = setTimeout(() => {
+      toast.style.transform = 'translateY(24px)';
       toast.style.opacity = '0';
     }, 4500);
   }

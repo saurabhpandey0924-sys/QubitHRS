@@ -1,0 +1,27 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="qmkA" x1="28" y1="24" x2="176" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2F7FF"/>
+      <stop offset=".38" stop-color="#A9C9FF"/>
+      <stop offset=".72" stop-color="#4D8DFF"/>
+      <stop offset="1" stop-color="#8FF0FF"/>
+    </linearGradient>
+    <linearGradient id="qmkB" x1="10" y1="130" x2="190" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7FE7FF" stop-opacity=".15"/>
+      <stop offset=".5" stop-color="#7FE7FF"/>
+      <stop offset="1" stop-color="#5B9BFF" stop-opacity=".3"/>
+    </linearGradient>
+    <radialGradient id="qmkGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#4D8DFF" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#4D8DFF" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#4D8DFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="98" fill="url(#qmkGlow)"/>
+  <g transform="rotate(-24 100 100)">
+    <ellipse cx="100" cy="100" rx="88" ry="33" stroke="url(#qmkB)" stroke-width="4.5"/>
+    <circle cx="188" cy="100" r="6.5" fill="#AEEBFF"/>
+  </g>
+  <circle cx="100" cy="100" r="70" stroke="url(#qmkA)" stroke-width="17"/>
+  <path d="M147 147 L180 180" stroke="url(#qmkA)" stroke-width="17" stroke-linecap="round"/>
+</svg>
