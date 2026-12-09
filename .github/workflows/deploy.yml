@@ -39,7 +39,7 @@ jobs:
           mkdir -p dist
           cp *.html favicon.svg favicon.png robots.txt sitemap.xml dist/
           cp -r assets scripts styles dist/
-          for f in index.html about.html industries.html portfolio.html service-detail.html contact.html privacy.html terms.html robots.txt sitemap.xml; do
+          for f in index.html about.html industries.html portfolio.html service-detail.html data-analytics.html ai-automation.html software-web.html cloud-devops.html cybersecurity-defense.html contact.html privacy.html terms.html robots.txt sitemap.xml; do
             test -f "dist/$f" || { echo "Missing dist/$f"; exit 1; }
           done
 

@@ -39,6 +39,11 @@ function checkHtmlAndAssets() {
     'industries.html',
     'portfolio.html',
     'service-detail.html',
+    'data-analytics.html',
+    'ai-automation.html',
+    'software-web.html',
+    'cloud-devops.html',
+    'cybersecurity-defense.html',
     'contact.html',
     'privacy.html',
     'terms.html'
@@ -46,6 +51,9 @@ function checkHtmlAndAssets() {
   for (const p of pages) {
     const html = fs.readFileSync(path.join(ROOT, p), 'utf8');
     assert.ok(html.includes('rel="canonical"'), `Missing canonical link in ${p}`);
+    for (const tag of html.match(/<a\b[^>]*target=["']_blank["'][^>]*>/gi) || []) {
+      assert.ok(/\brel=["'][^"']*\bnoopener\b[^"']*["']/i.test(tag), `target="_blank" missing rel="noopener" in ${p}: ${tag}`);
+    }
     const refs = [
       ...[...html.matchAll(/<script[^>]+src=["']([^"'?]+)/g)].map(m => m[1]),
       ...[...html.matchAll(/<link[^>]+href=["']([^"'?]+)/g)].map(m => m[1]).filter(x => !x.startsWith('http')),
@@ -74,7 +82,7 @@ function checkHtmlAndAssets() {
 
   assert.ok(fs.existsSync(path.join(ROOT, 'robots.txt')), 'Missing robots.txt');
   assert.ok(fs.existsSync(path.join(ROOT, 'sitemap.xml')), 'Missing sitemap.xml');
-  console.log('[PASS] All 8 HTML pages, canonicals, CSS urls, SEO files, and data.js assets verified');
+  console.log(`[PASS] All ${pages.length} HTML pages, canonicals, noopener links, CSS urls, SEO files, and data.js assets verified`);
 }
 
 function req(port, method, reqPath, body, extraHeaders = {}) {
@@ -147,6 +155,11 @@ async function checkLiveServer() {
       '/industries.html',
       '/portfolio.html',
       '/service-detail.html',
+      '/data-analytics.html',
+      '/ai-automation.html',
+      '/software-web.html',
+      '/cloud-devops.html',
+      '/cybersecurity-defense.html',
       '/contact.html',
       '/privacy.html',
       '/terms.html',
@@ -154,6 +167,9 @@ async function checkLiveServer() {
     ]) {
       const res = await req(port, 'GET', p);
       assert.strictEqual(res.status, 200, `Expected 200 for ${p}, got ${res.status}`);
+      assert.strictEqual(res.headers['x-content-type-options'], 'nosniff', `Missing X-Content-Type-Options on ${p}`);
+      assert.strictEqual(res.headers['x-frame-options'], 'DENY', `Missing X-Frame-Options on ${p}`);
+      assert.ok(res.headers['content-security-policy'], `Missing Content-Security-Policy on ${p}`);
     }
 
     // CORS preflight
@@ -197,11 +213,15 @@ async function checkLiveServer() {
     assert.strictEqual(r3.raw.length, 500, 'Suffix range bytes=-500 must return last 500 bytes');
     assert.strictEqual(r3.headers['content-range'], `bytes ${videoSize - 500}-${videoSize - 1}/${videoSize}`);
 
-    // Private dirs & dotfile checks
+    // Private dirs, dotfile & sensitive file checks
     const priv = await req(port, 'GET', '/data/inquiries.jsonl');
     assert.strictEqual(priv.status, 403, 'Private data/ directory must return 403');
     const dot = await req(port, 'GET', '/.git/config');
     assert.strictEqual(dot.status, 403, 'Dotfiles must return 403');
+    for (const blockedPath of ['/server.js', '/SERVER.JS', '/package.json', '/README.md']) {
+      const blockedRes = await req(port, 'GET', blockedPath);
+      assert.strictEqual(blockedRes.status, 403, `Sensitive/source file ${blockedPath} must return 403`);
+    }
 
     // Rate limit (9th request within 60s -> 429)
     let hit429 = false;
@@ -218,7 +238,7 @@ async function checkLiveServer() {
     const notFound = await req(port, 'GET', '/nonexistent-test-page');
     assert.strictEqual(notFound.status, 404);
 
-    console.log('[PASS] Isolated server, CORS preflight, 413/429/400/201, suffix/open 206 ranges, and 403/404 checks passed');
+    console.log('[PASS] Isolated server, security headers, CORS preflight, 413/429/400/201, suffix/open 206 ranges, and 403/404 checks passed');
   } finally {
     srv.kill();
     fs.rmSync(tempDataDir, { recursive: true, force: true });

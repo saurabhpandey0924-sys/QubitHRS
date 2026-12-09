@@ -91,6 +91,9 @@ function isRateLimited(ip) {
     for (const [key, val] of rateBucket.entries()) {
       if (now > val.resetAt) rateBucket.delete(key);
     }
+    if (rateBucket.size > 2000) {
+      rateBucket.clear();
+    }
   }
   const entry = rateBucket.get(ip);
   if (!entry || now > entry.resetAt) {
@@ -126,13 +129,44 @@ function pruneExpiredInquiries() {
 
 function notifyWebhook(record) {
   if (!LEAD_WEBHOOK_URL || typeof fetch !== 'function') return;
-  fetch(LEAD_WEBHOOK_URL, {
+  try {
+    const parsed = new URL(LEAD_WEBHOOK_URL);
+    const host = parsed.hostname.toLowerCase();
+    const isBlockedHost =
+      host === 'localhost' ||
+      host === '::1' ||
+      host === 'metadata.google.internal' ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^169\.254\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host);
+    if (parsed.protocol !== 'https:' || isBlockedHost) {
+      console.error('Blocked unsafe LEAD_WEBHOOK_URL target');
+      return;
+    }
+  } catch {
+    console.error('Invalid LEAD_WEBHOOK_URL');
+    return;
+  }
+  const fetchOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(record)
-  }).catch((err) => {
+  };
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+    fetchOptions.signal = AbortSignal.timeout(5000);
+  }
+  fetch(LEAD_WEBHOOK_URL, fetchOptions).catch((err) => {
     console.error('Lead webhook notification failed:', err.message);
   });
+}
+
+function sanitizeField(val, maxLen) {
+  return String(val || '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLen);
 }
 
 function handleContactPost(req, res) {
@@ -144,6 +178,11 @@ function handleContactPost(req, res) {
 
   let body = '';
   let aborted = false;
+
+  req.on('error', () => {
+    aborted = true;
+    body = '';
+  });
 
   req.on('data', (chunk) => {
     if (aborted) return;
@@ -172,12 +211,17 @@ function handleContactPost(req, res) {
       return;
     }
 
-    const name = String(data.name || '').trim();
-    const email = String(data.email || '').trim();
-    const phone = String(data.phone || '').trim().slice(0, 40);
-    const timeline = String(data.timeline || '').trim().slice(0, 80);
-    const service = String(data.service || '').trim().slice(0, 100);
-    const message = String(data.message || '').trim();
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      sendJson(res, 400, { ok: false, error: 'Invalid JSON object body.' });
+      return;
+    }
+
+    const name = sanitizeField(data.name, 121);
+    const email = sanitizeField(data.email, 161);
+    const phone = sanitizeField(data.phone, 40);
+    const timeline = sanitizeField(data.timeline, 80);
+    const service = sanitizeField(data.service, 100);
+    const message = sanitizeField(data.message, 4001);
 
     if (!name || name.length > 120) {
       sendJson(res, 400, { ok: false, error: 'Please provide a valid name (1-120 characters).' });
@@ -230,12 +274,17 @@ function getCacheControlForExt(ext) {
   return 'public, max-age=604800';
 }
 
-function createServer(port) {
+function createServer(port, attempt = 0) {
   const server = http.createServer((req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://api.web3forms.com;"
+    );
 
     let reqUrl;
     try {
@@ -292,14 +341,31 @@ function createServer(port) {
       path.join(ROOT_DIR, 'tests'),
       path.join(ROOT_DIR, 'node_modules')
     ];
-    const isBlockedDir = blockedDirs.some((dir) => {
-      const rel = path.relative(dir, resolvedFile);
-      return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
-    });
     const relFromRoot = path.relative(ROOT_DIR, resolvedFile);
+    const normalizedRel = relFromRoot.replace(/\\/g, '/').toLowerCase();
+    const isBlockedDir =
+      blockedDirs.some((dir) => {
+        const rel = path.relative(dir, resolvedFile);
+        return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+      }) || ['data', 'tests', 'node_modules'].includes(normalizedRel.split('/')[0]);
     const hasDotSegment = relFromRoot.split(path.sep).some((seg) => seg.startsWith('.'));
 
-    if (!isWithinRoot(resolvedFile) || isBlockedDir || hasDotSegment) {
+    const blockedRootFiles = new Set([
+      'server.js',
+      'package.json',
+      'package-lock.json',
+      'readme.md',
+      'sdlc_documentation.md'
+    ]);
+    const isBlockedFile =
+      blockedRootFiles.has(normalizedRel) ||
+      normalizedRel.endsWith('.md') ||
+      normalizedRel.endsWith('.cjs') ||
+      normalizedRel.endsWith('.yml') ||
+      normalizedRel.endsWith('.yaml') ||
+      normalizedRel.endsWith('.jsonl');
+
+    if (!isWithinRoot(resolvedFile) || isBlockedDir || hasDotSegment || isBlockedFile) {
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('403 Forbidden');
       return;
@@ -308,7 +374,7 @@ function createServer(port) {
     fs.stat(resolvedFile, (err, stats) => {
       if (err || !stats.isFile()) {
         const htmlFilePath = resolvedFile + '.html';
-        if (fs.existsSync(htmlFilePath) && fs.statSync(htmlFilePath).isFile()) {
+        if (isWithinRoot(htmlFilePath) && fs.existsSync(htmlFilePath) && fs.statSync(htmlFilePath).isFile()) {
           serveFile(htmlFilePath, fs.statSync(htmlFilePath), req, res);
           return;
         }
@@ -415,17 +481,14 @@ function createServer(port) {
   }
 
   server.on('error', (err) => {
-    if (err.code === 'EADDRINUSE' && port !== 0) {
+    if (err.code === 'EADDRINUSE' && port !== 0 && attempt < 20 && port < 65535) {
       console.log(`Port ${port} is in use, trying port ${port + 1}...`);
-      createServer(port + 1);
+      createServer(port + 1, attempt + 1);
     } else {
       console.error('Server error:', err);
+      process.exitCode = 1;
     }
   });
-
-  pruneExpiredInquiries();
-  const retentionTimer = setInterval(pruneExpiredInquiries, 24 * 60 * 60 * 1000);
-  if (typeof retentionTimer.unref === 'function') retentionTimer.unref();
 
   server.listen(port, () => {
     const actualPort = server.address().port;
@@ -438,5 +501,9 @@ function createServer(port) {
     console.log('==================================================\n');
   });
 }
+
+pruneExpiredInquiries();
+const retentionTimer = setInterval(pruneExpiredInquiries, 24 * 60 * 60 * 1000);
+if (typeof retentionTimer.unref === 'function') retentionTimer.unref();
 
 createServer(DEFAULT_PORT);

@@ -6,8 +6,11 @@
 (function () {
   'use strict';
 
-  // Do not run on coarse pointer devices (touchscreens)
-  if (window.matchMedia('(pointer: coarse)').matches) return;
+  // Do not run on coarse pointer devices (touchscreens) or reduced-motion preference
+  if (
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
 
   const tiltSelectors = [
     '.industry-card',
@@ -16,6 +19,9 @@
     '.metric-card',
     '.about-guarantee-card'
   ];
+
+  let observer = null;
+  let rafScheduled = false;
 
   function initTiltCard(card) {
     if (card._tiltInitialized) return;
@@ -36,6 +42,7 @@
 
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
 
@@ -73,10 +80,20 @@
     applyTiltToAll();
   }
 
-  // Observe for dynamically loaded cards (e.g. services, projects filter)
-  const observer = new MutationObserver(() => {
-    applyTiltToAll();
+  // Observe dynamically loaded cards with rAF debounce to prevent mutation feedback loops
+  observer = new MutationObserver((mutations) => {
+    const hasRelevantAddedNodes = mutations.some((m) =>
+      Array.from(m.addedNodes).some((n) => n.nodeType === 1 && !n.classList.contains('hologram-sheen'))
+    );
+    if (!hasRelevantAddedNodes || rafScheduled) return;
+    rafScheduled = true;
+    window.requestAnimationFrame(() => {
+      rafScheduled = false;
+      applyTiltToAll();
+    });
   });
 
-  observer.observe(document.body, { childList: true, subtree: true });
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
 })();
