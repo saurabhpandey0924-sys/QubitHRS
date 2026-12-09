@@ -338,7 +338,7 @@
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
         { label: 'Code & IP Ownership', value: '100% Transfer' },
-        { label: 'Google Lighthouse', value: '95+ Score' },
+        { label: 'Core Web Vitals', value: '90+ Target' },
         { label: 'Post-Launch Warranty', value: '30 Days' }
       ],
       whatsIncluded: [
@@ -419,8 +419,8 @@
       ],
       capabilities: [
         {
-          title: 'Sub-Second Edge Performance (95+ Core Web Vitals)',
-          desc: 'Hyper-optimized bundle tree-shaking, Server-Side Rendering (SSR), and global CDN distribution guaranteeing 95+ Google Lighthouse scores.',
+          title: 'Sub-Second Edge Performance & Core Web Vitals',
+          desc: 'Bundle tree-shaking, Server-Side Rendering (SSR), and global CDN distribution engineered for fast page loads and Core Web Vitals.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
         },
         {
@@ -430,7 +430,7 @@
         },
         {
           title: 'Enterprise Zero-Trust Security (OWASP Top 10)',
-          desc: '100% Parameterized queries, CSRF/XSS protection, strict Content Security Policies (CSP), and secure HttpOnly cookie session management.',
+          desc: 'Parameterized queries, CSRF/XSS protection, strict Content Security Policies (CSP), and secure HttpOnly cookie session management.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
         },
         {
@@ -451,7 +451,7 @@
       ],
       whyChooseUs: [
         {
-          title: '100% Full IP & Source Code Ownership',
+          title: 'Full IP & Source Code Ownership',
           desc: 'All source code, database architectures, repositories, and design assets are transferred entirely to your organization upon final sign-off. Zero vendor lock-in.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
@@ -466,8 +466,8 @@
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
-          title: '95+ Google Lighthouse Speed Guarantee',
-          desc: 'Engineered from line one for maximum search engine indexability, rapid mobile render speeds, and stellar user conversion rates.',
+          title: 'Performance & Core Web Vitals Focus',
+          desc: 'Engineered from line one for clean search engine indexability, fast mobile render speeds, and high conversion clarity.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
@@ -508,7 +508,7 @@
         },
         {
           step: '05',
-          title: 'QA, Security & Lighthouse 95+ Audit',
+          title: 'QA, Security & Performance Audit',
           duration: 'Phase 5',
           desc: 'Automated end-to-end testing, OWASP security scanning, cross-browser validation, and speed optimization.'
         },
@@ -520,7 +520,7 @@
         },
         {
           step: '07',
-          title: 'Handover, 100% IP Transfer & 30-Day Warranty',
+          title: 'Handover, Full IP Transfer & 30-Day Support',
           duration: 'Phase 7',
           desc: 'Full repository transfer, admin walkthrough session, comprehensive documentation, and 30-day active warranty.'
         }
@@ -537,7 +537,7 @@
       ],
       faqs: [
         { q: 'How is the development timeline determined for custom web software?', a: 'Timelines are determined based on the specific architectural scope and features agreed upon during Discovery. We structure delivery into milestone sprints with concrete review deliverables.' },
-        { q: 'Do we receive 100% ownership of the source code and intellectual property?', a: 'Yes, 100%. Upon final sign-off and milestone completion, all source code, database architectures, design systems, and GitHub repositories are fully transferred to your company with zero vendor lock-in.' },
+        { q: 'Do we receive full ownership of the source code and intellectual property?', a: 'Yes. Upon final sign-off and milestone completion, all custom-authored source code, database schemas, design systems, and repositories are transferred to your company with zero vendor lock-in.' },
         { q: 'What modern technologies and frameworks do you use?', a: 'We engineer using modern, enterprise-proven stacks including React 19, Next.js 15, TypeScript, Node.js, Python, PostgreSQL, Redis, and Tailwind CSS, hosted on AWS, Cloudflare, or Vercel with zero technical debt.' },
         { q: 'How is payment and project contracting structured?', a: 'We work on transparent, milestone-based terms tied to completed sprint deliverables. Formal contracts, NDAs, and international invoices are provided for every project.' },
         { q: 'Can you integrate with our existing database, ERP, or legacy backend?', a: 'Yes, absolutely. Our engineering squad routinely audits and integrates with existing SQL/NoSQL databases, legacy ERP systems (SAP, Odoo, custom), internal microservices, and third-party APIs with zero operational disruption.' },
@@ -551,10 +551,10 @@
       badge: 'DIVISION 04 • CLOUD & DEVOPS INFRASTRUCTURE',
       title: 'Cloud & DevOps Engineering',
       subtitle: 'Architect resilient high-availability cloud infrastructure, automated CI/CD deployment pipelines, container orchestration, and disaster recovery environments.',
-      overview: 'Our cloud and DevOps engineering division architects high-availability cloud infrastructure, automated CI/CD deployment pipelines, container orchestration, and disaster recovery environments. We optimize cloud computing costs, eliminate manual server maintenance, and guarantee 99.99% uptime for mission-critical software systems.',
+      overview: 'Our cloud and DevOps engineering division architects high-availability cloud infrastructure, automated CI/CD deployment pipelines, container orchestration, and disaster recovery environments. We optimize cloud spend, eliminate manual server maintenance, and engineer resilient multi-zone architectures targeting 99.9% production uptime.',
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
-        { label: 'Uptime SLA Target', value: '99.99% High Availability' },
+        { label: 'Availability Target', value: '99.9% Multi-Zone' },
         { label: 'Deployment Flow', value: 'Zero-Downtime' },
         { label: 'Post-Launch Warranty', value: '30 Days' }
       ],
@@ -586,15 +586,15 @@
       ],
       capabilities: [
         { title: 'Elastic Horizontal Cloud Scaling', desc: 'Auto-scaling cluster policies that scale compute resources dynamically with traffic surges and scale down during off-peak hours.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
-        { title: 'Zero-Downtime Blue/Green Deployments', desc: 'Advanced deployment strategies routing traffic only after new container health checks pass 100%.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>' },
+        { title: 'Zero-Downtime Blue/Green Deployments', desc: 'Deployment strategies routing traffic only after new container health checks pass.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>' },
         { title: 'Multi-Region Failover Redundancy', desc: 'Geographically distributed databases and load balancers ensuring zero operational impact during regional provider outages.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
-        { title: 'Reproducible Infrastructure via Terraform', desc: '100% of servers, networks, DNS records, and firewalls defined in code, eliminating configuration drift.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/></svg>' },
+        { title: 'Reproducible Infrastructure via Terraform', desc: 'Servers, networks, DNS records, and firewalls defined in versioned code, eliminating configuration drift.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/></svg>' },
         { title: 'Sub-Minute Automated Incident Alerts', desc: 'Granular telemetry monitoring CPU, memory, database IOPS, and 5xx errors with instant escalation to engineers.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>' },
         { title: 'Secrets Management & Zero Hardcoded Keys', desc: 'All database credentials, private keys, and API tokens injected dynamically at runtime via HashiCorp Vault.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/></svg>' }
       ],
       whyChooseUs: [
-        { title: '100% Infrastructure & Script Ownership', desc: 'All Terraform files, Dockerfiles, and CI/CD pipelines belong entirely to your company in your own cloud account.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'Guaranteed 99.99% Uptime SLA', desc: 'Engineered with auto-healing containers, multi-zone database replicas, and redundant cloud balancers.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: 'Full Infrastructure & Script Ownership', desc: 'All Terraform files, Dockerfiles, and CI/CD pipelines belong entirely to your company in your own cloud account.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: '99.9% Multi-Zone Availability', desc: 'Engineered with auto-healing containers, multi-zone database replicas, and redundant cloud load balancers.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: '30-Day Post-Launch Warranty', desc: 'Full 30-day warranty covering CI/CD pipelines, container orchestration, and server monitoring stability.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Significant Cloud Bill Reduction', desc: 'Our architecture audits routinely cut recurring AWS and GCP cloud infrastructure bills by 25% to 50%.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Daily Async Loom Video Walkthroughs', desc: 'Direct screen recordings demonstrating infrastructure tests, load stress benchmarks, and CI/CD runs.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
@@ -620,10 +620,10 @@
         { title: 'Mobile App API Backends', desc: 'Scalable microservice APIs handling global mobile app traffic with edge TLS termination and Redis caching.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/></svg>' }
       ],
       faqs: [
-        { q: 'Will migrating to modern cloud infrastructure or Kubernetes cause downtime?', a: 'No. We architect blue/green deployment strategies and staging environments so that DNS traffic is only transitioned after the new infrastructure is 100% verified.' },
+        { q: 'Will migrating to modern cloud infrastructure or Kubernetes cause downtime?', a: 'No. We architect blue/green deployment strategies and staging environments so that DNS traffic is only transitioned after the new infrastructure passes verification.' },
         { q: 'Can you help reduce our existing AWS or Google Cloud hosting costs?', a: 'Yes. Our DevOps FinOps audits routinely identify idle capacity, oversized database clusters, and unattached volumes, slashing cloud bills by 25% to 50% without degrading speed.' },
         { q: 'Do you configure automated CI/CD deployment pipelines?', a: 'Yes. We build complete automated workflows via GitHub Actions or GitLab CI so that every push to your main branch runs automated tests and deploys seamlessly.' },
-        { q: 'Do we own all the Terraform code and cloud accounts?', a: 'Yes, 100%. Everything is provisioned directly inside your organization’s own AWS or GCP cloud account, and all Terraform scripts belong to you.' },
+        { q: 'Do we own all the Terraform code and cloud accounts?', a: 'Yes. Everything is provisioned directly inside your organization’s own AWS or GCP cloud account, and all Terraform scripts belong to you.' },
         { q: 'How is the cloud engineering engagement structured?', a: 'We work on transparent, fixed milestone scopes (e.g. Audit, IaC Blueprint, Pipeline Build, Migration, 30-Day Support) with zero open-ended billable hours.' },
         { q: 'What post-launch support is provided after migration?', a: 'We include a 30-day post-launch warranty covering any deployment adjustments, server monitoring tuning, and disaster recovery verification.' }
       ]
@@ -638,7 +638,7 @@
       overview: 'Our cybersecurity division protects your enterprise against data breaches, ransomware, DDoS attacks, and sophisticated web application vulnerabilities. We audit existing systems, patch critical security holes, configure automated firewalls, and enforce strict Zero-Trust access policies.',
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
-        { label: 'Vulnerability Coverage', value: '100% OWASP' },
+        { label: 'Vulnerability Coverage', value: 'OWASP Top 10' },
         { label: 'Breach Prevention', value: 'Zero-Tolerance' },
         { label: 'Post-Launch Warranty', value: '30 Days' }
       ],
@@ -682,7 +682,7 @@
         { title: '30-Day Post-Patch Warranty', desc: 'Full 30-day warranty including re-testing of patched vulnerabilities to guarantee the exploit is completely neutralized.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Avoid Costly Breach Fines & Reputation Loss', desc: 'Proactive defense is 100x cheaper than remediating a public customer data breach or ransomware ransom.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Daily Video Walkthroughs', desc: 'Confidential Loom video debriefs explaining discovered vulnerabilities and demonstrating applied fixes.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'Fixed-Price Security Audits', desc: 'Transparent audit scopes with guaranteed deliverables and no surprise hourly fees.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' }
+        { title: 'Fixed-Price Security Audits', desc: 'Transparent audit scopes with clearly defined deliverables and no surprise hourly fees.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' }
       ],
       processSteps: [
         { step: '01', title: 'Target Scope & Reconnaissance', duration: 'Phase 1', desc: 'Defining audit boundaries, mapping attack surfaces, subdomains, open ports, and API endpoints.' },
@@ -807,7 +807,7 @@
           <p class="clean-hero-subtitle">${s.subtitle}</p>
           <div class="clean-hero-actions">
             <a href="contact.html?service=${s.id}" class="btn-clean-primary" style="background:#FFFFFF !important; color:#000000 !important; border:1px solid #FFFFFF !important;">
-              <span style="color:#000000 !important; font-weight:700 !important; font-family:var(--font-heading) !important; font-size:0.95rem !important;">Start a Project</span>
+              <span style="color:#000000 !important; font-weight: 600 !important; font-family:var(--font-heading) !important; font-size:0.95rem !important;">Start a Project</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" style="stroke:#000000 !important; color:#000000 !important;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
             <a href="#service-overview" class="btn-clean-ghost">
@@ -910,7 +910,7 @@
           <div class="clean-block-header">
             <span class="clean-block-tag">// 06. THE QUBITHRS ADVANTAGE</span>
             <h2 class="clean-block-title">Why Choose QUBITHRS</h2>
-            <p class="clean-block-desc">We eliminate agency bloat and deliver institutional engineering quality with guaranteed terms.</p>
+            <p class="clean-block-desc">We eliminate agency bloat and deliver structured engineering quality with documented terms.</p>
           </div>
           <div class="clean-why-grid">
             ${s.whyChooseUs.map(benefit => `
@@ -1011,7 +1011,7 @@
           </p>
           <div class="clean-cta-actions">
             <a href="contact.html?service=${s.id}" class="btn-clean-primary" style="background:#FFFFFF !important; color:#000000 !important; border:1px solid #FFFFFF !important;">
-              <span style="color:#000000 !important; font-weight:700 !important; font-family:var(--font-heading) !important; font-size:1rem !important;">Start a Project</span>
+              <span style="color:#000000 !important; font-weight: 600 !important; font-family:var(--font-heading) !important; font-size:1rem !important;">Start a Project</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" style="stroke:#000000 !important; color:#000000 !important;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
             <a href="mailto:qubithrs@gmail.com" class="clean-cta-email-btn">

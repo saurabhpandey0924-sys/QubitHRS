@@ -657,7 +657,7 @@ window.openServiceSlide = function(serviceId) {
 
         <!-- Action Buttons Footer -->
         <div class="slide-action-footer">
-          <a href="contact.html?service=${service.id}" class="btn btn-primary btn-lg btn-glow">
+          <a href="contact.html?service=${service.id}" class="btn btn-primary btn-lg">
             <span>Inquire About This Service</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -864,7 +864,7 @@ function initServiceDetailPage() {
 
         <!-- Action Buttons Footer -->
         <div class="slide-action-footer">
-          <a href="contact.html?service=${service.id}" class="btn btn-primary btn-lg btn-glow">
+          <a href="contact.html?service=${service.id}" class="btn btn-primary btn-lg">
             <span>Inquire About This Service</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -998,7 +998,7 @@ function renderSkills(skills) {
           <div class="skill-item">
             <div class="skill-item-header">
               <span>${s.icon} ${s.name}</span>
-              <span style="color: var(--accent-primary); font-weight:700;">${s.level}%</span>
+              <span style="color: var(--accent-primary); font-weight: 600;">${s.level}%</span>
             </div>
             <div class="skill-bar-track">
               <div class="skill-bar-fill" data-level="${s.level}"></div>
@@ -1041,7 +1041,7 @@ function renderTestimonials(testimonials) {
     <div class="glass-card testimonial-card reveal">
       <div>
         <div class="testimonial-stars">
-          ${'★'.repeat(t.rating)}
+          ${String(t.rating) + '/5'}
         </div>
         <p class="testimonial-quote">"${t.quote}"</p>
       </div>
@@ -1335,17 +1335,29 @@ function initScrollAnimations() {
 
     // 2. Skip all playback triggers when reduced-motion or save-data is active
     if (!prefersReducedMotion && !saveDataEnabled) {
+      const safePlay = (vid) => {
+        if (!vid) return;
+        vid.muted = true;
+        vid.defaultMuted = true;
+        if (vid.preload === 'none') {
+          vid.preload = 'auto';
+        }
+        const p = vid.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            vid.addEventListener('canplay', () => {
+              vid.play().catch(() => {});
+            }, { once: true });
+          });
+        }
+      };
+
       if ('IntersectionObserver' in window) {
         const videoObserver = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             const vid = entry.target;
             if (entry.isIntersecting) {
-              vid.muted = true;
-              vid.defaultMuted = true;
-              const playPromise = vid.play();
-              if (playPromise !== undefined) {
-                playPromise.catch(() => {});
-              }
+              safePlay(vid);
             } else {
               vid.pause();
             }
@@ -1357,20 +1369,15 @@ function initScrollAnimations() {
         });
       }
 
-      // 3. Immediate eager start for hero video
+      // 3. Immediate eager start for hero video (do not call load() if source is already bound)
       const heroVid = document.getElementById('hero-bg-video');
       if (heroVid) {
-        heroVid.muted = true;
-        heroVid.defaultMuted = true;
         heroVid.playsInline = true;
-        if (!heroVid.src && heroVid.querySelector('source')) {
+        if (!heroVid.currentSrc && !heroVid.src && heroVid.querySelector('source')) {
           heroVid.src = heroVid.querySelector('source').src;
+          heroVid.load();
         }
-        try { heroVid.load(); } catch (e) {}
-        const initialPlay = heroVid.play();
-        if (initialPlay !== undefined) {
-          initialPlay.catch(() => {});
-        }
+        safePlay(heroVid);
       }
 
       // 4. Mobile User-Interaction Unlock (only when motion & data-saving allow playback)
@@ -1381,7 +1388,7 @@ function initScrollAnimations() {
         });
         const firstVid = document.querySelector('.qh-slide video');
         if (firstVid && firstVid.paused) {
-          firstVid.play().catch(() => {});
+          safePlay(firstVid);
         }
         window.removeEventListener('touchstart', unlockMobileVideos);
         window.removeEventListener('scroll', unlockMobileVideos);
@@ -1471,5 +1478,34 @@ function initCinematicSlideNav() {
     setTimeout(alignHashSlide, 150);
   }
   window.addEventListener('hashchange', alignHashSlide);
+
+  // Make each division slide open its individual service-detail page when clicked
+  const divisionSlides = document.querySelectorAll('.qh-slide[id^="division-"]');
+  divisionSlides.forEach(slide => {
+    const detailLink = slide.querySelector('a[href^="service-detail.html"]');
+    if (!detailLink) return;
+    const targetHref = detailLink.getAttribute('href');
+    if (!targetHref) return;
+
+    slide.setAttribute('tabindex', '0');
+    slide.setAttribute('role', 'link');
+    const titleEl = slide.querySelector('.qh-slide-title');
+    if (titleEl) {
+      slide.setAttribute('aria-label', `${titleEl.textContent.trim()} — Open division details`);
+    }
+
+    slide.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      window.location.href = targetHref;
+    });
+
+    slide.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target.closest('a, button')) return;
+        e.preventDefault();
+        window.location.href = targetHref;
+      }
+    });
+  });
 }
 

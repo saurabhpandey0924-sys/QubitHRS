@@ -8,8 +8,8 @@ const PORTFOLIO_DATA = {
     name: "QUBITHRS",
     title: "QUBITHRS TECHNOLOGY SOLUTIONS — Web · Software · AI · Cybersecurity",
     tagline: "We engineer high-impact websites, custom web applications, and enterprise digital solutions built for speed, conversion, and scale.",
-    availability: "Available for New Projects & Enterprise Sprints",
-    experienceYears: "5+",
+    availability: "Available for New Projects & Engineering Sprints",
+    sprintModel: "Milestone-Based Sprints",
     location: "Global / Remote (IST / UTC+5:30)",
     email: "qubithrs@gmail.com",
     supportEmail: "supportqubithrs@gmail.com",
@@ -34,12 +34,12 @@ const PORTFOLIO_DATA = {
           desc: "Shipping production-grade features rapidly while strictly adhering to modular architectures and clean code discipline."
         },
         {
-          title: "100% Client Sovereignty",
-          desc: "Guaranteeing full source code ownership, complete IP transfer, and zero vendor lock-in from day one."
+          title: "Full Client Ownership",
+          desc: "Full source code ownership, repository transfer, and zero vendor lock-in upon milestone completion."
         },
         {
-          title: "Sub-Second Performance",
-          desc: "Tuning interfaces for instant loading, silky-smooth 60 FPS interactions, and 95+ Core Web Vitals on all devices."
+          title: "Performance-First Engineering",
+          desc: "Tuning interfaces for fast loading, smooth interactions, and Core Web Vitals optimization across devices."
         }
       ]
     },
@@ -70,7 +70,7 @@ const PORTFOLIO_DATA = {
         name: "Saurabh Sharma",
         role: "Principal Systems Architect & Lead Engineer",
         badge: "Lead Architect",
-        bio: "Specializing in distributed systems, Next.js/React architectures, cloud microservices, and high-concurrency database modeling. 7+ years of engineering leadership.",
+        bio: "Specializing in distributed systems, Next.js/React architectures, cloud microservices, and high-concurrency database modeling.",
         avatar: "assets/images/qh-logo-badge.png",
         skills: ["System Architecture", "Next.js / React 19", "Node.js / Go", "PostgreSQL & Redis"]
       },
@@ -97,7 +97,7 @@ const PORTFOLIO_DATA = {
         name: "Priya Nair",
         role: "AI Solutions & Performance Specialist",
         badge: "AI & Performance",
-        bio: "Focused on LLM integrations, RAG pipelines, Pinecone vector search, automated test coverage, and driving 95+ Google Lighthouse scores.",
+        bio: "Focused on LLM integrations, RAG pipelines, vector search, automated test coverage, and Core Web Vitals optimization.",
         avatar: "assets/images/qh-logo-transparent.png",
         skills: ["Gemini & OpenAI API", "LangChain & Vector DBs", "Lighthouse Optimization", "End-to-End QA"]
       }
@@ -106,8 +106,8 @@ const PORTFOLIO_DATA = {
     principles: [
       {
         num: "01",
-        title: "100% Client Sovereignty",
-        desc: "You own every single line of code, every configuration file, and all IP from Day 1. No vendor lock-in.",
+        title: "Full Client Ownership",
+        desc: "You own the custom source code, configuration files, and repositories transferred upon milestone completion. No vendor lock-in.",
         icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
       },
       {
@@ -131,9 +131,9 @@ const PORTFOLIO_DATA = {
     ],
     stats: [
       { label: "Code & IP Ownership", value: "100%" },
-      { label: "Performance & SEO Score", value: "95+" },
-      { label: "Response Time SLA", value: "<24h" },
-      { label: "Post-Launch Warranty", value: "30 Days" }
+      { label: "Core Web Vitals Target", value: "90+" },
+      { label: "Direct Engineering Reply", value: "<24h" },
+      { label: "Post-Launch Support", value: "30 Days" }
     ],
     trustHighlights: [
       "Specialized engineering squad powered by QUBITHRS",
@@ -154,11 +154,11 @@ const PORTFOLIO_DATA = {
       desc: "Unified cloud POS, live multi-store inventory synchronization, customer loyalty programs, and automated barcode checkout.",
       image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop",
       metricsList: [
-        { value: "4.2x", label: "Inventory Velocity" },
-        { value: "99.99%", label: "Sync Accuracy" },
-        { value: "0.4s", label: "Barcode Scan" }
+        { value: "<1s", label: "Inventory Sync" },
+        { value: "Multi-Store", label: "Cloud POS" },
+        { value: "Real-Time", label: "Checkout Flow" }
       ],
-      metric: { value: "4.2x", label: "Inventory Velocity" }
+      metric: { value: "<1s", label: "Cloud POS Sync" }
     },
     {
       id: "healthcare",
@@ -171,11 +171,11 @@ const PORTFOLIO_DATA = {
       desc: "End-to-end encrypted telemedicine platforms, automated doctor scheduling, WebRTC live video consultations, and HL7/FHIR health sync.",
       image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop",
       metricsList: [
-        { value: "250K+", label: "Consultations" },
-        { value: "100%", label: "HIPAA Compliant" },
-        { value: "0 Leak", label: "Security Record" }
+        { value: "WebRTC", label: "HD Consults" },
+        { value: "E2EE", label: "Encrypted Vault" },
+        { value: "HL7 / FHIR", label: "Interoperable" }
       ],
-      metric: { value: "250K+", label: "Patient Consults" }
+      metric: { value: "E2EE", label: "Clinical Security" }
     },
     {
       id: "education",
@@ -188,11 +188,11 @@ const PORTFOLIO_DATA = {
       desc: "Scalable video streaming architectures, interactive browser code playgrounds, proctored examinations, and automated verifiable certs.",
       image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop",
       metricsList: [
-        { value: "180K+", label: "Active Students" },
-        { value: "98.4%", label: "Completion Rate" },
-        { value: "DRM-Safe", label: "Video Streaming" }
+        { value: "Adaptive", label: "HLS Streaming" },
+        { value: "Live", label: "Code Sandboxes" },
+        { value: "Automated", label: "Exam Engine" }
       ],
-      metric: { value: "180K+", label: "Active Students" }
+      metric: { value: "Scalable", label: "Live Classrooms" }
     },
     {
       id: "restaurants",
@@ -200,16 +200,16 @@ const PORTFOLIO_DATA = {
       badge: "Restaurants & FoodTech",
       category: "restaurants",
       accentColor: "#38BDF8",
-      glowColor: "rgba(56, 189, 248, 0.35)",
+      glowColor: "rgba(15, 23, 42, 0.35)",
       title: "Smart Kitchen KDS & Digital Tabletop Ordering",
       desc: "QR-based digital tabletop ordering, real-time Kitchen Display Systems (KDS), automated aggregator sync (Zomato/Swiggy), and table reservation engines.",
       image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop",
       metricsList: [
-        { value: "-35%", label: "Table Wait Time" },
-        { value: "100%", label: "Kitchen Sync" },
-        { value: "2.8x", label: "Order Volume" }
+        { value: "Real-Time", label: "Kitchen KDS" },
+        { value: "QR Order", label: "Tabletop UX" },
+        { value: "Zero-Lag", label: "Aggregator Sync" }
       ],
-      metric: { value: "2.8x", label: "Order Volume" }
+      metric: { value: "Real-Time", label: "Kitchen KDS" }
     },
     {
       id: "manufacturing",
@@ -217,16 +217,16 @@ const PORTFOLIO_DATA = {
       badge: "Industrial & Manufacturing",
       category: "manufacturing",
       accentColor: "#6366F1",
-      glowColor: "rgba(99, 102, 241, 0.35)",
+      glowColor: "rgba(15, 23, 42, 0.35)",
       title: "Smart Factory ERP & Supply Chain Telemetry",
       desc: "IoT machine telemetry monitoring, predictive equipment maintenance, automated bill-of-materials (BOM), and raw material inventory forecasting.",
       image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop",
       metricsList: [
-        { value: "99.8%", label: "Machine Uptime" },
-        { value: "-28%", label: "Production Waste" },
-        { value: "Real-Time", label: "IoT Telemetry" }
+        { value: "MQTT / Edge", label: "Telemetry" },
+        { value: "Predictive", label: "Maintenance" },
+        { value: "BOM / ERP", label: "Inventory" }
       ],
-      metric: { value: "99.8%", label: "Machine Uptime" }
+      metric: { value: "Real-Time", label: "IoT Telemetry" }
     },
     {
       id: "finance",
@@ -239,11 +239,11 @@ const PORTFOLIO_DATA = {
       desc: "Sub-50ms trading terminals, multi-currency ledger reconciliation, PCI-DSS compliant checkout flows, and algorithmic fraud protection.",
       image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop",
       metricsList: [
-        { value: "₹85Cr+", label: "Monthly Volume" },
-        { value: "<50ms", label: "Execution Latency" },
-        { value: "99.999%", label: "System SLA" }
+        { value: "<100ms", label: "API Routing" },
+        { value: "Audit-Trail", label: "Ledger Core" },
+        { value: "PCI-Ready", label: "Checkout Security" }
       ],
-      metric: { value: "₹85Cr+", label: "Processed Monthly" }
+      metric: { value: "<100ms", label: "Ledger Routing" }
     },
     {
       id: "startups",
@@ -251,14 +251,14 @@ const PORTFOLIO_DATA = {
       badge: "Startups & SaaS",
       category: "startups",
       accentColor: "#8B5CF6",
-      glowColor: "rgba(139, 92, 246, 0.35)",
+      glowColor: "rgba(15, 23, 42, 0.35)",
       title: "Rapid MVP & Scalable Multi-Tenant Platforms",
       desc: "Production-ready web apps shipped in agile milestone sprints with multi-tenant databases, Stripe subscription billing, and investor-grade analytics.",
       image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=1200&auto=format&fit=crop",
       metricsList: [
-        { value: "Agile", label: "Sprint Delivery" },
-        { value: "$25M+", label: "Client Funding" },
-        { value: "0 Tech Debt", label: "Scalable Architecture" }
+        { value: "2-4 Wks", label: "MVP Sprints" },
+        { value: "Multi-Tenant", label: "SaaS Core" },
+        { value: "Stripe-Ready", label: "Billing Engine" }
       ],
       metric: { value: "Agile", label: "Sprint Delivery" }
     },
@@ -268,16 +268,16 @@ const PORTFOLIO_DATA = {
       badge: "E-Commerce & D2C",
       category: "ecommerce",
       accentColor: "#38BDF8",
-      glowColor: "rgba(56, 189, 248, 0.35)",
+      glowColor: "rgba(15, 23, 42, 0.35)",
       title: "Sub-Second Headless Commerce & Flash Sales",
       desc: "Ultra-fast headless architectures that skyrocket conversion rates, sync multi-warehouse inventory across marketplaces, and handle viral flash sales.",
       image: "assets/images/project-ecommerce.jpg",
       metricsList: [
-        { value: "3.4x", label: "Average GMV Lift" },
-        { value: "0.8s", label: "Load Speed" },
-        { value: "+40%", label: "Checkout Rate" }
+        { value: "<1.2s", label: "Edge Storefront" },
+        { value: "SSR", label: "SEO Architecture" },
+        { value: "Multi-Hub", label: "Stock Sync" }
       ],
-      metric: { value: "3.4x", label: "Average GMV Lift" }
+      metric: { value: "<1.2s", label: "Edge Storefront" }
     }
   ],
 
@@ -546,12 +546,12 @@ const PORTFOLIO_DATA = {
       "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/><polyline points=\"12 12 12 16 14 14\"/></svg>",
       "title": "Cloud & DevOps Engineering",
       "subtitle": "Architect resilient cloud infrastructure, automated CI/CD deployment pipelines, container orchestration, and disaster recovery.",
-      "description": "We optimize cloud computing costs, eliminate manual server maintenance, and guarantee 99.99% uptime for mission-critical software systems.",
-      "tags": ["AWS / GCP Cloud", "Docker & Kubernetes", "Terraform IaC", "GitHub Actions CI/CD", "FinOps", "99.99% Uptime"],
+      "description": "We optimize cloud infrastructure, eliminate manual server maintenance, and engineer multi-zone high-availability systems targeting 99.9% uptime.",
+      "tags": ["AWS / GCP Cloud", "Docker & Kubernetes", "Terraform IaC", "GitHub Actions CI/CD", "FinOps", "99.9% Uptime Target"],
       "badge": "High SLA",
       "timeline": "Milestone-Based Sprints",
       "bestFor": "Growing platforms needing high availability, auto-scaling, and automated zero-downtime deployment pipelines.",
-      "overview": "We architect high-availability cloud infrastructure and CI/CD pipelines with guaranteed 99.99% uptime SLAs."
+      "overview": "We architect high-availability cloud infrastructure and CI/CD pipelines built for resilient production workloads."
     },
     {
       "id": "cybersecurity-defense",
@@ -567,38 +567,192 @@ const PORTFOLIO_DATA = {
       "overview": "We test your systems, fix vulnerabilities, configure automated firewalls, and ensure your customer data is safe."
     }
   ],
-  testimonials: [
+  projects: [
     {
-      id: 1,
-      quote: "QUBITHRS and their team architected our web platform with exceptional attention to detail. Delivered two weeks ahead of schedule, with clean modular code and seamless Stripe billing integration.",
-      author: "Founder & Product Lead",
-      role: "SaaS Tech Startup",
-      company: "Verified Client Project",
-      rating: 5,
-      avatarInitials: "SP",
-      projectTag: "Full-Stack SaaS Platform"
+      id: "guardian-angel",
+      title: "Guardian Angel — Intelligent Personal Safety Ecosystem",
+      category: "ai-automation",
+      categoryLabel: "AI + IoT + Mobile Safety",
+      thumbnail: "assets/images/project-cybersecurity.jpg",
+      summary: "Personal safety mobile application prototype unifying emergency SOS countdowns, trusted safety circles, voice triggers, journey check-ins, and future Bluetooth wearable hardware.",
+      metrics: [
+        { value: "React 19", label: "Frontend Stack" },
+        { value: "Capacitor", label: "Mobile Runtime" },
+        { value: "Prototype", label: "Project Status" }
+      ],
+      techStack: ["React 19", "Vite 7", "Capacitor", "React Context API", "SafetyContext.jsx", "Android", "Bluetooth IoT (Roadmap)"],
+      caseStudy: {
+        client: "Personal Safety & Connected Mobility Prototype (Android / IoT Roadmap)",
+        challenge: "Traditional personal safety apps rely solely on manual SOS button presses without context on the user's active journey, trusted contacts, configurable safety scenarios, or incident history.",
+        solution: "Built a unified safety ecosystem with a Smart Safety Dashboard (risk score & status), Emergency SOS with cancellation countdown, Trusted Safety Circle management, voice trigger phrases, journey check-ins, and a roadmap for a Bluetooth Smart Band with physical SOS and fall detection.",
+        keyFeatures: [
+          "Smart Safety Dashboard displaying live safety status, risk score interface, and monitoring overview",
+          "Emergency SOS workflow with configurable countdown and accidental-activation cancellation",
+          "Trusted Safety Circle for organizing emergency contacts and automated alert routing",
+          "Voice Safety triggers, configurable safety scenarios, and structured incident history",
+          "Dark/light theme support and multilingual direction (English, Hindi, Marathi)"
+        ],
+        results: "Working mobile application prototype (React 19 + Vite 7 + Capacitor) with AI risk scoring, sensor fusion, offline queued alerts, and BLE wearable integration on the active roadmap."
+      }
     },
     {
-      id: 2,
-      quote: "Transformed our sluggish storefront into an ultra-fast headless web app. Page transitions are instantaneous, and mobile checkout conversion saw immediate improvements post-launch.",
-      author: "E-Commerce Director",
-      role: "D2C Brand",
-      company: "Verified Client Project",
-      rating: 5,
-      avatarInitials: "EC",
-      projectTag: "Headless E-Commerce"
+      id: "ruvi",
+      title: "RUVI — Personal Intelligence & Action Platform",
+      category: "ai-automation",
+      categoryLabel: "AI Agents & Workflow Automation",
+      thumbnail: "assets/images/project-ai.jpg",
+      summary: "Modular personal intelligence platform unifying opportunity discovery, email/calendar tracking, research, and approval-based workflow execution via n8n, FastAPI, PostgreSQL, and OpenRouter.",
+      metrics: [
+        { value: "9 Modules", label: "System Design" },
+        { value: "n8n + API", label: "Orchestration" },
+        { value: "In Dev", label: "Project Status" }
+      ],
+      techStack: ["n8n", "FastAPI", "PostgreSQL", "OpenRouter", "Python", "Google Apps Script"],
+      caseStudy: {
+        client: "Personal Intelligence & Automated Workflow System",
+        challenge: "Managing emails, calendars, internships, hackathons, scholarships, research notes, and deadlines across disconnected tools creates constant manual overhead and missed opportunities.",
+        solution: "Architected a modular system (ME, CAREER, GROWTH, RADAR, Research, Time, Inbox, Documents, Watchtower) where n8n orchestrates external ingestion, OpenRouter handles classification and extraction, FastAPI enforces domain logic, and PostgreSQL stores persistent personal context.",
+        keyFeatures: [
+          "Opportunity Discovery Engine scanning internships, hackathons, fellowships, scholarships, conferences, and jobs",
+          "Clear separation between n8n workflow orchestration and FastAPI domain APIs",
+          "Persistent PostgreSQL context layer for profile memory, applications, and reminders",
+          "Approval-based action workflows for outreach, scheduling, and document tracking"
+        ],
+        results: "Modular platform under active development with core orchestration, schema architecture, and opportunity-classification pipelines defined."
+      }
     },
     {
-      id: 3,
-      quote: "Clear communication, daily asynchronous progress updates, and robust API architecture. Zero technical debt and 100% intellectual property delivered as promised.",
-      author: "Chief Technology Officer",
-      role: "Enterprise Logistics",
-      company: "Verified Client Project",
-      rating: 5,
-      avatarInitials: "CT",
-      projectTag: "Enterprise Web Portal"
+      id: "qubit",
+      title: "Qubit — Digital Engineering Agency Platform",
+      category: "web-platform",
+      categoryLabel: "Web Architecture & Agency UI",
+      thumbnail: "assets/images/project-ecommerce.jpg",
+      summary: "Multi-page digital engineering agency website (distinct from QubitHRS) featuring service showcases, industry views, interactive portfolio filtering, theme switching, and GitHub Pages automation.",
+      liveUrl: "https://github.com/Rush1618/Qubit",
+      metrics: [
+        { value: "Multi-Page", label: "Web Architecture" },
+        { value: "Node.js", label: "Local Server" },
+        { value: "GitHub", label: "Open Repository" }
+      ],
+      techStack: ["HTML5", "CSS3", "JavaScript", "Node.js", "GitHub Actions", "GitHub Pages"],
+      caseStudy: {
+        client: "Qubit Agency Web Platform (Origin: DeTech Studio -> Qubit, separate from QubitHRS)",
+        challenge: "A digital engineering brand needs a structured multi-page web architecture with interactive filtering, motion, and automated deployment while keeping factual capabilities distinct from template placeholders.",
+        solution: "Engineered a responsive multi-page site covering services, industries, portfolio filtering, company info, and contact workflows, backed by a lightweight Node.js server and GitHub Actions Pages deployment.",
+        keyFeatures: [
+          "Dedicated multi-page architecture for services, industries, portfolio, about, and contact",
+          "Interactive portfolio category filtering, smooth animations, and theme switcher",
+          "Lightweight Node.js development server paired with GitHub Pages CI/CD workflow",
+          "Clean frontend separation of HTML, CSS, and modular JavaScript"
+        ],
+        results: "Published website repository on GitHub (Rush1618/Qubit) serving as a structured multi-page web engineering codebase."
+      }
+    },
+    {
+      id: "argus-vision",
+      title: "Argus Vision — ESP32-S3 TinyML Visual Defect Detection",
+      category: "embedded-iot",
+      categoryLabel: "Embedded AI & TinyML",
+      thumbnail: "assets/images/project-api.jpg",
+      summary: "Low-cost embedded computer vision system exploring on-device TinyML defect classification on ESP32-S3 and camera modules without cloud inference or expensive industrial hardware.",
+      metrics: [
+        { value: "ESP32-S3", label: "Edge Target" },
+        { value: "TinyML", label: "On-Device AI" },
+        { value: "Prototype", label: "Project Status" }
+      ],
+      techStack: ["ESP32-S3", "ESP32-CAM", "TinyML", "Computer Vision", "Embedded C/C++", "OLED Display"],
+      caseStudy: {
+        client: "Low-Cost Embedded Visual Inspection Research (~₹1,500–₹2,000 Target BOM)",
+        challenge: "Traditional industrial visual inspection relies on costly cameras, dedicated PCs, or cloud round-trips, placing automated quality checks out of reach for small workshops and educational labs.",
+        solution: "Designed an edge-AI inspection pipeline using an ESP32-S3 and OV2640/ESP32-CAM module to capture images, run quantized TinyML defect classification locally, and output status to a 1.3-inch OLED and serial logs.",
+        keyFeatures: [
+          "On-device image capture and preprocessing on ESP32-S3 microcontroller hardware",
+          "Lightweight quantized TinyML classification model for normal vs. defective parts",
+          "Local status reporting via 1.3-inch OLED display, audio feedback, and serial logging",
+          "Zero cloud dependency for low-latency, offline-capable inspection"
+        ],
+        results: "Hardware architecture, component BOM, and TinyML dataset-to-deployment workflow established for affordable edge visual inspection."
+      }
+    },
+    {
+      id: "exam-engine",
+      title: "Exam Engine — Structured Assessment & Testing Platform",
+      category: "web-platform",
+      categoryLabel: "Web Application & Assessment",
+      thumbnail: "assets/images/project-fintech.jpg",
+      summary: "Timed online examination and assessment delivery engine built for structured question banks, deterministic scoring, session state management, and clean candidate workflows.",
+      metrics: [
+        { value: "Timed", label: "Session Control" },
+        { value: "Automated", label: "Score Engine" },
+        { value: "Active", label: "Engineering Build" }
+      ],
+      techStack: ["JavaScript", "Node.js", "HTML5", "CSS3", "Assessment Logic"],
+      caseStudy: {
+        client: "Web-Based Examination & Evaluation Tooling",
+        challenge: "Ad-hoc quiz forms lack strict session timing, structured question navigation, and deterministic result calculation needed for formal practice and screening tests.",
+        solution: "Built a dedicated examination engine separating question bank data, timed test execution, response tracking, and automated evaluation into a fast, distraction-free web interface.",
+        keyFeatures: [
+          "Structured question bank rendering with clean navigation and response state tracking",
+          "Countdown session timer with automatic submission on expiry",
+          "Deterministic client/server scoring logic and instant result breakdown",
+          "Responsive layout engineered for distraction-free test taking"
+        ],
+        results: "Core assessment workflow implemented with modular question rendering, timing controls, and automated evaluation."
+      }
+    },
+    {
+      id: "personal-event-tracker",
+      title: "Personal Event Tracker — Milestone & Schedule Organizer",
+      category: "web-platform",
+      categoryLabel: "Productivity & Web Utility",
+      thumbnail: "assets/images/project-ecommerce.jpg",
+      summary: "Lightweight web utility for tracking personal events, deadlines, countdowns, and recurring milestones without the clutter of enterprise calendar suites.",
+      metrics: [
+        { value: "Zero-Bloat", label: "UX Focus" },
+        { value: "Instant", label: "Client State" },
+        { value: "Utility", label: "Project Type" }
+      ],
+      techStack: ["JavaScript", "HTML5", "CSS3", "Web Storage API"],
+      caseStudy: {
+        client: "Personal Productivity & Milestone Tracking Web App",
+        challenge: "Full calendar suites bury high-priority personal milestones and upcoming deadlines under meeting invites and complex scheduling views.",
+        solution: "Created a focused event tracker that surfaces upcoming dates, category tags, and countdown visibility in a fast, persistent browser-based interface.",
+        keyFeatures: [
+          "Create, categorize, and manage personal events and key deadlines",
+          "Immediate timeline and countdown visibility for upcoming commitments",
+          "Lightweight client-side persistence with fast load and zero account friction"
+        ],
+        results: "Clean, responsive personal scheduling utility focused on clarity and fast daily check-ins."
+      }
+    },
+    {
+      id: "prompt-pirates",
+      title: "Prompt Pirates — Structured AI Prompt Engineering Toolkit",
+      category: "ai-automation",
+      categoryLabel: "AI Tooling & Prompt Ops",
+      thumbnail: "assets/images/project-ai.jpg",
+      summary: "Prompt engineering workspace for structuring, organizing, testing, and reusing multi-step LLM prompts with consistent variables and output formats.",
+      metrics: [
+        { value: "Modular", label: "Prompt Library" },
+        { value: "LLM Ops", label: "Workflow Focus" },
+        { value: "Active", label: "AI Tooling" }
+      ],
+      techStack: ["JavaScript", "LLM Prompt Engineering", "HTML5", "CSS3"],
+      caseStudy: {
+        client: "AI Workflow & Prompt Management Toolkit",
+        challenge: "Effective prompts are routinely lost across chat histories or rewritten from scratch, leading to inconsistent model behavior across engineering and content tasks.",
+        solution: "Developed a structured prompt library and testing interface for categorizing reusable templates, parameter placeholders, and task-specific system instructions.",
+        keyFeatures: [
+          "Categorized repository of reusable prompt templates for coding, research, and automation",
+          "Parameterized prompt structure for repeatable inputs and predictable outputs",
+          "Fast search and copy workflows designed for daily AI-assisted engineering"
+        ],
+        results: "Streamlined prompt reuse and iteration across daily LLM workflows."
+      }
     }
   ],
+
+  testimonials: [],
 
   faqs: [
     {

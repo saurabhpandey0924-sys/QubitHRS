@@ -160,7 +160,7 @@
       gap: 12px;
       transform: translateY(100px);
       opacity: 0;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     `;
 
     toast.innerHTML = `

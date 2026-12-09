@@ -66,7 +66,7 @@
         <img src="${project.thumbnail}" alt="${project.title}" style="width: 100%; aspect-ratio: 16/9; object-fit: cover;">
       </div>
 
-      <div class="project-metrics-row" style="margin-bottom: 30px; padding: 18px 24px; background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.25);">
+      <div class="project-metrics-row" style="margin-bottom: 30px; padding: 18px 24px; background: rgba(15, 23, 42, 0.08); border-color: rgba(15, 23, 42, 0.25);">
         ${metricsHtml}
       </div>
 
@@ -96,7 +96,7 @@
       </div>
 
       <div style="background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); border-radius: var(--radius-md); padding: 20px; margin-bottom: 30px;">
-        <h4 style="font-size: 1.05rem; color: var(--accent-secondary); margin-bottom: 6px;">Business Outcome & Impact</h4>
+        <h4 style="font-size: 1.05rem; color: var(--accent-secondary); margin-bottom: 6px;">Project Status &amp; Engineering Scope</h4>
         <p style="font-size: 0.92rem; color: var(--text-primary);">${project.caseStudy.results}</p>
       </div>
 
@@ -105,11 +105,13 @@
           ${techHtml}
         </div>
         <div style="display: flex; gap: 12px;">
-          <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-            <span>Live Interactive Demo</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-          <a href="#contact" onclick="document.getElementById('project-modal').classList.remove('active'); document.body.style.overflow='auto';" class="btn btn-secondary btn-sm">
+          ${project.liveUrl ? `
+            <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <span>View Repository</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          ` : ''}
+          <a href="contact.html" onclick="document.getElementById('project-modal').classList.remove('active'); document.body.style.overflow='auto';" class="btn btn-secondary btn-sm">
             <span>Build Similar Project</span>
           </a>
         </div>

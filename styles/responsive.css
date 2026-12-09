@@ -390,7 +390,7 @@ img, svg, video, canvas {
 
   .service-title {
     font-size: 1.35rem !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     color: var(--text-primary) !important;
     margin-bottom: 12px !important;
   }
@@ -408,7 +408,7 @@ img, svg, video, canvas {
     gap: 8px !important;
     color: var(--accent-primary) !important;
     font-size: 0.88rem !important;
-    font-weight: 800 !important;
+    font-weight: 600 !important;
     letter-spacing: 0.08em !important;
     text-transform: uppercase !important;
     text-decoration: none !important;
@@ -500,7 +500,7 @@ img, svg, video, canvas {
 
   .process-title {
     font-size: 1.35rem !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     color: var(--text-primary) !important;
     margin-bottom: 12px !important;
   }
@@ -731,7 +731,7 @@ img, svg, video, canvas {
     padding-bottom: 14px !important;
     margin-bottom: 14px !important;
     font-size: 1.05rem !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     color: var(--text-primary) !important;
     text-align: left !important;
     display: flex !important;

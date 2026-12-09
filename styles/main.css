@@ -18,11 +18,15 @@
   /* Frosted Platinum Glass Header */
 
   /* Jet Black & Silver Text Hierarchy */
-  --text-primary: #0A0A0C;        /* Pure Jet Obsidian Black for highest contrast executive titles */
-  --text-secondary: #334155;      /* Refined Charcoal Slate for readable body text */
-  --text-muted: #475569;          /* Accessible Slate 600 for captions and metadata */
-  --text-invert: #FFFFFF;         /* Pure White invert on black buttons */
-  
+  --text-primary: #0A0A0C;
+  /* Pure Jet Obsidian Black for highest contrast executive titles */
+  --text-secondary: #334155;
+  /* Refined Charcoal Slate for readable body text */
+  --text-muted: #475569;
+  /* Accessible Slate 600 for captions and metadata */
+  --text-invert: #FFFFFF;
+  /* Pure White invert on black buttons */
+
   /* Jet Black & Platinum Silver Accents */
   --accent-primary: #0A0A0C;
   /* Jet Black Primary Action Color */
