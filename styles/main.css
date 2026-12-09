@@ -437,3 +437,45 @@ button {
     transform: translate(5vw, -15vh) scale(1.05) rotate(270deg);
   }
 }
+
+/* ==========================================================================
+   APPLE HIG & CRAFT FLOOR POLISH: SURFACES, FOCUS RINGS & TABULAR NUMERALS
+   ========================================================================== */
+::selection {
+  background: rgba(10, 10, 12, 0.16);
+  color: #0A0A0C;
+}
+
+body.qh-dark-page ::selection,
+body.qh-cinema-theme ::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid #0A0A0C;
+  outline-offset: 3px;
+}
+
+body.qh-dark-page :focus-visible,
+body.qh-cinema-theme :focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.qh-metric-val,
+.project-metric-val,
+.clean-metric-value,
+.clean-metric-val {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
