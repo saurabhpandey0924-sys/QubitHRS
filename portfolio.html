@@ -75,61 +75,68 @@
         </span>
         <span class="drawer-brand-name">QUBITHRS</span>
       </div>
-      <button class="nav-modal-close" id="nav-modal-close" aria-label="Close navigation">&times;</button>
+      <button class="nav-modal-close" id="nav-modal-close" aria-label="Close navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
     </div>
 
     <nav class="nav-modal-body">
-      <div class="drawer-section-label">DIRECT PAGES</div>
-      <ul class="nav-modal-list">
-        <li>
-          <a href="index.html" class="nav-modal-link">
-            <span class="drawer-num">01</span>
-            <span class="drawer-label">HOME & SERVICES (5 DIVISIONS)</span>
-            <span class="link-arrow">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="service-detail.html" class="nav-modal-link">
-            <span class="drawer-num">02</span>
-            <span class="drawer-label">SERVICE ARCHITECTURE DETAILS</span>
-            <span class="link-arrow">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="industries.html" class="nav-modal-link">
-            <span class="drawer-num">03</span>
-            <span class="drawer-label">INDUSTRIES WE SERVE</span>
-            <span class="link-arrow">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="portfolio.html" class="nav-modal-link active">
-            <span class="drawer-num">04</span>
-            <span class="drawer-label">PORTFOLIO & CASE STUDIES</span>
-            <span class="link-arrow">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="about.html" class="nav-modal-link">
-            <span class="drawer-num">05</span>
-            <span class="drawer-label">ABOUT QUBITHRS & MISSION</span>
-            <span class="link-arrow">&rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a href="contact.html" class="nav-modal-link highlight">
-            <span class="drawer-num">06</span>
-            <span class="drawer-label">CONTACT & INQUIRIES</span>
-            <span class="link-arrow">&rarr;</span>
-          </a>
-        </li>
-      </ul>
+      <div class="drawer-primary-col">
+        <ul class="nav-modal-list">
+          <li>
+            <a href="index.html" class="nav-modal-link">HOME</a>
+          </li>
+          <li class="drawer-accordion">
+            <button type="button" class="nav-modal-link drawer-accordion-toggle" aria-expanded="false">
+              <span>DIVISIONS</span>
+              <svg class="drawer-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="drawer-accordion-panel">
+              <a href="data-analytics.html" target="_blank" rel="noopener noreferrer" class="drawer-sub-link">Data
+                Analytics &amp; Business Intelligence</a>
+              <a href="ai-automation.html" target="_blank" rel="noopener noreferrer" class="drawer-sub-link">AI &amp;
+                Intelligent Automation</a>
+              <a href="software-web.html" target="_blank" rel="noopener noreferrer" class="drawer-sub-link">Software
+                &amp; Custom Web Development</a>
+              <a href="cloud-devops.html" target="_blank" rel="noopener noreferrer" class="drawer-sub-link">Cloud &amp;
+                DevOps Engineering</a>
+              <a href="cybersecurity-defense.html" target="_blank" rel="noopener noreferrer"
+                class="drawer-sub-link">Cybersecurity &amp; Digital Defense</a>
+            </div>
+          </li>
+          <li>
+            <a href="industries.html" class="nav-modal-link">INDUSTRIES</a>
+          </li>
+          <li>
+            <a href="portfolio.html" class="nav-modal-link active">PORTFOLIO</a>
+          </li>
+          <li>
+            <a href="about.html" class="nav-modal-link">ABOUT</a>
+          </li>
+          <li>
+            <a href="contact.html" class="nav-modal-link">CONTACT</a>
+          </li>
+        </ul>
+      </div>
 
       <div class="drawer-footer">
-        <div class="drawer-contact-card">
-          <div class="drawer-contact-item">
-            <span class="contact-lbl">Direct Email</span>
-            <a href="mailto:qubithrs@gmail.com" class="contact-val">qubithrs@gmail.com</a>
+        <div class="drawer-section-label">START A PROJECT</div>
+        <a href="contact.html" class="drawer-highlight-row">
+          <div class="drawer-highlight-left">
+            <div class="drawer-highlight-thumb">
+              <img src="assets/images/qh-logo-transparent.png" alt="QUBITHRS">
+            </div>
+            <div class="drawer-highlight-meta">
+              <span class="drawer-highlight-title">QUBITHRS Technology Solutions</span>
+              <span class="drawer-highlight-sub">qubithrs@gmail.com &bull; Response within 24 hours</span>
+            </div>
           </div>
           <div class="drawer-contact-item">
             <span class="contact-lbl">Response Commitment</span>

@@ -723,9 +723,17 @@
     'cybersecurity-defense'
   ];
 
+  const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+
   function initCleanSpecification() {
     const container = document.getElementById('service-detail-container');
     if (!container) return;
+
+    const lockedDivision = container.getAttribute('data-division');
+    if (lockedDivision && hasOwn(SERVICES_SPEC_DATA, lockedDivision)) {
+      renderCleanService(lockedDivision, false);
+      return;
+    }
 
     const urlParams = new URLSearchParams(window.location.search);
     let serviceId = urlParams.get('id') || 'data-analytics';
@@ -736,11 +744,11 @@
       'mobile-apps': 'software-web',
       'api-integration': 'software-web'
     };
-    if (legacyRedirects[serviceId]) {
+    if (hasOwn(legacyRedirects, serviceId)) {
       serviceId = legacyRedirects[serviceId];
     }
 
-    if (!SERVICES_SPEC_DATA[serviceId]) {
+    if (!hasOwn(SERVICES_SPEC_DATA, serviceId)) {
       serviceId = 'data-analytics';
     }
 
@@ -749,7 +757,8 @@
     window.addEventListener('popstate', () => {
       const params = new URLSearchParams(window.location.search);
       let navId = params.get('id') || 'data-analytics';
-      if (legacyRedirects[navId]) navId = legacyRedirects[navId];
+      if (hasOwn(legacyRedirects, navId)) navId = legacyRedirects[navId];
+      if (!hasOwn(SERVICES_SPEC_DATA, navId)) navId = 'data-analytics';
       renderCleanService(navId, false);
     });
   }
@@ -758,7 +767,9 @@
     const container = document.getElementById('service-detail-container');
     if (!container) return;
 
-    if (!SERVICES_SPEC_DATA[serviceId]) {
+    const isStandalone = Boolean(container.getAttribute('data-division'));
+
+    if (!hasOwn(SERVICES_SPEC_DATA, serviceId)) {
       serviceId = 'data-analytics';
     }
 
@@ -771,7 +782,7 @@
     const prevSpec = SERVICES_SPEC_DATA[prevKey];
     const nextSpec = SERVICES_SPEC_DATA[nextKey];
 
-    if (pushState && window.location.search !== `?id=${serviceId}`) {
+    if (!isStandalone && pushState && window.location.search !== `?id=${serviceId}`) {
       window.history.pushState({ id: serviceId }, '', `service-detail.html?id=${serviceId}`);
     }
 
@@ -787,6 +798,7 @@
             <span>BACK TO SERVICES</span>
           </a>
 
+          ${isStandalone ? '' : `
           <div class="clean-pager-controls">
             <span class="clean-pager-indicator">${currIdx + 1} of ${DIVISION_KEYS.length}</span>
             <button type="button" class="clean-pager-btn" data-service-id="${prevKey}" title="Previous: ${prevSpec.title}" aria-label="Previous service">
@@ -796,6 +808,7 @@
               Next &rarr;
             </button>
           </div>
+          `}
         </div>
 
         <!-- ========================================================

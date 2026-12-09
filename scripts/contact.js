@@ -32,7 +32,10 @@
         'mobile-apps': 'Software & Custom Web Development',
         'api-integration': 'Software & Custom Web Development'
       };
-      const mappedService = serviceMap[serviceParam] || serviceParam;
+      const hasOwn = Object.prototype.hasOwnProperty;
+      const mappedService = hasOwn.call(serviceMap, serviceParam)
+        ? serviceMap[serviceParam]
+        : String(serviceParam).slice(0, 80);
       if (serviceSelect) {
         for (let i = 0; i < serviceSelect.options.length; i++) {
           if (serviceSelect.options[i].value === mappedService || serviceSelect.options[i].text.toLowerCase().includes(serviceParam.toLowerCase())) {
@@ -55,7 +58,10 @@
         logistics: 'Logistics & Supply Chain',
         edtech: 'EdTech & Learning'
       };
-      const indName = industryNames[industryParam] || industryParam;
+      const hasOwnInd = Object.prototype.hasOwnProperty;
+      const indName = hasOwnInd.call(industryNames, industryParam)
+        ? industryNames[industryParam]
+        : String(industryParam).slice(0, 80);
       if (!messageInput.value) {
         messageInput.value = `Hi QUBITHRS, our team is interested in exploring a custom technology solution and architecture for the ${indName} vertical.`;
       }
@@ -91,6 +97,32 @@
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span>Sending Inquiry...</span>';
 
+      const submitToFormSubmit = async () => {
+        const fsRes = await fetch('https://formsubmit.co/ajax/qubithrs@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `New QUBITHRS Project Inquiry from ${payload.name}`,
+            _template: 'table',
+            _captcha: 'false',
+            name: payload.name,
+            email: payload.email,
+            phone: payload.phone || 'Not Provided',
+            service: payload.service || 'Not Specified',
+            timeline: payload.timeline || 'Not Specified',
+            message: payload.message
+          })
+        });
+        const fsData = await fsRes.json().catch(() => ({}));
+        if (!fsRes.ok || (fsData.success !== true && fsData.success !== 'true')) {
+          throw new Error(fsData.message || 'Email relay submission failed');
+        }
+        return fsData;
+      };
+
       const openMailtoFallback = () => {
         const subject = encodeURIComponent(`[Project Inquiry] ${payload.service || 'General'} - ${payload.name}`);
         const body = encodeURIComponent(
@@ -108,12 +140,18 @@
           body: JSON.stringify(payload)
         });
         if (res.status === 404 || res.status === 405) {
-          openMailtoFallback();
+          await submitToFormSubmit();
+          showToast('Thank you. Your inquiry has been received. Our solutions team will respond within 24 hours.', 'success');
+          form.reset();
           return;
         }
         const result = await res.json().catch(() => ({}));
         if (!res.ok || !result.ok) {
           throw new Error(result.error || 'Unable to send inquiry right now.');
+        }
+        // Best-effort email notification alongside local API persistence
+        if (!window.QUBITHRS_CONTACT_ENDPOINT) {
+          submitToFormSubmit().catch(() => {});
         }
         showToast(`Inquiry received (${result.id}). Our solutions team will respond within 24 hours.`, 'success');
         form.reset();
@@ -122,6 +160,12 @@
           openMailtoFallback();
           return;
         }
+        try {
+          if (!window.QUBITHRS_CONTACT_ENDPOINT && err.message === 'Email relay submission failed') {
+            openMailtoFallback();
+            return;
+          }
+        } catch {}
         showToast(err.message || 'Unable to send inquiry. Please email qubithrs@gmail.com.', 'error');
       } finally {
         submitBtn.disabled = false;

@@ -13,9 +13,9 @@ const PORTFOLIO_DATA = {
     location: "Global / Remote (IST / UTC+5:30)",
     email: "qubithrs@gmail.com",
     supportEmail: "supportqubithrs@gmail.com",
-    linkedin: "",
-    twitter: "",
-    instagram: ""
+    linkedin: "https://linkedin.com",
+    twitter: "https://x.com/qubithrs",
+    instagram: "https://www.instagram.com/qubithrs"
   },
 
   about: {
