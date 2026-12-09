@@ -517,10 +517,11 @@
 }
 
 .drawer-brand-name {
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: clamp(1.1rem, 1.7vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: #FFFFFF;
 }
 
@@ -542,7 +543,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
+  transition: opacity var(--transition-fast);
 }
 
 .nav-modal-close:hover {
@@ -566,13 +567,19 @@
   gap: 0;
 }
 
-.drawer-section-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: #94A3B8;
-  margin-bottom: 4px;
+.drawer-primary-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.04s,
+              transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.04s;
+}
+
+.nav-modal.open .drawer-primary-col {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .nav-modal-list {
@@ -592,16 +599,17 @@
 .drawer-accordion-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 13px 16px;
-  min-height: 48px;
-  border-radius: var(--radius-sm);
-  color: #E2E8F0;
-  font-family: var(--font-heading);
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
+  gap: 8px;
+  width: fit-content;
+  padding: 12px 0 !important;
+  min-height: auto;
+  border-radius: 0 !important;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "Times New Roman", Times, Georgia, serif !important;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   text-decoration: none;
   background: transparent !important;
   border: none !important;
@@ -611,24 +619,8 @@
   transition: opacity var(--transition-fast), color var(--transition-fast);
 }
 
-.drawer-num {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: #64748B;
-  font-weight: 600;
-}
-
-.drawer-label {
-  flex: 1;
-}
-
-.nav-modal-link .link-arrow {
-  font-size: 1.1rem;
-  color: #64748B;
-  transition: transform var(--transition-fast), color var(--transition-fast);
-}
-
-.nav-modal-link:hover {
+.nav-modal-link:hover,
+.drawer-accordion-toggle:hover {
   color: #FFFFFF;
   background: transparent !important;
   border: none !important;
@@ -690,49 +682,12 @@
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   flex-direction: column;
-  gap: 14px;
-}
-
-.drawer-contact-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.drawer-contact-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.contact-lbl {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: #94A3B8;
-  letter-spacing: 0.08em;
-}
-
-.contact-val {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #FFFFFF;
-  text-decoration: none;
-}
-
-.contact-val:hover {
-  text-decoration: underline;
-}
-
-.drawer-cta-btn {
+  gap: 16px;
   width: 100%;
-  justify-content: center;
-  background: #FFFFFF !important;
-  color: #0A0A0C !important;
-  font-weight: 600;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
+              transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
 }
 
 .nav-modal.open .drawer-footer {

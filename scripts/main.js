@@ -1515,10 +1515,10 @@ function initCinematicSlideNav() {
   }
   window.addEventListener('hashchange', alignHashSlide);
 
-  // Make each division slide open its individual service-detail page when clicked
+  // Make each division slide open its dedicated division page when clicked
   const divisionSlides = document.querySelectorAll('.qh-slide[id^="division-"]');
   divisionSlides.forEach(slide => {
-    const detailLink = slide.querySelector('a[href^="service-detail.html"]');
+    const detailLink = slide.querySelector('.qh-slide-content a.qh-btn[href]');
     if (!detailLink) return;
     const targetHref = detailLink.getAttribute('href');
     if (!targetHref) return;
