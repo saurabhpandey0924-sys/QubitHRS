@@ -19,6 +19,21 @@
     const urlParams = new URLSearchParams(window.location.search);
     const serviceParam = urlParams.get('service');
     const industryParam = urlParams.get('industry');
+    const timelineParam = urlParams.get('timeline');
+    const scopeParam = urlParams.get('scope');
+
+    if (timelineParam && timelineSelect) {
+      for (let i = 0; i < timelineSelect.options.length; i++) {
+        if (timelineSelect.options[i].value === timelineParam || timelineSelect.options[i].text.toLowerCase().includes(timelineParam.toLowerCase())) {
+          timelineSelect.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    if (scopeParam && messageInput && !messageInput.value) {
+      messageInput.value = `Configured Project Scope:\n${String(scopeParam).slice(0, 800).replace(/ \| /g, '\n')}`;
+    }
 
     if (serviceParam) {
       const serviceMap = {

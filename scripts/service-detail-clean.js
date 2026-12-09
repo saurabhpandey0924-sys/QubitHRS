@@ -33,12 +33,12 @@
       badge: 'DIVISION 01 • DATA INTELLIGENCE & BI',
       title: 'Data Analytics & Business Intelligence',
       subtitle: 'Transform fragmented enterprise data into high-speed executive dashboards, automated ETL pipelines, and predictive intelligence that power decisive business growth.',
-      overview: 'Our data analytics and business intelligence division engineers robust data warehouses, automated pipeline architectures, and interactive visualization platforms. We unify disparate business databases into an audited single source of truth, enabling leadership teams to make high-confidence, data-backed decisions with sub-second query response times.',
+      overview: 'Our data analytics and business intelligence division engineers robust data warehouses, automated pipeline architectures, and interactive visualization platforms. We unify disparate business databases into an audited single source of truth, enabling leadership teams to make high-confidence, data-backed decisions with low-latency query response times.',
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
         { label: 'Data Accuracy', value: '100% Reconciled' },
-        { label: 'Pipeline Speed', value: 'Sub-Second Query' },
-        { label: 'Post-Launch Warranty', value: '30 Days' }
+        { label: 'Pipeline Speed', value: 'Low-Latency Query' },
+        { label: 'Support Window', value: '30 Days' }
       ],
       whatsIncluded: [
         {
@@ -118,13 +118,13 @@
       ],
       capabilities: [
         {
-          title: 'Sub-Second Query Aggregations & Caching',
+          title: 'Low-Latency Query Aggregations & Caching',
           desc: 'Warehouse clustering, partition pruning, and pre-aggregated rollups that load multi-gigabyte queries in under 500 milliseconds.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
         },
         {
           title: 'Zero Data Loss ETL Fault Tolerance',
-          desc: 'Idempotent ingestion pipelines with automated dead-letter queues and transaction rollback guarantees preventing corrupt or lost records.',
+          desc: 'Idempotent ingestion pipelines with automated dead-letter queues and transaction rollback controls preventing corrupt or lost records.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
         },
         {
@@ -134,7 +134,7 @@
         },
         {
           title: 'Granular Row & Column Access Security',
-          desc: 'Fine-grained data governance guaranteeing sensitive financial and PII customer columns are masked based on organizational role.',
+          desc: 'Fine-grained data governance ensuring sensitive financial and PII customer columns are masked based on organizational role.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
         },
         {
@@ -155,12 +155,12 @@
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
-          title: 'Single Source of Truth Guarantee',
+          title: 'Single Source of Truth Architecture',
           desc: 'We eliminate conflicting numbers between sales, finance, and marketing by building reconciled, mathematically verified data models.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
-          title: '30-Day Post-Launch Pipeline Warranty',
+          title: '30-Day Post-Launch Support Window',
           desc: 'Complimentary 30-day post-deployment warranty ensuring pipelines execute reliably with zero cron failures or broken schemas.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
@@ -219,7 +219,7 @@
         },
         {
           step: '07',
-          title: 'Full IP Transfer & 30-Day Active Warranty',
+          title: 'Full IP Transfer & 30-Day Support Window',
           duration: 'Phase 7',
           desc: 'Complete transfer of all query repositories, credentials, documentation, and 30-day active bugfix warranty.'
         }
@@ -235,7 +235,7 @@
         { title: 'Professional Services & Consulting', desc: 'Billable utilization metrics, project profitability margins, resource allocation, and cash collection cycles.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' }
       ],
       faqs: [
-        { q: 'How do you guarantee that our business numbers are 100% accurate?', a: 'We implement automated data reconciliation scripts that mathematically verify warehouse aggregations against raw source ledgers at every ingestion phase, ensuring zero discrepancies.' },
+        { q: 'How do you verify warehouse reconciliation accuracy?', a: 'We implement automated data reconciliation scripts that mathematically verify warehouse aggregations against raw source ledgers at every ingestion phase, ensuring zero discrepancies.' },
         { q: 'Can we integrate data from multiple different platforms (e.g. Stripe, Shopify, ERP)?', a: 'Yes. We build unified ETL pipelines that pull from diverse REST APIs, SQL databases, and webhooks, normalizing everything into a centralized warehouse schema.' },
         { q: 'Do we own the data warehouse and dashboard source code?', a: 'Yes, 100%. All SQL queries, dbt models, Airflow pipelines, and frontend dashboard repositories belong completely to your organization with zero proprietary platform lock-in.' },
         { q: 'How is project pricing and development structured?', a: 'We work on transparent, milestone-based sprints tied to concrete deliverables (e.g. Data Audit, Pipeline Setup, Dashboard Build). Clear scopes and invoices are agreed upon before starting.' },
@@ -255,7 +255,7 @@
         { label: 'Delivery Model', value: 'Milestone-Based' },
         { label: 'Automation Accuracy', value: '99.5%+ Verified' },
         { label: 'Data Privacy', value: '100% Zero-Leak' },
-        { label: 'Post-Launch Warranty', value: '30 Days' }
+        { label: 'Support Window', value: '30 Days' }
       ],
       whatsIncluded: [
         { num: '01', title: 'Custom Autonomous AI Agents & Copilots', desc: 'Goal-driven AI agents capable of multi-step reasoning, external tool execution, and self-correction.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
@@ -294,7 +294,7 @@
       whyChooseUs: [
         { title: '100% IP & Custom Code Ownership', desc: 'All prompt pipelines, agent code, custom models, and database vector tables belong exclusively to you.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Enterprise Data Privacy & Security', desc: 'We build with SOC2-compliant enterprise endpoints and zero-data retention agreements.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: '30-Day Post-Launch Warranty', desc: 'Comprehensive post-deployment warranty ensuring high uptime, prompt tuning, and zero hallucinations.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: '30-Day Support Window', desc: 'Comprehensive post-deployment warranty ensuring high uptime, prompt tuning, and zero hallucinations.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'High Token Efficiency & Cost Optimization', desc: 'Engineered with intelligent caching and model routing to slash recurring API costs by up to 70%.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Daily Video Progress Updates', desc: 'Loom walkthroughs demonstrating live prompt test results, latency benchmarks, and feature progress.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Fixed Milestone Pricing', desc: 'Clear deliverables and fixed fees so you can implement advanced AI without open-ended hourly billing.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' }
@@ -306,7 +306,7 @@
         { step: '04', title: 'Agent Integration & Tool Connectors', duration: 'Phase 4', desc: 'Connecting agents to CRM systems, databases, WhatsApp/email APIs, and building streaming UIs.' },
         { step: '05', title: 'Safety, Hallucination & Pen-Testing Audit', duration: 'Phase 5', desc: 'Stress-testing edge cases, prompt injection defense, and verifying 99.5%+ extraction accuracy.' },
         { step: '06', title: 'Production Cloud Deployment & Monitoring', duration: 'Phase 6', desc: 'Deploying containerized microservices with token observability, error fallbacks, and alerts.' },
-        { step: '07', title: 'Handover & 30-Day Active Warranty', duration: 'Phase 7', desc: 'Complete code and prompt repository transfer, staff training, and 30-day active warranty support.' }
+        { step: '07', title: 'Handover & 30-Day Support Window', duration: 'Phase 7', desc: 'Complete code and prompt repository transfer, staff training, and 30-day active warranty support.' }
       ],
       industries: [
         { title: 'Customer Support & Helpdesks', desc: 'Resolving 80%+ of incoming tier-1 support queries instantly with verified knowledge citations.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14z"/></svg>' },
@@ -334,12 +334,12 @@
       badge: 'DIVISION 03 • ENTERPRISE ENGINEERING',
       title: 'Software & Custom Web Development',
       subtitle: 'We engineer high-performance web applications, enterprise portals, ERP systems, CRM solutions, and modern digital platforms tailored to your exact business operations.',
-      overview: 'Our software engineering division builds enterprise-grade web applications, corporate portals, and complex business management platforms. We engineer every project with sub-second page performance, zero technical debt, rock-solid security, and scalable cloud architectures designed for rapid business growth.',
+      overview: 'Our software engineering division builds production-grade web applications, corporate portals, and custom business platforms with low-latency performance, clean modular architecture, hardened security, and scalable cloud infrastructure.',
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
         { label: 'Code & IP Ownership', value: '100% Transfer' },
         { label: 'Core Web Vitals', value: '90+ Target' },
-        { label: 'Post-Launch Warranty', value: '30 Days' }
+        { label: 'Support Window', value: '30 Days' }
       ],
       whatsIncluded: [
         {
@@ -419,12 +419,12 @@
       ],
       capabilities: [
         {
-          title: 'Sub-Second Edge Performance & Core Web Vitals',
+          title: 'Low-Latency Edge Performance & Core Web Vitals',
           desc: 'Bundle tree-shaking, Server-Side Rendering (SSR), and global CDN distribution engineered for fast page loads and Core Web Vitals.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
         },
         {
-          title: 'Zero Technical Debt Architecture',
+          title: 'clean modular architecture Architecture',
           desc: 'Clean, strictly typed TypeScript codebases with modular component boundaries and enterprise maintainability standards.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
         },
@@ -444,8 +444,8 @@
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
         },
         {
-          title: 'Fluid Motion Interfaces & Museum-Grade Polish',
-          desc: 'Award-winning minimalist design, effortless mobile responsiveness, tactile micro-interactions, and pristine typography.',
+          title: 'Clean, Responsive Interface Engineering',
+          desc: 'Precision minimalist design, responsive mobile layouts, tactile micro-interactions, and pristine typography.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
         }
       ],
@@ -461,7 +461,7 @@
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
-          title: '30-Day Post-Launch Bugfix Warranty',
+          title: '30-Day Post-Launch Bugfix Support',
           desc: 'Every project includes a comprehensive 30-day post-launch warranty covering any bugs, edge-case fixes, and server stability monitoring.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
@@ -527,7 +527,7 @@
       ],
       industries: [
         { title: 'FinTech & Banking', desc: 'Secure payment portals, automated invoice workflows, ledger synchronizations, and compliance audit logging.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
-        { title: 'HealthTech & MedTech', desc: 'HIPAA-compliant patient portals, doctor appointment scheduling, telemedicine video engines, and medical record sync.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3z"/></svg>' },
+        { title: 'HealthTech & MedTech', desc: 'Encryption-ready patient portals, doctor appointment scheduling, telemedicine video engines, and medical record sync.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3z"/></svg>' },
         { title: 'E-Commerce & Omnichannel', desc: 'High-volume storefronts, multi-warehouse inventory management, 1-click checkout, and shipping carrier integrations.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14z"/></svg>' },
         { title: 'B2B SaaS & Tech Startups', desc: 'Multi-tenant cloud applications, automated recurring billing, organization workspaces, and developer API portals.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
         { title: 'Logistics & Supply Chain', desc: 'Real-time fleet tracking, automated warehouse dispatch dashboards, driver apps, and freight invoice management.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="13" x="1" y="6" rx="2"/></svg>' },
@@ -538,7 +538,7 @@
       faqs: [
         { q: 'How is the development timeline determined for custom web software?', a: 'Timelines are determined based on the specific architectural scope and features agreed upon during Discovery. We structure delivery into milestone sprints with concrete review deliverables.' },
         { q: 'Do we receive full ownership of the source code and intellectual property?', a: 'Yes. Upon final sign-off and milestone completion, all custom-authored source code, database schemas, design systems, and repositories are transferred to your company with zero vendor lock-in.' },
-        { q: 'What modern technologies and frameworks do you use?', a: 'We engineer using modern, enterprise-proven stacks including React 19, Next.js 15, TypeScript, Node.js, Python, PostgreSQL, Redis, and Tailwind CSS, hosted on AWS, Cloudflare, or Vercel with zero technical debt.' },
+        { q: 'What modern technologies and frameworks do you use?', a: 'We engineer using modern, enterprise-proven stacks including React 19, Next.js 15, TypeScript, Node.js, Python, PostgreSQL, Redis, and Tailwind CSS, hosted on AWS, Cloudflare, or Vercel with clean modular architecture.' },
         { q: 'How is payment and project contracting structured?', a: 'We work on transparent, milestone-based terms tied to completed sprint deliverables. Formal contracts, NDAs, and international invoices are provided for every project.' },
         { q: 'Can you integrate with our existing database, ERP, or legacy backend?', a: 'Yes, absolutely. Our engineering squad routinely audits and integrates with existing SQL/NoSQL databases, legacy ERP systems (SAP, Odoo, custom), internal microservices, and third-party APIs with zero operational disruption.' },
         { q: 'What warranty and maintenance support is provided after launch?', a: 'Every project includes 30 days of complimentary post-launch support and warranty covering bug fixes and server monitoring. We also provide flexible monthly retainer packages for continuous feature development and DevOps maintenance.' }
@@ -556,7 +556,7 @@
         { label: 'Delivery Model', value: 'Milestone-Based' },
         { label: 'Availability Target', value: '99.9% Multi-Zone' },
         { label: 'Deployment Flow', value: 'Zero-Downtime' },
-        { label: 'Post-Launch Warranty', value: '30 Days' }
+        { label: 'Support Window', value: '30 Days' }
       ],
       whatsIncluded: [
         { num: '01', title: 'Cloud Infrastructure Architecture (AWS, GCP, Azure)', desc: 'Enterprise VPC design, multi-zone redundancy, auto-scaling compute groups, and secure cloud networking.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
@@ -566,7 +566,7 @@
         { num: '05', title: 'Database Replication, Failover & High Availability', desc: 'Master-replica PostgreSQL/MySQL topologies with automated health checks, zero-data-loss failover, and PgBouncer.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>' },
         { num: '06', title: 'Cloud Cost Optimization & FinOps (Up to 50% Savings)', desc: 'Auditing oversized instances, rightsizing clusters, reserved capacity planning, and eliminating idle waste.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>' },
         { num: '07', title: 'Distributed Caching & Global Edge CDN (Cloudflare)', desc: 'Configuring edge caching, HTTP/3 transport, asset minification, and SSL terminations across global edge nodes.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>' },
-        { num: '08', title: '24/7 Monitoring, Logging & Alerting Telemetry', desc: 'Datadog, Prometheus, Grafana, and Sentry integration with real-time Slack and PagerDuty incident alerting.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>' },
+        { num: '08', title: 'Automated Monitoring, Logging & Alerting Telemetry', desc: 'Datadog, Prometheus, Grafana, and Sentry integration with real-time Slack and PagerDuty incident alerting.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>' },
         { num: '09', title: 'Automated Disaster Recovery & Point-in-Time Backups', desc: 'Encrypted off-site backups, automated daily snapshot verification, and sub-15-minute recovery playbooks.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' },
         { num: '10', title: 'Zero-Trust IAM & Cloud Security Controls', desc: 'Least-privilege cloud IAM roles, HashiCorp Vault secrets management, private subnets, and bastion hosts.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' }
       ],
@@ -595,7 +595,7 @@
       whyChooseUs: [
         { title: 'Full Infrastructure & Script Ownership', desc: 'All Terraform files, Dockerfiles, and CI/CD pipelines belong entirely to your company in your own cloud account.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: '99.9% Multi-Zone Availability', desc: 'Engineered with auto-healing containers, multi-zone database replicas, and redundant cloud load balancers.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: '30-Day Post-Launch Warranty', desc: 'Full 30-day warranty covering CI/CD pipelines, container orchestration, and server monitoring stability.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: '30-Day Support Window', desc: 'Full 30-day warranty covering CI/CD pipelines, container orchestration, and server monitoring stability.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Significant Cloud Bill Reduction', desc: 'Our architecture audits routinely cut recurring AWS and GCP cloud infrastructure bills by 25% to 50%.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Daily Async Loom Video Walkthroughs', desc: 'Direct screen recordings demonstrating infrastructure tests, load stress benchmarks, and CI/CD runs.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Fixed Milestone-Based Sprints', desc: 'Transparent deliverable contracts with clearly defined milestones and zero unexpected hourly bills.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' }
@@ -607,10 +607,10 @@
         { step: '04', title: 'Automated CI/CD Pipeline Implementation', duration: 'Phase 4', desc: 'Building GitHub Actions workflows for automated linting, test suites, container publishing, and deploys.' },
         { step: '05', title: 'High-Availability QA & Chaos Testing', duration: 'Phase 5', desc: 'Simulating instance terminations, traffic surges, and database failover drills to verify zero-downtime resilience.' },
         { step: '06', title: 'Production Cutover & Monitoring Launch', duration: 'Phase 6', desc: 'Executing DNS cutover, setting up Datadog/Grafana telemetry alerts, and validating live application health.' },
-        { step: '07', title: 'Handover, Runbook Delivery & 30-Day Warranty', duration: 'Phase 7', desc: 'Delivering comprehensive architecture runbooks, team training, full repository transfer, and 30-day warranty.' }
+        { step: '07', title: 'Handover, Runbook Delivery & 30-Day Support (Scoped)', duration: 'Phase 7', desc: 'Delivering comprehensive architecture runbooks, team training, full repository transfer, and 30-day warranty.' }
       ],
       industries: [
-        { title: 'High-Scale B2B SaaS Platforms', desc: 'Multi-tenant cloud architecture, automated customer tenant provisioning, and sub-second API latency.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
+        { title: 'High-Scale B2B SaaS Platforms', desc: 'Multi-tenant cloud architecture, automated customer tenant provisioning, and low-latency API routing.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
         { title: 'FinTech & High-Frequency Trading', desc: 'Low-latency private networking, encrypted VPC endpoints, and strict SOC2 access boundaries.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
         { title: 'E-Commerce Flash-Sale Stores', desc: 'Auto-scaling compute clusters handling 100x traffic spikes during product launches without degradation.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14z"/></svg>' },
         { title: 'HealthTech & Telemedicine Portals', desc: 'HIPAA-compliant encrypted cloud storage, immutable audit logging, and automated daily backups.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3z"/></svg>' },
@@ -634,13 +634,13 @@
       divisionNumber: '05',
       badge: 'DIVISION 05 • ZERO-TRUST DEFENSE',
       title: 'Cybersecurity & Digital Defense',
-      subtitle: 'Shield your digital applications, server infrastructure, and customer records with zero-trust architecture, rigorous penetration testing, and 24/7 security auditing.',
+      subtitle: 'Shield your digital applications, server infrastructure, and customer records with zero-trust architecture, rigorous penetration testing, and continuous automated security auditing.',
       overview: 'Our cybersecurity division protects your enterprise against data breaches, ransomware, DDoS attacks, and sophisticated web application vulnerabilities. We audit existing systems, patch critical security holes, configure automated firewalls, and enforce strict Zero-Trust access policies.',
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
         { label: 'Vulnerability Coverage', value: 'OWASP Top 10' },
         { label: 'Breach Prevention', value: 'Zero-Tolerance' },
-        { label: 'Post-Launch Warranty', value: '30 Days' }
+        { label: 'Support Window', value: '30 Days' }
       ],
       whatsIncluded: [
         { num: '01', title: 'Full-Stack Web Application Vulnerability Audits', desc: 'Comprehensive source code analysis and dynamic testing against OWASP Top 10 vulnerabilities.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
@@ -671,7 +671,7 @@
       capabilities: [
         { title: 'Strict Zero-Trust Access Architecture', desc: 'Never trust, always verify. Every request is authenticated, authorized, and logged regardless of origin.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
         { title: 'OWASP Top 10 Total Hardening', desc: 'Zero tolerance for SQL injection, Cross-Site Scripting (XSS), Broken Access Control, and SSRF.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
-        { title: 'Sub-Second DDoS Mitigation Shield', desc: 'Automatic Layer 3, 4, and 7 volumetric DDoS protection stopping high-throughput traffic floods.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
+        { title: 'Automated DDoS Mitigation Shield', desc: 'Automatic Layer 3, 4, and 7 volumetric DDoS protection stopping high-throughput traffic floods.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
         { title: 'Tamper-Proof Audit Logging', desc: 'Immutable write-only audit trails capturing administrative actions, logins, and permission elevations.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>' },
         { title: 'Automated Encryption at Rest & in Flight', desc: 'AES-256 database column encryption and mandatory TLS 1.3 transport encryption across all endpoints.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/></svg>' },
         { title: 'Automated Disaster Recovery Testing', desc: 'Regular automated database restoration drills ensuring zero data loss and sub-15-minute recovery times.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/></svg>' }
@@ -679,7 +679,7 @@
       whyChooseUs: [
         { title: 'Actionable Executive & Technical Reports', desc: 'Clear, prioritized vulnerability reports with step-by-step code remediations, not just automated tool output.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Zero Operational Downtime', desc: 'All penetration tests and security patches are executed safely without interrupting your live customer transactions.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: '30-Day Post-Patch Warranty', desc: 'Full 30-day warranty including re-testing of patched vulnerabilities to guarantee the exploit is completely neutralized.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: '30-Day Post-Patch Verification', desc: 'Full 30-day warranty including re-testing of patched vulnerabilities to verify patched vulnerabilities are resolved.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Avoid Costly Breach Fines & Reputation Loss', desc: 'Proactive defense is 100x cheaper than remediating a public customer data breach or ransomware ransom.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Daily Video Walkthroughs', desc: 'Confidential Loom video debriefs explaining discovered vulnerabilities and demonstrating applied fixes.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
         { title: 'Fixed-Price Security Audits', desc: 'Transparent audit scopes with clearly defined deliverables and no surprise hourly fees.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' }
@@ -691,7 +691,7 @@
         { step: '04', title: 'Prioritized Vulnerability Report', duration: 'Phase 4', desc: 'Delivering an executive summary and detailed engineering guide with CVSS severity ratings.' },
         { step: '05', title: 'Security Remediation & Code Patching', duration: 'Phase 5', desc: 'Applying code patches, firewall rules, and IAM security controls to neutralize discovered risks.' },
         { step: '06', title: 'Validation Re-Test & Verification', duration: 'Phase 6', desc: 'Re-running exploit payloads to prove every vulnerability has been completely resolved.' },
-        { step: '07', title: 'Security Sign-Off & 30-Day Warranty', duration: 'Phase 7', desc: 'Issuing formal audit attestation certificate, emergency incident playbook, and 30-day warranty.' }
+        { step: '07', title: 'Security Sign-Off & 30-Day Support (Scoped)', duration: 'Phase 7', desc: 'Issuing formal audit attestation certificate, emergency incident playbook, and 30-day warranty.' }
       ],
       industries: [
         { title: 'FinTech, Crypto & Banking', desc: 'PCI-DSS compliance readiness, smart contract audits, and banking-grade API penetration tests.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
@@ -819,8 +819,8 @@
           <h1 class="clean-hero-title">${s.title}</h1>
           <p class="clean-hero-subtitle">${s.subtitle}</p>
           <div class="clean-hero-actions">
-            <a href="contact.html?service=${s.id}" class="btn-clean-primary" style="background:#FFFFFF !important; color:#000000 !important; border:1px solid #FFFFFF !important;">
-              <span style="color:#000000 !important; font-weight: 600 !important; font-family:var(--font-heading) !important; font-size:0.95rem !important;">Start a Project</span>
+            <a href="scope.html" class="btn-clean-primary" style="background:#FFFFFF !important; color:#000000 !important; border:1px solid #FFFFFF !important;">
+              <span style="color:#000000 !important; font-weight: 600 !important; font-family:var(--font-heading) !important; font-size:0.95rem !important;">Scope Your Project</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" style="stroke:#000000 !important; color:#000000 !important;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
             <a href="#service-overview" class="btn-clean-ghost">
@@ -835,7 +835,6 @@
              ======================================================== -->
         <section class="clean-block clean-overview-block" id="service-overview">
           <div class="clean-block-header">
-            <span class="clean-block-tag">// 02. EXECUTIVE OVERVIEW</span>
             <h2 class="clean-block-title">Overview & Delivery Commitments</h2>
           </div>
           <div class="clean-overview-card">
@@ -856,7 +855,6 @@
              ======================================================== -->
         <section class="clean-block" id="service-whats-included">
           <div class="clean-block-header">
-            <span class="clean-block-tag">// 03. SERVICE SCOPE</span>
             <h2 class="clean-block-title">What's Included in This Division</h2>
             <p class="clean-block-desc">A complete breakdown of the 10 core service modules engineered under this division.</p>
           </div>
@@ -879,7 +877,6 @@
              ======================================================== -->
         <section class="clean-block" id="service-technologies">
           <div class="clean-block-header">
-            <span class="clean-block-tag">// 04. CORE STACK</span>
             <h2 class="clean-block-title">Technologies & Frameworks</h2>
             <p class="clean-block-desc">Engineered exclusively with modern, battle-tested languages, databases, and cloud infrastructures.</p>
           </div>
@@ -901,7 +898,6 @@
              ======================================================== -->
         <section class="clean-block" id="service-capabilities">
           <div class="clean-block-header">
-            <span class="clean-block-tag">// 05. ARCHITECTURAL RIGOR</span>
             <h2 class="clean-block-title">Engineering Capabilities</h2>
             <p class="clean-block-desc">Built according to enterprise standards for high concurrency, zero-trust security, and horizontal scalability.</p>
           </div>
@@ -921,7 +917,6 @@
              ======================================================== -->
         <section class="clean-block" id="service-why-choose-us">
           <div class="clean-block-header">
-            <span class="clean-block-tag">// 06. THE QUBITHRS ADVANTAGE</span>
             <h2 class="clean-block-title">Why Choose QUBITHRS</h2>
             <p class="clean-block-desc">We eliminate agency bloat and deliver structured engineering quality with documented terms.</p>
           </div>
@@ -943,7 +938,6 @@
              ======================================================== -->
         <section class="clean-block" id="service-process">
           <div class="clean-block-header">
-            <span class="clean-block-tag">// 07. DELIVERY ROADMAP</span>
             <h2 class="clean-block-title">7-Step Development Process</h2>
             <p class="clean-block-desc">A structured, transparent engineering methodology from kickoff to production handover.</p>
           </div>
@@ -972,7 +966,6 @@
              ======================================================== -->
         <section class="clean-block" id="service-industries">
           <div class="clean-block-header">
-            <span class="clean-block-tag">// 08. SECTORS SERVED</span>
             <h2 class="clean-block-title">Industries & Client Verticals</h2>
             <p class="clean-block-desc">Bespoke technical solutions tailored to the compliance and operational demands of distinct industries.</p>
           </div>
@@ -992,7 +985,6 @@
              ======================================================== -->
         <section class="clean-block" id="service-faqs">
           <div class="clean-block-header">
-            <span class="clean-block-tag">// 09. TRANSPARENCY & CLARITY</span>
             <h2 class="clean-block-title">Frequently Asked Questions</h2>
             <p class="clean-block-desc">Direct answers regarding timelines, intellectual property, pricing, and post-launch support.</p>
           </div>
@@ -1020,11 +1012,11 @@
           <div class="clean-cta-badge">KICKOFF INQUIRY</div>
           <h2 class="clean-cta-title">Ready to Engineer Your Solution?</h2>
           <p class="clean-cta-subtitle">
-            Share your project requirements with our engineering leads. We provide an architectural roadmap, sprint timeline, and fixed proposal within 24 hours.
+            Share your project requirements with our engineering leads. We provide an architectural roadmap, sprint timeline, and scoped proposal within 1 business day.
           </p>
           <div class="clean-cta-actions">
-            <a href="contact.html?service=${s.id}" class="btn-clean-primary" style="background:#FFFFFF !important; color:#000000 !important; border:1px solid #FFFFFF !important;">
-              <span style="color:#000000 !important; font-weight: 600 !important; font-family:var(--font-heading) !important; font-size:1rem !important;">Start a Project</span>
+            <a href="scope.html" class="btn-clean-primary" style="background:#FFFFFF !important; color:#000000 !important; border:1px solid #FFFFFF !important;">
+              <span style="color:#000000 !important; font-weight: 600 !important; font-family:var(--font-heading) !important; font-size:1rem !important;">Scope Your Project</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" style="stroke:#000000 !important; color:#000000 !important;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
             <a href="mailto:qubithrs@gmail.com" class="clean-cta-email-btn">
@@ -1036,7 +1028,7 @@
             <span class="clean-trust-pill">&bull; Under 24h Response</span>
             <span class="clean-trust-pill">&bull; 100% IP Transfer</span>
             <span class="clean-trust-pill">&bull; Fixed Milestone Pricing</span>
-            <span class="clean-trust-pill">&bull; 30-Day Warranty</span>
+            <span class="clean-trust-pill">&bull; 30-Day Support (Scoped)</span>
           </div>
         </section>
       </div>

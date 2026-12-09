@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Work With QUBITHRS | Project &amp; Service Configurator</title>
+  <meta name="description"
+    content="Select your engineering services, target industry, deliverables, and timeline to scope your project with QUBITHRS Technology Solutions.">
+  <meta name="author" content="QUBITHRS TECHNOLOGY SOLUTIONS">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://qubithrs.com/scope.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qubithrs.com/scope.html">
+  <meta property="og:title" content="Work With QUBITHRS | Project &amp; Service Configurator">
+  <meta property="og:description"
+    content="Configure your services, industry, deliverables, and timeline before starting a discovery inquiry with QUBITHRS.">
+  <meta property="og:image" content="https://qubithrs.com/assets/images/qh-logo-badge.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Work With QUBITHRS | Project &amp; Service Configurator">
+  <meta name="twitter:description"
+    content="Configure your services, industry, deliverables, and timeline before starting a discovery inquiry with QUBITHRS.">
+  <meta name="twitter:image" content="https://qubithrs.com/assets/images/qh-logo-badge.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <link rel="stylesheet" href="styles/main.css?v=33">
+  <link rel="stylesheet" href="styles/components.css?v=33">
+  <link rel="stylesheet" href="styles/responsive.css?v=33">
+
+  <style>
+    .scope-step-card {
+      background: #0A0A0C;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .scope-step-heading {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+    .scope-step-sub {
+      font-size: 0.92rem;
+      color: #94A3B8;
+      margin-bottom: 18px;
+    }
+    .scope-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .scope-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .scope-option-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .scope-option-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+    .scope-option-btn.active {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #0A0A0C;
+      font-weight: 600;
+    }
+    .scope-option-btn.active .scope-option-sub {
+      color: #475569;
+    }
+    .scope-option-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: #94A3B8;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+    .scope-chip-btn {
+      padding: 10px 16px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .scope-chip-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+    .scope-chip-btn.active {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #0A0A0C;
+      font-weight: 600;
+    }
+    .scope-summary-card {
+      background: #0A0A0C;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .scope-summary-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .scope-summary-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #94A3B8;
+    }
+    .scope-summary-value {
+      font-size: 0.95rem;
+      color: #FFFFFF;
+      line-height: 1.5;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Work With QUBITHRS | Project & Service Configurator",
+        "url": "https://qubithrs.com/scope.html",
+        "description": "Select your engineering services, target industry, deliverables, and timeline to scope your project with QUBITHRS."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://qubithrs.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Scope Your Project", "item": "https://qubithrs.com/scope.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="qh-dark-page">
+  <script src="scripts/parallax-bg.js?v=33"></script>
+
+  <nav class="navbar qh-cinema-nav" id="navbar">
+    <div class="nav-container qh-nav-container">
+      <a href="index.html" class="nav-brand qh-nav-brand" aria-label="QUBITHRS Tech Solutions Home">
+        <img src="assets/images/qh-logo-transparent.png" alt="QUBITHRS QH Logo" class="qh-brand-img">
+        <span class="qh-brand-title">QUBITHRS</span>
+      </a>
+      <div class="nav-actions qh-nav-actions">
+        <button class="menu-toggle-btn qh-hamburger-btn" id="menu-toggle-btn" aria-label="Toggle Navigation Menu"
+          aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-modal-backdrop" id="nav-modal-backdrop"></div>
+  <aside class="nav-modal qh-drawer" id="nav-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="brand-badge brand-logo-badge" style="background: transparent; border: none; box-shadow: none;">
+          <img src="assets/images/qh-logo-transparent.png" alt="QUBITHRS QH Logo" class="brand-logo-img">
+        </span>
+        <span class="drawer-brand-name">QUBITHRS</span>
+      </div>
+      <button class="nav-modal-close" id="nav-modal-close" aria-label="Close navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-modal-body">
+      <div class="drawer-primary-col">
+        <ul class="nav-modal-list">
+          <li><a href="index.html" class="nav-modal-link">Home</a></li>
+          <li class="drawer-accordion">
+            <button type="button" class="nav-modal-link drawer-accordion-toggle" aria-expanded="false">
+              <span>Divisions</span>
+              <svg class="drawer-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="drawer-accordion-panel">
+              <a href="data-analytics.html" class="drawer-sub-link">Data Analytics &amp; Business Intelligence</a>
+              <a href="ai-automation.html" class="drawer-sub-link">AI &amp; Intelligent Automation</a>
+              <a href="software-web.html" class="drawer-sub-link">Software &amp; Custom Web Development</a>
+              <a href="cloud-devops.html" class="drawer-sub-link">Cloud &amp; DevOps Engineering</a>
+              <a href="cybersecurity-defense.html" class="drawer-sub-link">Cybersecurity &amp; Digital Defense</a>
+            </div>
+          </li>
+          <li><a href="industries.html" class="nav-modal-link">Industries</a></li>
+          <li><a href="portfolio.html" class="nav-modal-link">Portfolio</a></li>
+          <li><a href="about.html" class="nav-modal-link">About</a></li>
+          <li><a href="contact.html" class="nav-modal-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="drawer-footer">
+        <span class="drawer-concierge-badge">Available for Engineering Sprints</span>
+        <div class="drawer-contact-card">
+          <div class="drawer-contact-item">
+            <span class="contact-lbl">Direct Engineering Desk</span>
+            <a href="mailto:qubithrs@gmail.com" class="contact-val">qubithrs@gmail.com</a>
+          </div>
+          <div class="drawer-contact-item">
+            <span class="contact-lbl">Response Commitment</span>
+            <span class="contact-val">1 Business Day Target · IP on Final Payment</span>
+          </div>
+        </div>
+        <a href="scope.html" class="btn btn-primary btn-lg drawer-cta-btn">
+          <span>Scope Your Project &rarr;</span>
+        </a>
+        <div class="drawer-quick-links">
+          <a href="portfolio.html" class="drawer-quick-link">7 Case Studies &rarr;</a>
+          <a href="industries.html" class="drawer-quick-link">Industries &rarr;</a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="section" style="padding-top: 136px; padding-bottom: 90px;" id="scope-configurator">
+    <div class="container" style="max-width: 1080px;">
+      <div class="section-header text-center" style="max-width: 760px; margin: 0 auto 44px;">
+        <span class="section-badge">Work With QUBITHRS</span>
+        <h1 class="section-title" style="font-size: clamp(2.1rem, 4.4vw, 3.2rem); margin-top: 16px;">
+          Configure Your Engineering Scope
+        </h1>
+        <p class="section-subtitle" style="margin-top: 12px;">
+          Select the services, industry context, deliverables, and timeline you need. We’ll pre-fill your project brief for direct engineering review.
+        </p>
+      </div>
+
+      <div class="scope-step-card">
+        <h2 class="scope-step-heading">1. Select Engineering Services (Multi-select)</h2>
+        <p class="scope-step-sub">Choose one or more core divisions required for your build.</p>
+        <div class="scope-options-grid">
+          <button type="button" class="scope-option-btn" data-scope-service="data-analytics" data-service-label="Data Analytics &amp; BI">
+            Data Analytics &amp; BI
+            <span class="scope-option-sub">Dashboards, ETL &amp; warehouses</span>
+          </button>
+          <button type="button" class="scope-option-btn" data-scope-service="ai-automation" data-service-label="AI &amp; Automation">
+            AI &amp; Intelligent Automation
+            <span class="scope-option-sub">LLM agents, RAG &amp; workflows</span>
+          </button>
+          <button type="button" class="scope-option-btn active" data-scope-service="software-web" data-service-label="Software &amp; Custom Web">
+            Software &amp; Custom Web
+            <span class="scope-option-sub">SaaS, portals, web &amp; mobile</span>
+          </button>
+          <button type="button" class="scope-option-btn" data-scope-service="cloud-devops" data-service-label="Cloud &amp; DevOps">
+            Cloud &amp; DevOps
+            <span class="scope-option-sub">AWS/GCP, Terraform &amp; CI/CD</span>
+          </button>
+          <button type="button" class="scope-option-btn" data-scope-service="cybersecurity-defense" data-service-label="Cybersecurity &amp; Defense">
+            Cybersecurity &amp; Defense
+            <span class="scope-option-sub">Audits, OWASP &amp; WAF hardening</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scope-step-card">
+        <h2 class="scope-step-heading">2. Select Your Industry</h2>
+        <p class="scope-step-sub">Helps us align compliance, integrations, and domain workflows.</p>
+        <div class="scope-chips-wrap">
+          <button type="button" class="scope-chip-btn active" data-scope-industry="Startups &amp; SaaS">Startups &amp; SaaS</button>
+          <button type="button" class="scope-chip-btn" data-scope-industry="Finance &amp; FinTech">Finance &amp; FinTech</button>
+          <button type="button" class="scope-chip-btn" data-scope-industry="Health &amp; MedTech">Health &amp; MedTech</button>
+          <button type="button" class="scope-chip-btn" data-scope-industry="E-Commerce &amp; D2C">E-Commerce &amp; D2C</button>
+          <button type="button" class="scope-chip-btn" data-scope-industry="Education &amp; EdTech">Education &amp; EdTech</button>
+          <button type="button" class="scope-chip-btn" data-scope-industry="Retail &amp; Omnichannel">Retail &amp; Omnichannel</button>
+          <button type="button" class="scope-chip-btn" data-scope-industry="Restaurants &amp; FoodTech">Restaurants &amp; FoodTech</button>
+          <button type="button" class="scope-chip-btn" data-scope-industry="Manufacturing &amp; IoT">Manufacturing &amp; IoT</button>
+          <button type="button" class="scope-chip-btn" data-scope-industry="Other / Custom">Other / Custom</button>
+        </div>
+      </div>
+
+      <div class="scope-step-card">
+        <h2 class="scope-step-heading">3. Choose Specific Deliverables (Multi-select)</h2>
+        <p class="scope-step-sub">Pick everything you want included in the project scope.</p>
+        <div class="scope-chips-wrap">
+          <button type="button" class="scope-chip-btn active" data-scope-deliverable="Custom Web App / SaaS">Custom Web App / SaaS</button>
+          <button type="button" class="scope-chip-btn active" data-scope-deliverable="API &amp; ERP Integration">API &amp; ERP Integration</button>
+          <button type="button" class="scope-chip-btn" data-scope-deliverable="Executive BI Dashboard">Executive BI Dashboard</button>
+          <button type="button" class="scope-chip-btn" data-scope-deliverable="Automated ETL Pipeline">Automated ETL Pipeline</button>
+          <button type="button" class="scope-chip-btn" data-scope-deliverable="Autonomous AI Agent / Copilot">Autonomous AI Agent / Copilot</button>
+          <button type="button" class="scope-chip-btn" data-scope-deliverable="RAG Search &amp; Vector DB">RAG Search &amp; Vector DB</button>
+          <button type="button" class="scope-chip-btn" data-scope-deliverable="Admin / Client Portal">Admin / Client Portal</button>
+          <button type="button" class="scope-chip-btn" data-scope-deliverable="Cross-Platform Mobile App">Cross-Platform Mobile App</button>
+          <button type="button" class="scope-chip-btn" data-scope-deliverable="Payment &amp; Billing Integration">Payment &amp; Billing Integration</button>
+          <button type="button" class="scope-chip-btn" data-scope-deliverable="Cloud IaC &amp; CI/CD">Cloud IaC &amp; CI/CD</button>
+          <button type="button" class="scope-chip-btn" data-scope-deliverable="OWASP Security Audit &amp; WAF">OWASP Security Audit &amp; WAF</button>
+        </div>
+      </div>
+
+      <div class="scope-step-card">
+        <h2 class="scope-step-heading">4. Target Timeline</h2>
+        <p class="scope-step-sub">Select your preferred delivery cadence.</p>
+        <div class="scope-chips-wrap">
+          <button type="button" class="scope-chip-btn" data-scope-timeline="ASAP (1-2 Weeks)">ASAP (1-2 Weeks)</button>
+          <button type="button" class="scope-chip-btn" data-scope-timeline="Standard (1-2 Months)">Standard (1-2 Months)</button>
+          <button type="button" class="scope-chip-btn" data-scope-timeline="Long-term Retainer">Long-term Retainer</button>
+          <button type="button" class="scope-chip-btn active" data-scope-timeline="Flexible / Let’s Discuss">Flexible / Let’s Discuss</button>
+        </div>
+      </div>
+
+      <div class="scope-summary-card">
+        <h2 class="scope-step-heading" style="margin-bottom: 4px;">Your Selected Project Brief</h2>
+        <div class="scope-summary-row">
+          <span class="scope-summary-label">Selected Services</span>
+          <span class="scope-summary-value" id="summary-services">Software &amp; Custom Web</span>
+        </div>
+        <div class="scope-summary-row">
+          <span class="scope-summary-label">Target Industry</span>
+          <span class="scope-summary-value" id="summary-industry">Startups &amp; SaaS</span>
+        </div>
+        <div class="scope-summary-row">
+          <span class="scope-summary-label">Deliverables</span>
+          <span class="scope-summary-value" id="summary-deliverables">Custom Web App / SaaS, API &amp; ERP Integration</span>
+        </div>
+        <div class="scope-summary-row" style="border-bottom: none; padding-bottom: 0;">
+          <span class="scope-summary-label">Target Timeline</span>
+          <span class="scope-summary-value" id="summary-timeline">Flexible / Let’s Discuss</span>
+        </div>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px;">
+          <a href="contact.html" id="scope-continue-btn" class="btn btn-primary btn-lg">
+            <span>Continue to Project Inquiry &rarr;</span>
+          </a>
+          <a href="portfolio.html" class="btn btn-secondary btn-lg">
+            <span>View Case Studies</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="nav-brand footer-brand-link" aria-label="QUBITHRS Tech Solutions Home">
+            <span class="brand-badge brand-logo-badge" style="background: transparent; border: none; box-shadow: none;">
+              <img src="assets/images/qh-logo-black-transparent.png" alt="QUBITHRS QH Logo" class="brand-logo-img footer-logo-img">
+            </span>
+            <div class="brand-text-wrap">
+              <span class="brand-title">QUBITHRS</span>
+              <span class="brand-subtitle">TECH SOLUTIONS</span>
+            </div>
+          </a>
+          <p class="footer-bio">
+            We engineer the future of digital business — building intelligent AI ecosystems, enterprise-grade software,
+            scalable cloud platforms, and advanced cybersecurity solutions that empower businesses to innovate, scale,
+            and lead globally.
+          </p>
+          <div class="footer-emails-wrap">
+            <a href="mailto:qubithrs@gmail.com" class="footer-email-pill" title="Official Company Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>qubithrs@gmail.com</span>
+            </a>
+            <a href="mailto:supportqubithrs@gmail.com" class="footer-email-pill footer-email-support" title="Support Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>supportqubithrs@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="portfolio.html" class="footer-link">Portfolio</a></li>
+            <li><a href="industries.html" class="footer-link">Industries</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Divisions</h4>
+          <ul class="footer-links">
+            <li><a href="data-analytics.html" class="footer-link">Data Analytics &amp; Business Intelligence</a></li>
+            <li><a href="ai-automation.html" class="footer-link">AI &amp; Intelligent Automation</a></li>
+            <li><a href="software-web.html" class="footer-link">Software &amp; Custom Web Development</a></li>
+            <li><a href="cloud-devops.html" class="footer-link">Cloud &amp; DevOps Engineering</a></li>
+            <li><a href="cybersecurity-defense.html" class="footer-link">Cybersecurity &amp; Digital Defense</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="scope.html" class="footer-link">Scope Your Project</a></li>
+            <li><a href="contact.html#faq" class="footer-link">FAQ &amp; Process</a></li>
+            <li><a href="privacy.html" class="footer-link">Privacy Policy</a></li>
+            <li><a href="terms.html" class="footer-link">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; 2026 QUBITHRS TECHNOLOGY SOLUTIONS. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/data.js?v=33"></script>
+  <script src="scripts/scope.js?v=33"></script>
+  <script src="scripts/main.js?v=33"></script>
+</body>
+
+</html>

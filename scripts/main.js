@@ -1256,21 +1256,27 @@ function initNavigation() {
   const openModal = () => {
     if (!modal) return;
     modal.classList.add('open');
+    document.body.classList.add('drawer-open');
     if (backdrop) backdrop.classList.add('active');
     if (menuBtn) {
       menuBtn.classList.add('open');
       menuBtn.setAttribute('aria-expanded', 'true');
     }
     modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    if (window.innerWidth <= 768) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
     if (closeBtn) {
       setTimeout(() => closeBtn.focus(), 60);
     }
   };
 
-  const closeModal = () => {
+  const closeModal = (restoreFocus = true) => {
     if (!modal) return;
     modal.classList.remove('open');
+    document.body.classList.remove('drawer-open');
     if (backdrop) backdrop.classList.remove('active');
     if (menuBtn) {
       menuBtn.classList.remove('open');
@@ -1283,7 +1289,7 @@ function initNavigation() {
     });
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (menuBtn) menuBtn.focus();
+    if (restoreFocus && menuBtn) menuBtn.focus();
   };
 
   if (menuBtn && modal) {
@@ -1307,20 +1313,20 @@ function initNavigation() {
     });
 
     if (closeBtn) {
-      closeBtn.addEventListener('click', closeModal);
+      closeBtn.addEventListener('click', () => closeModal(true));
     }
 
     if (backdrop) {
-      backdrop.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', () => closeModal(true));
     }
 
     modal.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeModal);
+      link.addEventListener('click', () => closeModal(false));
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modal.classList.contains('open')) {
-        closeModal();
+        closeModal(true);
       }
     });
   }

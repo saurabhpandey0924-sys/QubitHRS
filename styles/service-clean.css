@@ -93,11 +93,31 @@ body.qh-dark-page {
    GENERIC SECTION BLOCKS
    ========================================================================== */
 .clean-block {
-  margin-bottom: 72px;
+  margin-bottom: 56px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .clean-block-header {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
+}
+
+.clean-block-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.clean-block-desc {
+  font-size: 0.98rem;
+  color: #94A3B8;
+  max-width: 65ch;
+  line-height: 1.6;
+  margin: 0;
 }
 
 .clean-block-tag {

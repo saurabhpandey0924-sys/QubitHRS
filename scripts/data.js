@@ -119,7 +119,7 @@ const PORTFOLIO_DATA = {
       {
         num: "03",
         title: "Production Performance Standard",
-        desc: "Every web application is engineered to meet strict modern performance standards and sub-second response times.",
+        desc: "Every web application is engineered to meet modern performance standards and low-latency response times.",
         icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
       },
       {
@@ -269,7 +269,7 @@ const PORTFOLIO_DATA = {
       category: "ecommerce",
       accentColor: "#38BDF8",
       glowColor: "rgba(15, 23, 42, 0.35)",
-      title: "Sub-Second Headless Commerce & Flash Sales",
+      title: "Low-Latency Headless Commerce & Flash Sales",
       desc: "Ultra-fast headless architectures that skyrocket conversion rates, sync multi-warehouse inventory across marketplaces, and handle viral flash sales.",
       image: "assets/images/project-ecommerce.jpg",
       metricsList: [
@@ -512,7 +512,7 @@ const PORTFOLIO_DATA = {
       "badge": "Enterprise",
       "timeline": "Milestone-Based Sprints",
       "bestFor": "Enterprises, B2B SaaS & Growth Brands seeking an audited single source of truth.",
-      "overview": "We unify disparate databases into an audited single source of truth with sub-second query response times."
+      "overview": "We unify disparate databases into an audited single source of truth with low-latency query response times."
     },
     {
       "id": "ai-automation",
@@ -550,7 +550,7 @@ const PORTFOLIO_DATA = {
       "tags": ["AWS / GCP Cloud", "Docker & Kubernetes", "Terraform IaC", "GitHub Actions CI/CD", "FinOps", "99.9% Uptime Target"],
       "badge": "High SLA",
       "timeline": "Milestone-Based Sprints",
-      "bestFor": "Growing platforms needing high availability, auto-scaling, and automated zero-downtime deployment pipelines.",
+      "bestFor": "Growing platforms needing high availability, auto-scaling, and automated rolling deployment pipelines.",
       "overview": "We architect high-availability cloud infrastructure and CI/CD pipelines built for resilient production workloads."
     },
     {
@@ -769,7 +769,7 @@ const PORTFOLIO_DATA = {
     },
     {
       q: "What happens if we need bug fixes, updates, or scaling after launch?",
-      a: "Every project includes 14 to 60 days of complimentary post-launch support and warranty. If you need ongoing maintenance, new features, or dedicated monthly retainer hours, flexible support packages are available."
+      a: "Projects include a scoped post-launch bugfix support window as defined in the SOW (typically 14 to 30 days). Ongoing maintenance, new features, or retainer hours are available as separate support packages."
     },
     {
       q: "Can you work with our existing codebase or API?",
