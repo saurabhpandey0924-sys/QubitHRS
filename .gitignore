@@ -20,6 +20,10 @@ data/
 # Agent workspace data
 .agents/
 
+# Remotion demo build & captured screens
+video/out/
+video/public/screens/
+
 # Permanently banned images
 assets/images/project-saas.jpg
 project-saas.jpg

@@ -19,7 +19,12 @@
   <meta property="og:title" content="Portfolio & Projects | QUBITHRS">
   <meta property="og:description"
     content="Explore real-world software solutions engineered to solve complex business challenges.">
-  <meta property="og:image" content="assets/images/qh-logo-badge.png">
+  <meta property="og:url" content="https://qubithrs.com/portfolio.html">
+  <meta property="og:image" content="https://qubithrs.com/assets/images/qh-logo-badge.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Portfolio &amp; Projects | QUBITHRS Technology Solutions">
+  <meta name="twitter:description" content="Explore real engineering projects across AI automation, mobile safety ecosystems, embedded TinyML vision, and web platforms.">
+  <meta name="twitter:image" content="https://qubithrs.com/assets/images/qh-logo-badge.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,9 +38,12 @@
   <link rel="alternate icon" type="image/png" href="favicon.png">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="styles/main.css?v=12">
-  <link rel="stylesheet" href="styles/components.css?v=22">
-  <link rel="stylesheet" href="styles/responsive.css?v=15">
+  <link rel="stylesheet" href="styles/main.css?v=31">
+  <link rel="stylesheet" href="styles/components.css?v=31">
+  <link rel="stylesheet" href="styles/responsive.css?v=31">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Portfolio & Projects | QUBITHRS Technology Solutions","url":"https://qubithrs.com/portfolio.html","description":"Selected engineering projects across AI automation, mobile safety, embedded TinyML, and web platforms."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://qubithrs.com/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://qubithrs.com/portfolio.html"}]}]}
+  </script>
 </head>
 
 <body class="qh-dark-page">
@@ -88,11 +96,11 @@
       <div class="drawer-primary-col">
         <ul class="nav-modal-list">
           <li>
-            <a href="index.html" class="nav-modal-link">HOME</a>
+            <a href="index.html" class="nav-modal-link">Home</a>
           </li>
           <li class="drawer-accordion">
             <button type="button" class="nav-modal-link drawer-accordion-toggle" aria-expanded="false">
-              <span>DIVISIONS</span>
+              <span>Divisions</span>
               <svg class="drawer-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9" />
@@ -112,50 +120,38 @@
             </div>
           </li>
           <li>
-            <a href="industries.html" class="nav-modal-link">INDUSTRIES</a>
+            <a href="industries.html" class="nav-modal-link">Industries</a>
           </li>
           <li>
-            <a href="portfolio.html" class="nav-modal-link active">PORTFOLIO</a>
+            <a href="portfolio.html" class="nav-modal-link active">Portfolio</a>
           </li>
           <li>
-            <a href="about.html" class="nav-modal-link">ABOUT</a>
+            <a href="about.html" class="nav-modal-link">About</a>
           </li>
           <li>
-            <a href="contact.html" class="nav-modal-link">CONTACT</a>
+            <a href="contact.html" class="nav-modal-link">Contact</a>
           </li>
         </ul>
       </div>
 
       <div class="drawer-footer">
         <span class="drawer-concierge-badge">Available for Engineering Sprints</span>
-        <div class="drawer-section-label">START YOUR PROJECT</div>
-        <p class="drawer-concierge-copy">
-          Share your product goals or architectural bottlenecks. Work directly with senior systems engineers—no agency layers.
-        </p>
-        <div class="drawer-concierge-points">
-          <span>&bull; &lt;24h Direct Reply</span>
-          <span>&bull; 100% IP Ownership</span>
-          <span>&bull; 30-Day Launch Support</span>
-        </div>
-        <a href="contact.html" class="drawer-highlight-row">
-          <div class="drawer-highlight-left">
-            <div class="drawer-highlight-thumb">
-              <img src="assets/images/qh-logo-transparent.png" alt="QUBITHRS">
-            </div>
-            <div class="drawer-highlight-meta">
-              <span class="drawer-highlight-title">Scope Your Project &rarr;</span>
-              <span class="drawer-highlight-sub">qubithrs@gmail.com &bull; Milestone-based delivery</span>
-            </div>
+        <div class="drawer-contact-card">
+          <div class="drawer-contact-item">
+            <span class="contact-lbl">Direct Engineering Desk</span>
+            <a href="mailto:qubithrs@gmail.com" class="contact-val">qubithrs@gmail.com</a>
           </div>
-          <svg class="drawer-highlight-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
+          <div class="drawer-contact-item">
+            <span class="contact-lbl">Response Commitment</span>
+            <span class="contact-val">Under 24 Hours · 100% IP Ownership</span>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-primary btn-lg drawer-cta-btn">
+          <span>Scope Your Project &rarr;</span>
         </a>
         <div class="drawer-quick-links">
-          <a href="portfolio.html" class="drawer-quick-link">Explore 7 Case Studies &rarr;</a>
-          <a href="mailto:qubithrs@gmail.com" class="drawer-quick-link">qubithrs@gmail.com</a>
+          <a href="portfolio.html" class="drawer-quick-link">7 Case Studies &rarr;</a>
+          <a href="industries.html" class="drawer-quick-link">Industries &rarr;</a>
         </div>
       </div>
     </nav>
@@ -202,7 +198,7 @@
           <button type="button" class="filter-btn" data-filter="embedded-iot"><span>Embedded &amp; IoT</span></button>
         </div>
 
-        <!-- Projects Grid (Populated dynamically by scripts/main.js from scripts/data.js) -->
+        <!-- Projects Grid (Populated dynamically by scripts/main.js?v=31 from scripts/data.js?v=31) -->
         <div id="projects-container" class="projects-grid"></div>
         <div id="projects-carousel-dots" class="mobile-carousel-dots"></div>
 
@@ -353,11 +349,11 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="scripts/data.js?v=22"></script>
-  <script src="scripts/tilt.js"></script>
-  <script src="scripts/modal.js"></script>
-  <script src="scripts/contact.js?v=22"></script>
-  <script src="scripts/main.js?v=22"></script>
+  <script src="scripts/data.js?v=31"></script>
+  <script src="scripts/tilt.js?v=31"></script>
+  <script src="scripts/modal.js?v=31"></script>
+  <script src="scripts/contact.js?v=31"></script>
+  <script src="scripts/main.js?v=31"></script>
 </body>
 
 </html>
