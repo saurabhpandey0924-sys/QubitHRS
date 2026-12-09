@@ -1204,10 +1204,15 @@ function initNavigation() {
       });
 
       modalLinks.forEach(link => {
-        link.classList.remove('active');
         const href = link.getAttribute('href');
-        if (href === `#${current}` || (current === 'projects' && href === '#projects')) {
+        if (!href) return;
+        const cleanHref = href.toLowerCase();
+        if (cleanHref === 'index.html' || cleanHref === '/' || cleanHref === './') {
           link.classList.add('active');
+        } else if (href === `#${current}` || (current === 'projects' && href === '#projects')) {
+          link.classList.add('active');
+        } else if (!link.classList.contains('drawer-accordion-toggle')) {
+          link.classList.remove('active');
         }
       });
     }
@@ -1236,6 +1241,17 @@ function initNavigation() {
     });
   }
 
+  // Highlight active sub-link on division pages
+  if (!isHomePage && modal) {
+    const subLinks = modal.querySelectorAll('.drawer-sub-link');
+    subLinks.forEach(sub => {
+      const href = (sub.getAttribute('href') || '').toLowerCase();
+      if (href && currentPath.includes(href.replace('.html', ''))) {
+        sub.classList.add('active');
+      }
+    });
+  }
+
   // Modal functions
   const openModal = () => {
     if (!modal) return;
@@ -1247,6 +1263,9 @@ function initNavigation() {
     }
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (closeBtn) {
+      setTimeout(() => closeBtn.focus(), 60);
+    }
   };
 
   const closeModal = () => {
@@ -1264,6 +1283,7 @@ function initNavigation() {
     });
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (menuBtn) menuBtn.focus();
   };
 
   if (menuBtn && modal) {
