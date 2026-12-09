@@ -14,8 +14,8 @@ const PORTFOLIO_DATA = {
     email: "qubithrs@gmail.com",
     supportEmail: "supportqubithrs@gmail.com",
     linkedin: "https://linkedin.com",
-    twitter: "https://x.com",
-    instagram: "https://instagram.com"
+    twitter: "https://x.com/qubithrs",
+    instagram: "https://www.instagram.com/qubithrs"
   },
 
   about: {

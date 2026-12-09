@@ -727,6 +727,12 @@
     const container = document.getElementById('service-detail-container');
     if (!container) return;
 
+    const lockedDivision = container.getAttribute('data-division');
+    if (lockedDivision && SERVICES_SPEC_DATA[lockedDivision]) {
+      renderCleanService(lockedDivision, false);
+      return;
+    }
+
     const urlParams = new URLSearchParams(window.location.search);
     let serviceId = urlParams.get('id') || 'data-analytics';
 
@@ -758,6 +764,8 @@
     const container = document.getElementById('service-detail-container');
     if (!container) return;
 
+    const isStandalone = Boolean(container.getAttribute('data-division'));
+
     if (!SERVICES_SPEC_DATA[serviceId]) {
       serviceId = 'data-analytics';
     }
@@ -771,7 +779,7 @@
     const prevSpec = SERVICES_SPEC_DATA[prevKey];
     const nextSpec = SERVICES_SPEC_DATA[nextKey];
 
-    if (pushState && window.location.search !== `?id=${serviceId}`) {
+    if (!isStandalone && pushState && window.location.search !== `?id=${serviceId}`) {
       window.history.pushState({ id: serviceId }, '', `service-detail.html?id=${serviceId}`);
     }
 
@@ -787,6 +795,7 @@
             <span>BACK TO SERVICES</span>
           </a>
 
+          ${isStandalone ? '' : `
           <div class="clean-pager-controls">
             <span class="clean-pager-indicator">${currIdx + 1} of ${DIVISION_KEYS.length}</span>
             <button type="button" class="clean-pager-btn" data-service-id="${prevKey}" title="Previous: ${prevSpec.title}" aria-label="Previous service">
@@ -796,6 +805,7 @@
               Next &rarr;
             </button>
           </div>
+          `}
         </div>
 
         <!-- ========================================================

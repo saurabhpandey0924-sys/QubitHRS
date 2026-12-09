@@ -91,13 +91,39 @@
         <span>Sending Inquiry...</span>
       `;
 
-      // Simulate sending inquiry (2s)
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-        showToast('Thank you. Your inquiry has been received. Our solutions team will respond within 4-6 hours.', 'success');
-        form.reset();
-      }, 1500);
+      fetch('https://formsubmit.co/ajax/qubithrs@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `New QUBITHRS Project Inquiry from ${nameInput.value.trim()}`,
+          _template: 'table',
+          _captcha: 'false',
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          phone: phoneInput ? (phoneInput.value.trim() || 'Not Provided') : 'Not Provided',
+          service: serviceSelect ? serviceSelect.value : 'Not Specified',
+          timeline: timelineSelect ? timelineSelect.value : 'Not Specified',
+          message: messageInput.value.trim()
+        })
+      })
+        .then(async (response) => {
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || (data.success !== true && data.success !== 'true')) {
+            throw new Error(data.message || 'Submission failed');
+          }
+          showToast('Thank you. Your inquiry has been received. Our solutions team will respond within 4-6 hours.', 'success');
+          form.reset();
+        })
+        .catch(() => {
+          showToast('Unable to send inquiry right now. Please email us directly at qubithrs@gmail.com.', 'error');
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        });
     });
   }
 

@@ -79,13 +79,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Clean up any legacy preview video storage keys
   try {
     localStorage.removeItem('qh_hero_video');
-  } catch (e) {}
+  } catch (e) { }
 
   const data = window.PORTFOLIO_DATA;
   if (!data) return;
 
   // 1. Navigation & Mobile Menu (Priority #1: Defensively initialized first so menu NEVER fails)
-  
+
   // Floating Chat Smooth Scroll on Contact Page
   const floatingChat = document.getElementById('floating-chat');
   if (floatingChat) {
@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (err) {
     console.error('Failed to init scroll animations:', err);
   }
-  
+
   // 12. Welcome Popup
   try {
     initWelcomePopup();
@@ -456,7 +456,7 @@ function renderServices(services) {
   if (!container) return;
 
   container.innerHTML = services.map(s => `
-    <div class="glass-card service-card reveal" onclick="window.location.href='service-detail.html?id=${s.id}'" tabindex="0" role="button" aria-label="Explore ${s.title}">
+    <div class="glass-card service-card reveal" onclick="window.open('${s.id}.html', '_blank', 'noopener,noreferrer')" tabindex="0" role="button" aria-label="Explore ${s.title}">
       <div class="service-top">
         <div class="service-icon-wrap">
           ${s.icon}
@@ -468,7 +468,7 @@ function renderServices(services) {
       <div class="service-tags">
         ${s.tags.slice(0, 3).map(t => `<span class="service-tag">${t}</span>`).join('')}
       </div>
-      <a href="service-detail.html?id=${s.id}" class="service-card-action" onclick="event.stopPropagation();">
+      <a href="${s.id}.html" target="_blank" rel="noopener noreferrer" class="service-card-action" onclick="event.stopPropagation();">
         <span>LEARN MORE</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -533,7 +533,7 @@ function renderServices(services) {
   checkServiceSlideHash();
 }
 
-window.openServiceSlide = function(serviceId) {
+window.openServiceSlide = function (serviceId) {
   const data = window.PORTFOLIO_DATA;
   if (!data || !data.services) return;
 
@@ -688,7 +688,7 @@ window.openServiceSlide = function(serviceId) {
   }
 };
 
-window.closeServiceSlide = function() {
+window.closeServiceSlide = function () {
   const gridContainer = document.getElementById('services-container');
   const slideWrapper = document.getElementById('service-slide-wrapper');
   currentOpenServiceId = null;
@@ -769,10 +769,10 @@ function initServiceDetailPage() {
 
       <div class="slide-pager-nav">
         <span class="slide-pager-counter">Service ${currIdx + 1} of ${services.length}</span>
-        <a href="service-detail.html?id=${prevService.id}" class="slide-pager-btn" title="Previous: ${prevService.title}" aria-label="Previous service">
+        <a href="${prevService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Previous: ${prevService.title}" aria-label="Previous service">
           &larr; Prev
         </a>
-        <a href="service-detail.html?id=${nextService.id}" class="slide-pager-btn" title="Next: ${nextService.title}" aria-label="Next service">
+        <a href="${nextService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Next: ${nextService.title}" aria-label="Next service">
           Next &rarr;
         </a>
       </div>
@@ -903,8 +903,8 @@ function renderProjects(projects, filter = 'all') {
   const container = document.getElementById('projects-container');
   if (!container) return;
 
-  const filtered = filter === 'all' 
-    ? projects 
+  const filtered = filter === 'all'
+    ? projects
     : projects.filter(p => p.category === filter);
 
   if (!filtered || filtered.length === 0) {
@@ -1133,8 +1133,14 @@ function initNavigation() {
           link.classList.remove('active');
         }
       } else {
+        const isDivisionPage = currentPath.includes('service') ||
+          currentPath.includes('data-analytics') ||
+          currentPath.includes('ai-automation') ||
+          currentPath.includes('software-web') ||
+          currentPath.includes('cloud-devops') ||
+          currentPath.includes('cybersecurity-defense');
         if (
-          (currentPath.includes('service') && cleanHref.includes('service')) ||
+          (isDivisionPage && (cleanHref.includes('service') || link.classList.contains('drawer-accordion-toggle'))) ||
           (currentPath.includes('portfolio') && cleanHref.includes('portfolio')) ||
           (currentPath.includes('industries') && cleanHref.includes('industries')) ||
           (currentPath.includes('about') && cleanHref.includes('about')) ||
@@ -1236,11 +1242,26 @@ function initNavigation() {
       menuBtn.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
     }
+    modal.querySelectorAll('.drawer-accordion.open').forEach(acc => {
+      acc.classList.remove('open');
+      const tgl = acc.querySelector('.drawer-accordion-toggle');
+      if (tgl) tgl.setAttribute('aria-expanded', 'false');
+    });
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   };
 
   if (menuBtn && modal) {
+    modal.querySelectorAll('.drawer-accordion-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const accordion = toggle.closest('.drawer-accordion');
+        if (!accordion) return;
+        const isOpen = accordion.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
+
     menuBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (modal.classList.contains('open')) {
@@ -1296,7 +1317,7 @@ function initScrollAnimations() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('active');
-        
+
         // If it's a skill card or contains skill bars, animate width
         const bars = entry.target.querySelectorAll('.skill-bar-fill');
         bars.forEach(bar => {
@@ -1311,7 +1332,7 @@ function initScrollAnimations() {
   });
 
   reveals.forEach(el => observer.observe(el));
-  
+
   // Also observe skill columns directly
   document.querySelectorAll('.skills-column').forEach(el => observer.observe(el));
 
@@ -1336,7 +1357,7 @@ function initScrollAnimations() {
             vid.defaultMuted = true;
             const playPromise = vid.play();
             if (playPromise !== undefined) {
-              playPromise.catch(() => {});
+              playPromise.catch(() => { });
             }
           } else {
             vid.pause();
@@ -1358,10 +1379,10 @@ function initScrollAnimations() {
       if (!heroVid.src && heroVid.querySelector('source')) {
         heroVid.src = heroVid.querySelector('source').src;
       }
-      try { heroVid.load(); } catch (e) {}
+      try { heroVid.load(); } catch (e) { }
       const initialPlay = heroVid.play();
       if (initialPlay !== undefined) {
-        initialPlay.catch(() => {});
+        initialPlay.catch(() => { });
       }
     }
 
@@ -1375,7 +1396,7 @@ function initScrollAnimations() {
       // Start hero or visible video
       const firstVid = document.querySelector('.qh-slide video');
       if (firstVid && firstVid.paused) {
-        firstVid.play().catch(() => {});
+        firstVid.play().catch(() => { });
       }
       window.removeEventListener('touchstart', unlockMobileVideos);
       window.removeEventListener('scroll', unlockMobileVideos);
@@ -1394,9 +1415,9 @@ function initScrollAnimations() {
 function initWelcomePopup() {
   const welcomeModal = document.getElementById('welcome-modal');
   const closeBtn = document.getElementById('welcome-modal-close');
-  
+
   if (!welcomeModal || !closeBtn) return;
-  
+
   // Show popup after 1.5 seconds if not already shown in this session
   if (!sessionStorage.getItem('welcomePopupShown')) {
     setTimeout(() => {
@@ -1404,15 +1425,15 @@ function initWelcomePopup() {
       sessionStorage.setItem('welcomePopupShown', 'true');
     }, 1500);
   }
-  
+
   const closeModal = () => welcomeModal.classList.remove('active');
-  
+
   closeBtn.addEventListener('click', closeModal);
-  
+
   welcomeModal.addEventListener('click', (e) => {
     if (e.target === welcomeModal) closeModal();
   });
-  
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && welcomeModal.classList.contains('active')) {
       closeModal();
