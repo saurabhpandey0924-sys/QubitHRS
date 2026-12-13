@@ -545,13 +545,13 @@ const PORTFOLIO_DATA = {
       "division": "Division 04",
       "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/><polyline points=\"12 12 12 16 14 14\"/></svg>",
       "title": "Cloud & DevOps Engineering",
-      "subtitle": "Architect resilient cloud infrastructure, automated CI/CD deployment pipelines, container orchestration, and disaster recovery.",
-      "description": "We optimize cloud infrastructure, eliminate manual server maintenance, and engineer multi-zone high-availability systems targeting 99.9% uptime.",
-      "tags": ["AWS / GCP Cloud", "Docker & Kubernetes", "Terraform IaC", "GitHub Actions CI/CD", "FinOps", "99.9% Uptime Target"],
-      "badge": "High SLA",
+      "subtitle": "Scalable cloud setup, automated CI/CD deployment pipelines, container orchestration, and server reliability.",
+      "description": "We design scalable cloud setup, automated CI/CD pipelines, and server reliability workflows that reduce manual server maintenance and keep deployments smooth.",
+      "tags": ["AWS / GCP Cloud", "Docker & Kubernetes", "Terraform IaC", "GitHub Actions CI/CD", "Cost Optimization", "Server Reliability"],
+      "badge": "Cloud Setup",
       "timeline": "Milestone-Based Sprints",
-      "bestFor": "Growing platforms needing high availability, auto-scaling, and automated rolling deployment pipelines.",
-      "overview": "We architect high-availability cloud infrastructure and CI/CD pipelines built for resilient production workloads."
+      "bestFor": "Growing platforms needing scalable cloud setup, automated CI/CD deployments, and dependable server reliability.",
+      "overview": "We build scalable cloud setup, automated CI/CD pipelines, and reliable server infrastructure tailored to your applications."
     },
     {
       "id": "cybersecurity-defense",
