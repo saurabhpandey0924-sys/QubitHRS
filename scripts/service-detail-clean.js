@@ -30,75 +30,75 @@
     'data-analytics': {
       id: 'data-analytics',
       divisionNumber: '01',
-      badge: 'DIVISION 01 • DATA INTELLIGENCE & BI',
+      badge: 'DIVISION 01 • DATA ANALYTICS & BI',
       title: 'Data Analytics & Business Intelligence',
-      subtitle: 'Transform fragmented enterprise data into high-speed executive dashboards, automated ETL pipelines, and predictive intelligence that power decisive business growth.',
-      overview: 'Our data analytics and business intelligence division engineers robust data warehouses, automated pipeline architectures, and interactive visualization platforms. We unify disparate business databases into an audited single source of truth, enabling leadership teams to make high-confidence, data-backed decisions with low-latency query response times.',
+      subtitle: 'Unified cloud data setup, automated ETL pipelines, and clean executive dashboards built to turn scattered business data into clear reporting.',
+      overview: 'Our Data Analytics & BI division builds clean data warehouses, automated ETL pipelines, and interactive dashboards tailored to your KPIs. We connect your scattered databases, CRMs, and payment platforms into one reliable reporting layer so teams make decisions using consistent numbers.',
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
-        { label: 'Data Accuracy', value: '100% Reconciled' },
-        { label: 'Pipeline Speed', value: 'Low-Latency Query' },
+        { label: 'Architecture', value: 'Unified Data Setup' },
+        { label: 'Pipeline Flow', value: 'Automated ETL Sync' },
         { label: 'Support Window', value: '30 Days' }
       ],
       whatsIncluded: [
         {
           num: '01',
           title: 'Executive KPI & Interactive Business Dashboards',
-          desc: 'Custom visual command centers displaying real-time revenue, customer acquisition, operational velocity, and margin telemetry.',
+          desc: 'Custom reporting dashboards tracking revenue, customer acquisition, operational velocity, and profit margins clearly.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>'
         },
         {
           num: '02',
           title: 'Automated ETL & Data Pipeline Engineering',
-          desc: 'Fault-tolerant ingestion pipelines connecting payment processors, CRMs, ERPs, and marketing platforms with zero data loss.',
+          desc: 'Reliable ingestion pipelines connecting payment processors, CRMs, ERPs, and analytics platforms with validation checks and retry handling.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'
         },
         {
           num: '03',
           title: 'Cloud Data Warehouse Modeling & Optimization',
-          desc: 'High-performance schema modeling in Snowflake, Google BigQuery, and PostgreSQL with advanced indexing and query caching.',
+          desc: 'Clean schema modeling in Snowflake, Google BigQuery, and PostgreSQL with proper indexing and query optimization.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>'
         },
         {
           num: '04',
-          title: 'Real-Time Event Streaming & Telemetry',
-          desc: 'ClickHouse, Kafka, and Redis pub/sub pipelines processing millions of user events per hour with sub-millisecond ingestion.',
+          title: 'Event Streaming & Operational Telemetry',
+          desc: 'ClickHouse, Kafka, and Redis pipelines built to stream user events, orders, and operational logs smoothly.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
         },
         {
           num: '05',
-          title: 'Customer Cohort & Churn Analytics Engines',
-          desc: 'Deep behavioral segmentation, retention cohort heatmaps, lifetime value (LTV) tracking, and automated churn warning signals.',
+          title: 'Customer Cohort & Retention Analytics',
+          desc: 'Practical behavioral segmentation, retention cohort tables, lifetime value (LTV) tracking, and churn trend signals.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
         },
         {
           num: '06',
-          title: 'Revenue Forecasting & Predictive Statistical Models',
-          desc: 'Statistical regression and time-series forecasting models projecting monthly cash flow, inventory demand, and sales velocity.',
+          title: 'Cash Flow & Demand Forecasting Models',
+          desc: 'Regression and time-series forecasting workflows helping teams estimate monthly revenue, inventory demand, and sales trends.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>'
         },
         {
           num: '07',
-          title: 'Multi-Source Database Harmonization & Cleaning',
-          desc: 'Automated deduplication, format normalization, schema mapping, and validation algorithms converting messy data into pristine assets.',
+          title: 'Multi-Source Data Cleaning & Harmonization',
+          desc: 'Automated deduplication, format normalization, schema mapping, and validation rules turning messy exports into clean datasets.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>'
         },
         {
           num: '08',
-          title: 'Automated Daily & Weekly Executive Briefings',
-          desc: 'Programmatic delivery of crisp PDF summaries, Slack/Teams bot alerts, and email snapshots directly to decision-makers.',
+          title: 'Scheduled Executive KPI Briefings',
+          desc: 'Automated delivery of clean PDF summaries, Slack/Teams digests, and scheduled email snapshots for decision-makers.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'
         },
         {
           num: '09',
           title: 'Embedded Analytics for SaaS & Client Portals',
-          desc: 'White-labeled customer-facing dashboards seamlessly integrated inside your web application with role-scoped tenant security.',
+          desc: 'Clean customer-facing charts integrated inside your web application with role-scoped tenant data isolation.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>'
         },
         {
           num: '10',
-          title: 'Data Governance, Access Control & Compliance',
-          desc: 'Role-based column and row access policies, PII encryption at rest, data retention rules, and compliance audit trail logging.',
+          title: 'Data Access Hygiene & Retention Controls',
+          desc: 'Role-based table permissions, encrypted sensitive fields, structured data retention rules, and change logging.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
         }
       ],
@@ -108,7 +108,7 @@
         { name: 'PostgreSQL', category: 'Relational DB', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>' },
         { name: 'Snowflake', category: 'Warehouse', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>' },
         { name: 'Google BigQuery', category: 'Analytics Cloud', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polygon points="12 12 2 17 12 22 22 17 12 12"/></svg>' },
-        { name: 'ClickHouse', category: 'Real-Time OLAP', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/></svg>' },
+        { name: 'ClickHouse', category: 'Analytics DB', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/></svg>' },
         { name: 'Apache Airflow', category: 'Orchestration', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 19 8 19 16 12 22 5 16 5 8 12 2"/></svg>' },
         { name: 'Redis', category: 'In-Memory Cache', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/></svg>' },
         { name: 'Apache Kafka', category: 'Event Bus', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/></svg>' },
@@ -118,65 +118,65 @@
       ],
       capabilities: [
         {
-          title: 'Low-Latency Query Aggregations & Caching',
-          desc: 'Warehouse clustering, partition pruning, and pre-aggregated rollups that load multi-gigabyte queries in under 500 milliseconds.',
+          title: 'Fast Query Indexing & Summary Tables',
+          desc: 'Warehouse partitioning, clean indexing, and pre-aggregated summary tables so analytical dashboards load smoothly.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
         },
         {
-          title: 'Zero Data Loss ETL Fault Tolerance',
-          desc: 'Idempotent ingestion pipelines with automated dead-letter queues and transaction rollback controls preventing corrupt or lost records.',
+          title: 'Idempotent ETL Validation & Retries',
+          desc: 'Repeatable ingestion pipelines with automated error queues and rollback controls so sync failures do not corrupt reporting tables.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
         },
         {
-          title: 'Real-Time Ingestion & Streaming Telemetry',
-          desc: 'High-throughput event processors capable of streaming live orders, user interactions, and IoT telematics directly into live dashboards.',
+          title: 'Continuous Sync & Event Ingestion',
+          desc: 'Scheduled and event-driven processors syncing orders, customer updates, and operational logs into reporting tables reliably.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
         },
         {
-          title: 'Granular Row & Column Access Security',
-          desc: 'Fine-grained data governance ensuring sensitive financial and PII customer columns are masked based on organizational role.',
+          title: 'Role-Based Row & Column Access Rules',
+          desc: 'Structured permissions ensuring sensitive financial metrics and PII fields stay restricted by team role.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
         },
         {
-          title: 'Automated Anomaly Detection & Metric Alerts',
-          desc: 'Real-time statistical drift monitoring that flags sudden drops in conversion rates, payment failures, or supply chain bottlenecks.',
+          title: 'Automated KPI Threshold Alerts',
+          desc: 'Scheduled checks that flag unexpected drops in revenue, payment failures, or operational bottlenecks early.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'
         },
         {
-          title: 'Tactile, High-End Visual UX & Charts',
-          desc: 'Museum-grade obsidian dark dashboards designed with responsive canvas charting, intuitive filters, and zero visual clutter.',
+          title: 'Clean Dashboard UX & Visual Clarity',
+          desc: 'Minimalist dark dashboards designed with responsive charts, clear date filters, and zero visual clutter.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>'
         }
       ],
       whyChooseUs: [
         {
           title: '100% Full IP & Warehouse Ownership',
-          desc: 'You own every SQL query, pipeline script, database schema, and dashboard layout. Zero vendor lock-in or proprietary data traps.',
+          desc: 'You own every SQL query, pipeline script, database schema, and dashboard repository with zero vendor lock-in.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
-          title: 'Single Source of Truth Architecture',
-          desc: 'We eliminate conflicting numbers between sales, finance, and marketing by building reconciled, mathematically verified data models.',
+          title: 'Consistent Single Source of Truth',
+          desc: 'We align conflicting metrics across sales, finance, and marketing using clear, tested transformation models.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
           title: '30-Day Post-Launch Support Window',
-          desc: 'Complimentary 30-day post-deployment warranty ensuring pipelines execute reliably with zero cron failures or broken schemas.',
+          desc: 'Includes 30 days of scoped handover support covering pipeline schedules, schema adjustments, and dashboard tuning.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
-          title: 'Direct Senior Data Architects',
-          desc: 'Work directly with data engineers and systems architects who build enterprise pipelines daily. Zero junior outsourcers.',
+          title: 'Direct Senior Data Engineers',
+          desc: 'Collaborate directly with engineers building your schemas and ETL code without layers of account managers.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
-          title: 'Daily Async Loom Video Walkthroughs',
-          desc: 'Receive transparent Loom screen recordings demonstrating live data validation tests, pipeline runs, and dashboard UI progress.',
+          title: 'Clear Milestone Progress Walkthroughs',
+          desc: 'Loom screen recordings demonstrating data reconciliation checks, pipeline runs, and dashboard views at each milestone.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
           title: 'Transparent Milestone Pricing',
-          desc: 'Scope-defined, milestone-based contracts with no hidden billable hours or unexpected infrastructure surprises.',
+          desc: 'Scope-defined, milestone-based engagements with no hidden billable hours or unexpected surprises.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         }
       ],
@@ -185,96 +185,96 @@
           step: '01',
           title: 'Data Audit & Schema Discovery',
           duration: 'Phase 1',
-          desc: 'Auditing existing databases, APIs, CRM tools, third-party platforms, and defining core executive KPI requirements.'
+          desc: 'Reviewing existing databases, APIs, CRM tools, and defining your core business KPI requirements.'
         },
         {
           step: '02',
           title: 'Warehouse Architecture Blueprint',
           duration: 'Phase 2',
-          desc: 'Designing dimensional data models (star/snowflake schemas), pipeline topologies, transformation logic, and security rules.'
+          desc: 'Designing clean data models, pipeline schedules, transformation rules, and access permissions.'
         },
         {
           step: '03',
           title: 'Automated Ingestion Pipeline Build',
           duration: 'Phase 3',
-          desc: 'Coding custom ETL connectors, Airflow/dbt schedules, deduplication routines, and automated schema migrations.'
+          desc: 'Building custom ETL connectors, Airflow/dbt workflows, deduplication routines, and schema migrations.'
         },
         {
           step: '04',
           title: 'Interactive Dashboard & Chart UI Engineering',
           duration: 'Phase 4',
-          desc: 'Building modern executive dashboards with responsive filtering, drill-downs, export functionality, and automated alerts.'
+          desc: 'Building clean dashboards with responsive filters, drill-downs, CSV/PDF exports, and scheduled alerts.'
         },
         {
           step: '05',
-          title: 'Data Reconciliation & Stress Auditing',
+          title: 'Data Reconciliation & QA Testing',
           duration: 'Phase 5',
-          desc: 'Rigorously validating pipeline numbers against original source ledgers and testing performance on high-volume datasets.'
+          desc: 'Cross-checking dashboard numbers against raw source records and testing query speed on realistic dataset sizes.'
         },
         {
           step: '06',
-          title: 'Production Deployment & Executive Handover',
+          title: 'Production Deployment & Team Onboarding',
           duration: 'Phase 6',
-          desc: 'Live deployment to cloud warehouse, scheduled automation validation, executive onboarding, and documentation delivery.'
+          desc: 'Deploying to your cloud warehouse, validating scheduled sync jobs, and walking your team through the reports.'
         },
         {
           step: '07',
           title: 'Full IP Transfer & 30-Day Support Window',
           duration: 'Phase 7',
-          desc: 'Complete transfer of all query repositories, credentials, documentation, and 30-day active bugfix warranty.'
+          desc: 'Transferring all query repositories, credentials, runbooks, and 30 days of scoped handover support.'
         }
       ],
       industries: [
-        { title: 'FinTech & Digital Payments', desc: 'Transaction volume tracking, fraud anomaly detection, payout reconciliation, and revenue analytics.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
-        { title: 'E-Commerce & Omnichannel Retail', desc: 'Real-time multi-channel sales, inventory turnover velocity, return rates, and customer LTV segmentation.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14z"/></svg>' },
-        { title: 'B2B SaaS & Digital Platforms', desc: 'MRR/ARR growth tracking, cohort churn visualization, feature engagement heatmaps, and net retention metrics.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
-        { title: 'Logistics & Supply Chain', desc: 'Fleet transit telematics, warehouse fulfillment bottlenecks, route cost optimization, and carrier SLAs.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="13" x="1" y="6" rx="2"/></svg>' },
-        { title: 'Healthcare & Clinical Portals', desc: 'Patient census tracking, clinic capacity utilization, appointment wait times, and HIPAA-compliant reporting.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3z"/></svg>' },
-        { title: 'Manufacturing & Industrial IoT', desc: 'Factory output monitoring, machine downtime tracking, defect rate analytics, and supply forecasting.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
-        { title: 'Real Estate & Property Portfolios', desc: 'Occupancy rate dashboards, rent collection status, maintenance expense breakdowns, and ROI projections.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5z"/></svg>' },
-        { title: 'Professional Services & Consulting', desc: 'Billable utilization metrics, project profitability margins, resource allocation, and cash collection cycles.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' }
+        { title: 'FinTech & Digital Payments', desc: 'Transaction volume tracking, anomaly flags, payout reconciliation, and revenue reporting.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
+        { title: 'E-Commerce & Omnichannel Retail', desc: 'Multi-channel sales summaries, inventory turnover metrics, return rates, and customer LTV views.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14z"/></svg>' },
+        { title: 'B2B SaaS & Digital Platforms', desc: 'MRR/ARR growth tracking, cohort churn tables, feature usage reports, and net retention metrics.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
+        { title: 'Logistics & Supply Chain', desc: 'Fleet transit reporting, warehouse fulfillment bottlenecks, route cost tracking, and carrier logs.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="13" x="1" y="6" rx="2"/></svg>' },
+        { title: 'Healthcare & Clinical Portals', desc: 'Patient census summaries, clinic capacity utilization, wait-time tracking, and structured reporting.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3z"/></svg>' },
+        { title: 'Manufacturing & Industrial IoT', desc: 'Production output monitoring, machine downtime logs, defect rate tracking, and supply forecasting.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
+        { title: 'Real Estate & Property Portfolios', desc: 'Occupancy rate dashboards, rent collection tracking, maintenance expense breakdowns, and ROI summaries.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5z"/></svg>' },
+        { title: 'Professional Services & Consulting', desc: 'Billable utilization metrics, project margin reports, resource allocation, and cash collection tracking.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' }
       ],
       faqs: [
-        { q: 'How do you verify warehouse reconciliation accuracy?', a: 'We implement automated data reconciliation scripts that mathematically verify warehouse aggregations against raw source ledgers at every ingestion phase, ensuring zero discrepancies.' },
-        { q: 'Can we integrate data from multiple different platforms (e.g. Stripe, Shopify, ERP)?', a: 'Yes. We build unified ETL pipelines that pull from diverse REST APIs, SQL databases, and webhooks, normalizing everything into a centralized warehouse schema.' },
-        { q: 'Do we own the data warehouse and dashboard source code?', a: 'Yes, 100%. All SQL queries, dbt models, Airflow pipelines, and frontend dashboard repositories belong completely to your organization with zero proprietary platform lock-in.' },
-        { q: 'How is project pricing and development structured?', a: 'We work on transparent, milestone-based sprints tied to concrete deliverables (e.g. Data Audit, Pipeline Setup, Dashboard Build). Clear scopes and invoices are agreed upon before starting.' },
-        { q: 'Can the dashboards be embedded directly inside our existing web application?', a: 'Yes. We can deliver standalone executive portals or securely embed authenticated, tenant-scoped analytics dashboards directly into your SaaS or enterprise web application.' },
-        { q: 'What post-launch support is included after deployment?', a: 'Every project includes a 30-day post-launch warranty covering pipeline health, schema updates, and performance tuning, along with optional ongoing maintenance retainers.' }
+        { q: 'How do you verify warehouse reporting consistency?', a: 'We run reconciliation checks comparing aggregated warehouse metrics against raw source tables so mismatches between systems are spotted and fixed early.' },
+        { q: 'Can we integrate data from multiple different platforms (e.g. Stripe, Shopify, ERP)?', a: 'Yes. We build unified ETL pipelines that pull from REST APIs, SQL databases, and webhooks into one organized warehouse schema.' },
+        { q: 'Do we own the data warehouse and dashboard source code?', a: 'Yes, 100%. All SQL queries, dbt models, Airflow pipelines, and frontend dashboard repositories belong completely to your company.' },
+        { q: 'How is project pricing and development structured?', a: 'We work on transparent, milestone-based sprints tied to clear deliverables (e.g. Data Audit, Pipeline Setup, Dashboard Build) agreed upon before starting.' },
+        { q: 'Can the dashboards be embedded directly inside our existing web application?', a: 'Yes. We can build standalone executive portals or embed authenticated, role-scoped analytics views directly inside your SaaS or internal portal.' },
+        { q: 'What post-launch support is included after deployment?', a: 'Projects include a 30-day scoped handover window covering pipeline health, schema tweaks, and query adjustments.' }
       ]
     },
 
     'ai-automation': {
       id: 'ai-automation',
       divisionNumber: '02',
-      badge: 'DIVISION 02 • INTELLIGENT AUTOMATION',
+      badge: 'DIVISION 02 • AI & AUTOMATION',
       title: 'AI & Intelligent Automation',
-      subtitle: 'Deploy intelligent autonomous AI agents, enterprise RAG pipelines, and automated business workflows that eliminate manual friction and multiply team output.',
-      overview: 'Our AI and intelligent automation division designs and deploys custom AI copilots, autonomous multi-step agents, and enterprise document extraction pipelines. We integrate Large Language Models (LLMs) securely with your proprietary business data, eliminating repetitive manual workflows and multiplying team productivity.',
+      subtitle: 'Practical AI copilots, private RAG document search, and automated business workflows built to reduce repetitive manual work.',
+      overview: 'Our AI & Intelligent Automation division builds custom AI assistants, structured document extraction pipelines, and automated multi-step workflows integrated with your business tools. We connect language models securely with your company knowledge base so teams save time on repetitive tasks without unreliable hype.',
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
-        { label: 'Automation Accuracy', value: '99.5%+ Verified' },
-        { label: 'Data Privacy', value: '100% Zero-Leak' },
+        { label: 'Architecture', value: 'Private RAG Setup' },
+        { label: 'Output Control', value: 'Schema-Validated' },
         { label: 'Support Window', value: '30 Days' }
       ],
       whatsIncluded: [
-        { num: '01', title: 'Custom Autonomous AI Agents & Copilots', desc: 'Goal-driven AI agents capable of multi-step reasoning, external tool execution, and self-correction.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
-        { num: '02', title: 'Enterprise RAG & Internal Knowledge Bots', desc: 'Semantic search over your proprietary documents, PDFs, manuals, and databases with verifiable citations.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>' },
-        { num: '03', title: 'Intelligent PDF & Invoice Extraction', desc: 'Automated document OCR, structured data parsing, and zero-error accounting software synchronization.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
-        { num: '04', title: 'WhatsApp, Telegram & Web Auto-Responders', desc: '24/7 conversational customer service bots that qualify leads, answer FAQs, and book calendar appointments.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
-        { num: '05', title: 'Automated Lead Qualification & CRM Sync', desc: 'Instant enrichment of incoming website leads, scoring by buyer intent, and real-time HubSpot/Salesforce routing.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>' },
-        { num: '06', title: 'Real-Time Streaming Conversational Interfaces', desc: 'Server-Sent Events (SSE) and WebSocket chat engines with ultra-low latency and markdown rendering.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>' },
-        { num: '07', title: 'Custom LLM Fine-Tuning & Prompt Hardening', desc: 'Tailored system prompts, anti-jailbreak guardrails, and Zod schema runtime output validation.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
-        { num: '08', title: 'Multi-Tool Orchestration & Webhooks', desc: 'Connecting AI agents directly to Gmail, Slack, Stripe, Google Sheets, databases, and custom REST endpoints.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/></svg>' },
-        { num: '09', title: 'Voice AI & Real-Time Audio Transcription', desc: 'Whisper speech-to-text, ultra-realistic voice synthesis (ElevenLabs), and conversational phone agents.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/></svg>' },
-        { num: '10', title: 'AI Observability, Guardrails & Cost Control', desc: 'Token usage tracking, automated retry fallbacks, latency optimization, and strict content safety filtering.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/></svg>' }
+        { num: '01', title: 'Custom AI Copilots & Task Assistants', desc: 'Guided AI assistants built around your internal SOPs, approvals, and external business tool APIs.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
+        { num: '02', title: 'Private RAG & Internal Knowledge Bots', desc: 'Semantic search over your internal documents, PDFs, manuals, and databases with clear source citations.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>' },
+        { num: '03', title: 'Document, PDF & Invoice Parsing', desc: 'Automated document OCR, structured field extraction, and validation-checked accounting or CRM sync.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
+        { num: '04', title: 'WhatsApp, Telegram & Web Chat Assistants', desc: 'Automated customer service assistants that answer common FAQs, qualify leads, and route bookings cleanly.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
+        { num: '05', title: 'Automated Lead Enrichment & CRM Sync', desc: 'Organizing incoming website inquiries, categorizing buyer intent, and syncing updates cleanly into HubSpot or Salesforce.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>' },
+        { num: '06', title: 'Streaming Conversational Web Interfaces', desc: 'Server-Sent Events (SSE) and WebSocket streaming chat UIs built for responsive answers and clean formatting.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>' },
+        { num: '07', title: 'System Prompt Design & Output Validation', desc: 'Structured system prompts, prompt-injection guardrails, and Zod JSON schema checks for consistent outputs.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+        { num: '08', title: 'Multi-Tool Webhooks & Workflow Sync', desc: 'Connecting AI workflows directly to Gmail, Slack, Stripe, Google Sheets, internal databases, and REST APIs.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/></svg>' },
+        { num: '09', title: 'Voice Transcription & Guided Voice Flows', desc: 'Speech-to-text transcription (Whisper) and text-to-speech voice workflows integrated into support or intake apps.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/></svg>' },
+        { num: '10', title: 'Token Logging, Fallbacks & Usage Limits', desc: 'Token usage tracking, rate-limit protection, backup model routing, and practical content safety filtering.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/></svg>' }
       ],
       technologies: [
         { name: 'Python', category: 'AI Core', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c4 0 4 2 4 4v2h-4v1h6c2 0 4 2 4 4s-2 4-4 4h-2v-2h-4v-1h4V8H6C4 8 2 6 2 4s2-2 4-2h6z"/></svg>' },
         { name: 'LangChain', category: 'Agent Framework', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><line x1="6" x2="18" y1="9" y2="15"/></svg>' },
         { name: 'OpenAI / Claude', category: 'Foundation LLM', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>' },
         { name: 'Pinecone / PgVector', category: 'Vector DB', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>' },
-        { name: 'FastAPI', category: 'High-Speed API', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
+        { name: 'FastAPI', category: 'API Backend', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
         { name: 'Next.js 15', category: 'Chat UI', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9 16.5V7.5l7 9V7.5"/></svg>' },
         { name: 'Redis', category: 'Memory Cache', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/></svg>' },
         { name: 'Docker', category: 'Deployment', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="4" height="3" x="4" y="9"/><rect width="4" height="3" x="10" y="9"/><path d="M2 13h20c0 4-4 7-10 7S2 17 2 13z"/></svg>' },
@@ -284,47 +284,47 @@
         { name: 'WebSockets', category: 'Streaming', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>' }
       ],
       capabilities: [
-        { title: 'Zero Data Training Leakage', desc: 'Enterprise zero-retention API contracts ensuring your internal company data is never used to train public models.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
-        { title: 'Hybrid RAG (Vector + BM25 Lexical)', desc: 'Dense vector search combined with keyword matching and Reciprocal Rank Fusion for high-accuracy retrieval.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>' },
-        { title: 'Strict Schema Guardrails & Zod Validation', desc: 'Runtime validation ensuring LLM outputs conform 100% to JSON specifications without hallucinated keys.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
-        { title: 'Sliding-Window Conversational Memory', desc: 'Intelligent rolling context compaction that preserves conversation history without blowing token limits.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
-        { title: 'Asynchronous Backpressure Streaming', desc: 'Server-Sent Events streaming with automatic token backpressure handling and client abort controllers.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
-        { title: 'Multi-Tool Execution Security', desc: 'Sandboxed execution environments for external function calling with strict permission verification.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/></svg>' }
+        { title: 'Private API Routing & Data Hygiene', desc: 'Using enterprise API settings configured so your internal documents are kept separate from public training datasets.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+        { title: 'Hybrid RAG (Vector + Keyword Search)', desc: 'Combining vector similarity with keyword matching and rank fusion for more reliable document citations.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>' },
+        { title: 'Runtime Schema Guardrails (Zod)', desc: 'Runtime JSON Schema validation and automated format checks keeping structured AI responses predictable.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+        { title: 'Sliding-Window Conversational Memory', desc: 'Rolling conversation compaction that keeps active context focused without overflowing token budgets.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
+        { title: 'Controlled SSE Response Streaming', desc: 'Server-Sent Events streaming with clean error handling and cancelable requests in the browser UI.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
+        { title: 'Scoped Tool-Call Permissions', desc: 'Human-in-the-loop confirmations and explicit permission boundaries around sensitive CRM or database actions.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/></svg>' }
       ],
       whyChooseUs: [
-        { title: '100% IP & Custom Code Ownership', desc: 'All prompt pipelines, agent code, custom models, and database vector tables belong exclusively to you.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'Enterprise Data Privacy & Security', desc: 'We build with SOC2-compliant enterprise endpoints and zero-data retention agreements.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: '30-Day Support Window', desc: 'Comprehensive post-deployment warranty ensuring high uptime, prompt tuning, and zero hallucinations.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'High Token Efficiency & Cost Optimization', desc: 'Engineered with intelligent caching and model routing to slash recurring API costs by up to 70%.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'Daily Video Progress Updates', desc: 'Loom walkthroughs demonstrating live prompt test results, latency benchmarks, and feature progress.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'Fixed Milestone Pricing', desc: 'Clear deliverables and fixed fees so you can implement advanced AI without open-ended hourly billing.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' }
+        { title: '100% IP & Custom Code Ownership', desc: 'All prompt pipelines, workflow code, and vector setups belong directly to your organization.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: 'Privacy-First API Configuration', desc: 'Configured with private vector stores, scoped API keys, and clear data retention controls.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: '30-Day Post-Launch Support Window', desc: 'Includes 30 days of scoped handover support covering prompt adjustments, webhook checks, and workflow tuning.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: 'Cost-Aware Token & Model Routing', desc: 'Designed with response caching and right-sized model selection to keep your ongoing LLM API usage economical.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: 'Clear Milestone Progress Walkthroughs', desc: 'Loom walkthroughs demonstrating live prompt tests, RAG retrieval quality, and integration progress.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: 'Fixed Milestone Pricing', desc: 'Clear deliverables and milestone fees so you can deploy practical AI workflows without open-ended hourly billing.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' }
       ],
       processSteps: [
-        { step: '01', title: 'AI Feasibility & Workflow Audit', duration: 'Phase 1', desc: 'Analyzing internal business workflows, document formats, and identifying high-ROI automation targets.' },
-        { step: '02', title: 'Architecture Blueprint & Model Selection', duration: 'Phase 2', desc: 'Choosing optimal LLM models, vector database schemas, RAG retrieval strategies, and guardrails.' },
-        { step: '03', title: 'Prompt Hardening & Prototype Testing', duration: 'Phase 3', desc: 'Engineering robust prompts, few-shot examples, JSON output constraints, and accuracy benchmarks.' },
-        { step: '04', title: 'Agent Integration & Tool Connectors', duration: 'Phase 4', desc: 'Connecting agents to CRM systems, databases, WhatsApp/email APIs, and building streaming UIs.' },
-        { step: '05', title: 'Safety, Hallucination & Pen-Testing Audit', duration: 'Phase 5', desc: 'Stress-testing edge cases, prompt injection defense, and verifying 99.5%+ extraction accuracy.' },
-        { step: '06', title: 'Production Cloud Deployment & Monitoring', duration: 'Phase 6', desc: 'Deploying containerized microservices with token observability, error fallbacks, and alerts.' },
-        { step: '07', title: 'Handover & 30-Day Support Window', duration: 'Phase 7', desc: 'Complete code and prompt repository transfer, staff training, and 30-day active warranty support.' }
+        { step: '01', title: 'Workflow Review & Feasibility Audit', duration: 'Phase 1', desc: 'Reviewing your internal workflows, document formats, and identifying practical automation opportunities.' },
+        { step: '02', title: 'Architecture & Model Selection', duration: 'Phase 2', desc: 'Selecting suitable foundation models, vector store schemas, RAG retrieval logic, and safety boundaries.' },
+        { step: '03', title: 'Prompt Engineering & Sample Testing', duration: 'Phase 3', desc: 'Designing structured prompts, output schemas, and evaluating responses on your real sample documents.' },
+        { step: '04', title: 'Tool Connectors & Interface Integration', duration: 'Phase 4', desc: 'Integrating CRM webhooks, databases, chat channels, and streaming frontend interfaces cleanly.' },
+        { step: '05', title: 'Guardrail Checks & Edge-Case Review', duration: 'Phase 5', desc: 'Testing edge cases, prompt-injection boundaries, fallback paths, and citation formatting before launch.' },
+        { step: '06', title: 'Production Rollout & Usage Monitoring', duration: 'Phase 6', desc: 'Deploying services with token logging, error fallbacks, and clean usage notifications.' },
+        { step: '07', title: 'Handover & 30-Day Support Window', duration: 'Phase 7', desc: 'Transferring code and prompt repositories along with team documentation and 30 days of handover support.' }
       ],
       industries: [
-        { title: 'Customer Support & Helpdesks', desc: 'Resolving 80%+ of incoming tier-1 support queries instantly with verified knowledge citations.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14z"/></svg>' },
-        { title: 'Legal & Compliance Teams', desc: 'Automated contract review, discrepancy detection, NDA analysis, and regulatory cross-checks.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
-        { title: 'Real Estate & Brokerages', desc: '24/7 WhatsApp lead qualification, property matching, and automated showing bookings.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5z"/></svg>' },
-        { title: 'Finance & Accounting Firms', desc: 'Automated invoice data extraction, receipt OCR, expense reconciliation, and audit logs.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
-        { title: 'Healthcare & Clinical Admin', desc: 'Patient intake note summarization, clinical document sorting, and automated appointment reminders.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3z"/></svg>' },
-        { title: 'E-Commerce & Retail Brands', desc: 'Personalized product recommendation copilots, dynamic FAQ bots, and review sentiment analytics.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14z"/></svg>' },
-        { title: 'Sales & Business Development', desc: 'Automated outbound lead enrichment, hyper-personalized email drafts, and CRM pipeline updates.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>' },
-        { title: 'Logistics & Dispatch Centers', desc: 'Automated driver check-ins, bill of lading parsing, and freight update notifications.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="13" x="1" y="6" rx="2"/></svg>' }
+        { title: 'Customer Support & Helpdesks', desc: 'Answering routine support FAQs clearly using verified help-center citations and escalation paths.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14z"/></svg>' },
+        { title: 'Legal & Compliance Teams', desc: 'Contract clause extraction, summary drafting, NDA review checklists, and document search.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
+        { title: 'Real Estate & Brokerages', desc: 'Automated WhatsApp lead qualification, listing search matching, and viewing scheduling workflows.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5z"/></svg>' },
+        { title: 'Finance & Accounting Teams', desc: 'Invoice field parsing, receipt OCR, structured export generation, and human-reviewed summaries.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
+        { title: 'Healthcare & Clinical Admin', desc: 'Intake form structuring, internal document sorting, and automated appointment confirmation flows.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3z"/></svg>' },
+        { title: 'E-Commerce & Retail Brands', desc: 'Guided product finder assistants, FAQ helpers, and structured customer feedback summaries.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14z"/></svg>' },
+        { title: 'Sales & Business Development', desc: 'Inbound lead summaries, CRM field updates, and draft follow-up workflows reviewed by reps.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>' },
+        { title: 'Logistics & Dispatch Centers', desc: 'Dispatch status updates, document parsing for bills of lading, and structured alert notifications.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="13" x="1" y="6" rx="2"/></svg>' }
       ],
       faqs: [
-        { q: 'Will our proprietary company data be used to train public AI models?', a: 'No, absolutely not. We use enterprise zero-data-retention APIs and self-hosted vector databases where your data remains strictly confidential and encrypted.' },
-        { q: 'How do you prevent the AI agent from hallucinating false information?', a: 'We employ rigorous RAG (Retrieval-Augmented Generation) pipelines with citation verification, system prompt hardening, and temperature clamping to ensure outputs only draw from verified source data.' },
-        { q: 'Can the AI agent take real actions in our CRM or database?', a: 'Yes. Through secure function calling and webhooks, our agents can create CRM records, send calendar invites, trigger emails, or update database records with human-in-the-loop safeguards.' },
-        { q: 'How is the AI workflow project timeline structured?', a: 'We execute in agile milestone phases (Audit, Prompt Hardening, Integration, Pen-Testing, Deployment) with clear demo checkpoints before advancing.' },
-        { q: 'What recurring costs are involved after deployment?', a: 'You only pay for your own direct LLM API usage (e.g. OpenAI or Anthropic tokens) and standard cloud hosting. We optimize prompts to keep token costs minimal.' },
-        { q: 'Do you offer ongoing prompt maintenance and tuning?', a: 'Yes. Every project includes a 30-day post-launch warranty, and we offer monthly retainer packages for continuous accuracy monitoring and new tool integrations.' }
+        { q: 'Will our proprietary company data be used to train public AI models?', a: 'No. We configure commercial enterprise API tiers and private vector storage so your documents remain separated from public training datasets.' },
+        { q: 'How do you reduce AI hallucinations in answers?', a: 'We use Retrieval-Augmented Generation (RAG) with source citations, tight system instructions, schema validation, and clear fallback responses when data is missing.' },
+        { q: 'Can the AI workflow trigger actions in our CRM or database?', a: 'Yes. Through structured function calls and webhooks, workflows can create CRM entries or send notifications with confirmation safeguards where needed.' },
+        { q: 'How is the AI workflow project structured?', a: 'We work in milestone phases (Review, Design, Prompt Testing, Integration, Rollout) with clear review checkpoints before moving to the next phase.' },
+        { q: 'What recurring costs are involved after deployment?', a: 'You pay your own direct LLM API usage (OpenAI/Anthropic tokens) and hosting costs. We design prompts and caching to keep token spend sensible.' },
+        { q: 'What support is included after launch?', a: 'Every build includes a 30-day scoped handover window covering prompt refinements and workflow checks, with optional ongoing retainers if needed.' }
       ]
     },
 
@@ -337,8 +337,8 @@
       overview: 'Our software engineering division builds production-grade web applications, corporate portals, and custom business platforms with low-latency performance, clean modular architecture, hardened security, and scalable cloud infrastructure.',
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
-        { label: 'Code & IP Ownership', value: '100% Transfer' },
-        { label: 'Core Web Vitals', value: '90+ Target' },
+        { label: 'Code Ownership', value: 'Full IP Transfer' },
+        { label: 'Performance', value: 'Fast Web Vitals' },
         { label: 'Support Window', value: '30 Days' }
       ],
       whatsIncluded: [
@@ -363,7 +363,7 @@
         {
           num: '04',
           title: 'Headless E-Commerce Storefronts',
-          desc: 'Ultra-fast storefronts with instant catalog search, 1-click checkouts, multi-currency support, and inventory sync across warehouses.',
+          desc: 'Fast storefronts with responsive catalog search, streamlined checkouts, multi-currency support, and inventory sync across warehouses.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'
         },
         {
@@ -399,7 +399,7 @@
         {
           num: '10',
           title: 'Website Maintenance & Cloud Support',
-          desc: 'Routine security patches, database optimizations, server performance monitoring, automated daily backups, and SLA uptime.',
+          desc: 'Routine security patches, database optimizations, server health monitoring, automated daily backups, and ongoing maintenance.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
         }
       ],
@@ -424,18 +424,18 @@
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
         },
         {
-          title: 'clean modular architecture Architecture',
-          desc: 'Clean, strictly typed TypeScript codebases with modular component boundaries and enterprise maintainability standards.',
+          title: 'Clean, Modular Software Architecture',
+          desc: 'Strictly typed TypeScript codebases with clean component boundaries built for long-term maintainability.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
         },
         {
-          title: 'Enterprise Zero-Trust Security (OWASP Top 10)',
+          title: 'Zero-Trust Application Security (OWASP Top 10)',
           desc: 'Parameterized queries, CSRF/XSS protection, strict Content Security Policies (CSP), and secure HttpOnly cookie session management.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
         },
         {
-          title: 'Elastic Cloud Scalability & Microservices',
-          desc: 'Containerized Docker microservices engineered to handle sudden viral traffic spikes and massive concurrent user activity without latency.',
+          title: 'Scalable Containerized Backends',
+          desc: 'Containerized Docker services structured to handle growing concurrent user traffic smoothly without bottlenecks.',
           icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>'
         },
         {
@@ -461,18 +461,18 @@
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
-          title: '30-Day Post-Launch Bugfix Support',
-          desc: 'Every project includes a comprehensive 30-day post-launch warranty covering any bugs, edge-case fixes, and server stability monitoring.',
+          title: '30-Day Post-Launch Support Window',
+          desc: 'Every project includes 30 days of scoped handover support covering bug fixes, edge-case adjustments, and deployment stability.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
           title: 'Performance & Core Web Vitals Focus',
-          desc: 'Engineered from line one for clean search engine indexability, fast mobile render speeds, and high conversion clarity.',
+          desc: 'Engineered from line one for clean search engine indexability, fast mobile render speeds, and clear user conversion flows.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
-          title: 'Daily Async Video Progress Walkthroughs',
-          desc: 'Receive transparent Loom video demos and Git commit summaries at every sprint milestone, ensuring complete visibility into engineering progress.',
+          title: 'Clear Milestone Progress Walkthroughs',
+          desc: 'Receive Loom video demos and Git commit summaries at each milestone, giving full visibility into engineering progress.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
         },
         {
@@ -504,25 +504,25 @@
           step: '04',
           title: 'Agile Full-Stack Engineering',
           duration: 'Phase 4',
-          desc: 'Sprint implementation of frontend, backend services, database migrations, third-party APIs, and daily Git commits.'
+          desc: 'Sprint implementation of frontend views, backend APIs, database migrations, and structured Git commits.'
         },
         {
           step: '05',
           title: 'QA, Security & Performance Audit',
           duration: 'Phase 5',
-          desc: 'Automated end-to-end testing, OWASP security scanning, cross-browser validation, and speed optimization.'
+          desc: 'Automated end-to-end testing, OWASP security checks, cross-browser validation, and speed tuning.'
         },
         {
           step: '06',
-          title: 'Zero-Downtime Production Deployment',
+          title: 'Automated CI/CD & Production Launch',
           duration: 'Phase 6',
-          desc: 'Production cloud provisioning, automated CI/CD pipeline setup, SSL verification, and domain mapping.'
+          desc: 'Production cloud setup, automated CI/CD workflow configuration, SSL verification, and domain mapping.'
         },
         {
           step: '07',
           title: 'Handover, Full IP Transfer & 30-Day Support',
           duration: 'Phase 7',
-          desc: 'Full repository transfer, admin walkthrough session, comprehensive documentation, and 30-day active warranty.'
+          desc: 'Repository transfer, admin walkthrough session, clear documentation, and 30 days of scoped handover support.'
         }
       ],
       industries: [
@@ -540,8 +540,8 @@
         { q: 'Do we receive full ownership of the source code and intellectual property?', a: 'Yes. Upon final sign-off and milestone completion, all custom-authored source code, database schemas, design systems, and repositories are transferred to your company with zero vendor lock-in.' },
         { q: 'What modern technologies and frameworks do you use?', a: 'We engineer using modern, enterprise-proven stacks including React 19, Next.js 15, TypeScript, Node.js, Python, PostgreSQL, Redis, and Tailwind CSS, hosted on AWS, Cloudflare, or Vercel with clean modular architecture.' },
         { q: 'How is payment and project contracting structured?', a: 'We work on transparent, milestone-based terms tied to completed sprint deliverables. Formal contracts, NDAs, and international invoices are provided for every project.' },
-        { q: 'Can you integrate with our existing database, ERP, or legacy backend?', a: 'Yes, absolutely. Our engineering squad routinely audits and integrates with existing SQL/NoSQL databases, legacy ERP systems (SAP, Odoo, custom), internal microservices, and third-party APIs with zero operational disruption.' },
-        { q: 'What warranty and maintenance support is provided after launch?', a: 'Every project includes 30 days of complimentary post-launch support and warranty covering bug fixes and server monitoring. We also provide flexible monthly retainer packages for continuous feature development and DevOps maintenance.' }
+        { q: 'Can you integrate with our existing database, ERP, or legacy backend?', a: 'Yes. Our engineering team reviews and integrates with existing SQL/NoSQL databases, ERPs (SAP, Odoo, custom), internal APIs, and third-party services carefully through staging first.' },
+        { q: 'What post-launch support and maintenance is provided?', a: 'Every project includes a 30-day scoped handover window covering bug fixes and setup adjustments, plus optional ongoing maintenance packages for continuous updates and server care.' }
       ]
     },
 
@@ -632,84 +632,84 @@
     'cybersecurity-defense': {
       id: 'cybersecurity-defense',
       divisionNumber: '05',
-      badge: 'DIVISION 05 • ZERO-TRUST DEFENSE',
+      badge: 'DIVISION 05 • ZERO-TRUST SECURITY',
       title: 'Cybersecurity & Digital Defense',
-      subtitle: 'Shield your digital applications, server infrastructure, and customer records with zero-trust architecture, rigorous penetration testing, and continuous automated security auditing.',
-      overview: 'Our cybersecurity division protects your enterprise against data breaches, ransomware, DDoS attacks, and sophisticated web application vulnerabilities. We audit existing systems, patch critical security holes, configure automated firewalls, and enforce strict Zero-Trust access policies.',
+      subtitle: 'Harden your web applications, APIs, and cloud servers with Zero-Trust access controls, OWASP security audits, and edge firewall protection.',
+      overview: 'Our Cybersecurity & Digital Defense division helps protect web apps, APIs, and server setups against common exploits, misconfigurations, and unauthorized access. We review source code, patch OWASP Top 10 vulnerabilities, configure Cloudflare WAF rules, and enforce clean Zero-Trust permissions.',
       metrics: [
         { label: 'Delivery Model', value: 'Milestone-Based' },
-        { label: 'Vulnerability Coverage', value: 'OWASP Top 10' },
-        { label: 'Breach Prevention', value: 'Zero-Tolerance' },
+        { label: 'Security Scope', value: 'OWASP Top 10' },
+        { label: 'Architecture', value: 'Zero-Trust Access' },
         { label: 'Support Window', value: '30 Days' }
       ],
       whatsIncluded: [
-        { num: '01', title: 'Full-Stack Web Application Vulnerability Audits', desc: 'Comprehensive source code analysis and dynamic testing against OWASP Top 10 vulnerabilities.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
-        { num: '02', title: 'Penetration Testing & Ethical Hacking Scans', desc: 'Simulated real-world cyberattacks on APIs, servers, and web portals with actionable remediation reports.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>' },
-        { num: '03', title: 'SQL Injection & XSS Attack Hardening', desc: 'Parameterization of all database queries, context-aware HTML sanitization, and output encoding.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
-        { num: '04', title: 'Cloud Infrastructure & Server Hardening', desc: 'Locking down AWS, GCP, and DigitalOcean instances: disabling unused ports, SSH keys, and firewall rules.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
-        { num: '05', title: 'SSL/TLS Configuration & End-to-End Encryption', desc: 'Enforcing modern TLS 1.3, strict HSTS preload headers, and AES-256 encryption at rest and in transit.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' },
-        { num: '06', title: 'Cloudflare WAF Setup & DDoS Mitigation', desc: 'Configuring enterprise Web Application Firewall (WAF) rules, bot fight mode, and rate limiting shields.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
-        { num: '07', title: 'Identity & Access Management (IAM) & 2FA/MFA', desc: 'Enforcing multi-factor authentication, session rotation, and least-privilege administrative access policies.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>' },
-        { num: '08', title: 'Secrets Management & Environment Vaults', desc: 'Migrating sensitive API keys and database credentials to HashiCorp Vault or AWS Secrets Manager.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
-        { num: '09', title: 'Regulatory Compliance Readiness (SOC2, HIPAA, GDPR)', desc: 'Audit logging, user data deletion mechanisms, privacy policies, and compliance technical verification.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>' },
-        { num: '10', title: 'Automated Daily Encrypted Backups & Disaster Recovery', desc: 'Point-in-time recovery setups, off-site encrypted replica storage, and automated rollback testing.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/></svg>' }
+        { num: '01', title: 'Web Application & API Vulnerability Audits', desc: 'Source code inspection and targeted testing against common OWASP Top 10 security flaws.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+        { num: '02', title: 'Auth, RBAC & Logic Review', desc: 'Testing login flows, session handling, privilege boundaries, and API endpoints with actionable fix notes.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>' },
+        { num: '03', title: 'SQL Injection & XSS Code Hardening', desc: 'Enforcing parameterized database queries, safe HTML escaping, CSP headers, and input validation schemas.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+        { num: '04', title: 'Cloud Server & Firewall Hardening', desc: 'Locking down AWS, GCP, and Linux servers by closing unused ports, tightening SSH keys, and firewall rules.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
+        { num: '05', title: 'HTTPS/TLS 1.3 & Transport Security', desc: 'Configuring modern TLS 1.3 certificates, HSTS headers, secure cookies, and encrypted data transport.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' },
+        { num: '06', title: 'Cloudflare WAF & API Rate Limiting', desc: 'Setting up Web Application Firewall (WAF) rules, bot filtering, and per-route request rate limiters.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+        { num: '07', title: 'Identity & Access Hygiene (IAM & MFA)', desc: 'Implementing multi-factor checks, token rotation, and least-privilege admin permissions across accounts.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>' },
+        { num: '08', title: 'Secrets Cleanup & Environment Vaults', desc: 'Removing exposed keys from repositories and moving sensitive credentials into managed secrets vaults.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
+        { num: '09', title: 'Compliance Technical Controls Prep', desc: 'Configuring audit logs, privacy deletion workflows, access policies, and technical checklists for compliance prep.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>' },
+        { num: '10', title: 'Encrypted Backups & Restore Playbooks', desc: 'Scheduled database snapshots, off-site encrypted backup copies, and tested restoration steps.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/></svg>' }
       ],
       technologies: [
         { name: 'Cloudflare WAF', category: 'Edge Defense', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
         { name: 'Linux / Debian', category: 'OS Hardening', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>' },
         { name: 'OWASP ZAP', category: 'Scanner', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
-        { name: 'Burp Suite', category: 'Pen-Testing', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
-        { name: 'AWS IAM / GuardDuty', category: 'Cloud Security', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+        { name: 'Burp Suite', category: 'Security Testing', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
+        { name: 'AWS IAM / Security', category: 'Cloud Access', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
         { name: 'OpenSSL & TLS 1.3', category: 'Cryptography', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="11" x="3" y="11" rx="2"/></svg>' },
         { name: 'HashiCorp Vault', category: 'Secrets', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
-        { name: 'Docker Security', category: 'Containerization', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="4" height="3" x="4" y="9"/></svg>' },
-        { name: 'Nginx WAF', category: 'Reverse Proxy', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>' },
-        { name: 'PostgreSQL Encryption', category: 'Encrypted Data', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/></svg>' },
-        { name: 'Fail2ban', category: 'Intrusion Defense', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
-        { name: 'Sentry Security', category: 'Anomaly Tracking', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>' }
+        { name: 'Docker Security', category: 'Containers', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="4" height="3" x="4" y="9"/></svg>' },
+        { name: 'Nginx Headers', category: 'Reverse Proxy', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>' },
+        { name: 'PostgreSQL Security', category: 'Data Hygiene', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/></svg>' },
+        { name: 'Fail2ban', category: 'Host Defense', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+        { name: 'Sentry', category: 'Error Monitoring', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>' }
       ],
       capabilities: [
-        { title: 'Strict Zero-Trust Access Architecture', desc: 'Never trust, always verify. Every request is authenticated, authorized, and logged regardless of origin.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
-        { title: 'OWASP Top 10 Total Hardening', desc: 'Zero tolerance for SQL injection, Cross-Site Scripting (XSS), Broken Access Control, and SSRF.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
-        { title: 'Automated DDoS Mitigation Shield', desc: 'Automatic Layer 3, 4, and 7 volumetric DDoS protection stopping high-throughput traffic floods.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
-        { title: 'Tamper-Proof Audit Logging', desc: 'Immutable write-only audit trails capturing administrative actions, logins, and permission elevations.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>' },
-        { title: 'Automated Encryption at Rest & in Flight', desc: 'AES-256 database column encryption and mandatory TLS 1.3 transport encryption across all endpoints.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/></svg>' },
-        { title: 'Automated Disaster Recovery Testing', desc: 'Regular automated database restoration drills ensuring zero data loss and sub-15-minute recovery times.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/></svg>' }
+        { title: 'Zero-Trust Access Boundaries', desc: 'Sensitive endpoints require authenticated, authorized, role-checked requests rather than implicit network trust.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+        { title: 'OWASP Top 10 Input & Auth Hardening', desc: 'Targeted defenses against SQL injection, Cross-Site Scripting (XSS), Broken Access Control, and SSRF.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+        { title: 'Edge WAF & Traffic Rate Limiting', desc: 'Layer-7 firewall rules and per-IP rate limiters shielding login, signup, and public API routes from abuse.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
+        { title: 'Structured Security Audit Logging', desc: 'Append-only logs capturing admin actions, sign-in attempts, and role permission changes cleanly.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>' },
+        { title: 'Encryption at Rest & TLS 1.3 in Transit', desc: 'Encrypted database storage configurations and modern TLS 1.3 security headers across web endpoints.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/></svg>' },
+        { title: 'Scheduled Backup & Restore Verification', desc: 'Routine backup checks and documented restoration steps so application data can be recovered reliably.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/></svg>' }
       ],
       whyChooseUs: [
-        { title: 'Actionable Executive & Technical Reports', desc: 'Clear, prioritized vulnerability reports with step-by-step code remediations, not just automated tool output.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'Zero Operational Downtime', desc: 'All penetration tests and security patches are executed safely without interrupting your live customer transactions.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: '30-Day Post-Patch Verification', desc: 'Full 30-day warranty including re-testing of patched vulnerabilities to verify patched vulnerabilities are resolved.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'Avoid Costly Breach Fines & Reputation Loss', desc: 'Proactive defense is 100x cheaper than remediating a public customer data breach or ransomware ransom.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'Daily Video Walkthroughs', desc: 'Confidential Loom video debriefs explaining discovered vulnerabilities and demonstrating applied fixes.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
-        { title: 'Fixed-Price Security Audits', desc: 'Transparent audit scopes with clearly defined deliverables and no surprise hourly fees.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' }
+        { title: 'Actionable Developer Fix Reports', desc: 'Clear, prioritized findings lists with practical code-level fixes rather than noisy raw scanner dumps.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: 'Non-Disruptive Audit Workflow', desc: 'Scans are scheduled carefully and security patches are validated in staging before going to production.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: '30-Day Post-Patch Support Window', desc: 'Includes 30 days of scoped handover support with follow-up checks on every issue patched by our team.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: 'Proactive Risk Reduction', desc: 'Fixing weak auth checks, exposed secrets, and missing headers early is far simpler and safer than incident cleanup.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: 'Clear Security Fix Walkthroughs', desc: 'Confidential Loom video debriefs explaining found issues clearly and showing how applied fixes work.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { title: 'Fixed-Scope Milestone Pricing', desc: 'Transparent audit and remediation scopes with clear deliverables and zero surprise hourly fees.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' }
       ],
       processSteps: [
-        { step: '01', title: 'Target Scope & Reconnaissance', duration: 'Phase 1', desc: 'Defining audit boundaries, mapping attack surfaces, subdomains, open ports, and API endpoints.' },
-        { step: '02', title: 'Automated Vulnerability Scanning', duration: 'Phase 2', desc: 'Running dynamic and static application security tests (DAST & SAST) across all software layers.' },
-        { step: '03', title: 'Manual Ethical Penetration Testing', duration: 'Phase 3', desc: 'Senior security engineers attempting exploit chains: auth bypass, privilege escalation, and SQL injection.' },
-        { step: '04', title: 'Prioritized Vulnerability Report', duration: 'Phase 4', desc: 'Delivering an executive summary and detailed engineering guide with CVSS severity ratings.' },
-        { step: '05', title: 'Security Remediation & Code Patching', duration: 'Phase 5', desc: 'Applying code patches, firewall rules, and IAM security controls to neutralize discovered risks.' },
-        { step: '06', title: 'Validation Re-Test & Verification', duration: 'Phase 6', desc: 'Re-running exploit payloads to prove every vulnerability has been completely resolved.' },
-        { step: '07', title: 'Security Sign-Off & 30-Day Support (Scoped)', duration: 'Phase 7', desc: 'Issuing formal audit attestation certificate, emergency incident playbook, and 30-day warranty.' }
+        { step: '01', title: 'Scope & Attack Surface Mapping', duration: 'Phase 1', desc: 'Defining review boundaries, listing subdomains, open ports, third-party integrations, and API endpoints.' },
+        { step: '02', title: 'Automated Security & Dependency Scanning', duration: 'Phase 2', desc: 'Running static code checks, dependency audits, and OWASP security scans across application layers.' },
+        { step: '03', title: 'Manual Auth & Access Review', duration: 'Phase 3', desc: 'Reviewing authentication flows, role permissions, injection risks, and sensitive API routes manually.' },
+        { step: '04', title: 'Prioritized Findings & Fix Plan', duration: 'Phase 4', desc: 'Delivering a concise summary and developer checklist ranked clearly by real risk severity.' },
+        { step: '05', title: 'Code Patching & Server Hardening', duration: 'Phase 5', desc: 'Applying code patches, CSP/security headers, WAF rules, and stricter IAM access controls.' },
+        { step: '06', title: 'Follow-Up Verification Re-Checks', duration: 'Phase 6', desc: 'Re-testing patched endpoints and payloads in staging and production to confirm issues are mitigated cleanly.' },
+        { step: '07', title: 'Handover Docs & 30-Day Support (Scoped)', duration: 'Phase 7', desc: 'Delivering final remediation summary, security hygiene checklist, and 30 days of scoped handover support.' }
       ],
       industries: [
-        { title: 'FinTech, Crypto & Banking', desc: 'PCI-DSS compliance readiness, smart contract audits, and banking-grade API penetration tests.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
-        { title: 'Healthcare & Medical Devices', desc: 'HIPAA compliance audits, patient record encryption, and medical web portal hardening.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3z"/></svg>' },
-        { title: 'B2B SaaS & Enterprise Platforms', desc: 'SOC2 Type II prep, multi-tenant isolation audits, and customer security questionnaire responses.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
-        { title: 'E-Commerce & High-Volume Retail', desc: 'Cardholder data environment audits, checkout session security, and anti-scraping defense.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14z"/></svg>' },
-        { title: 'Legal & Intellectual Property', desc: 'Confidential client document vaults, attorney-client privileged communication protection.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
-        { title: 'Government & Public Sector', desc: 'Critical infrastructure hardening, data residency verification, and defense-in-depth architecture.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>' },
-        { title: 'Education & Academic Institutions', desc: 'Student record protection (FERPA), examination system integrity, and DDoS prevention.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>' },
-        { title: 'Supply Chain & Manufacturing', desc: 'Industrial IoT security, SCADA connection isolation, and proprietary CAD file protection.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="13" x="1" y="6" rx="2"/></svg>' }
+        { title: 'FinTech & Payment Portals', desc: 'Checkout flow hardening, API permission checks, and OWASP security testing for financial web apps.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>' },
+        { title: 'Healthcare & Clinic Portals', desc: 'Access control reviews, encrypted storage setups, and patient portal security hardening.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3z"/></svg>' },
+        { title: 'B2B SaaS & Enterprise Platforms', desc: 'Multi-tenant organization isolation audits, SSO review, and technical security prep checklists.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' },
+        { title: 'E-Commerce & Online Stores', desc: 'Session protection, admin panel hardening, checkout security headers, and anti-bot rate limiting.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14z"/></svg>' },
+        { title: 'Legal & Document Portals', desc: 'Private client document portals, scoped download links, and encrypted access workflows.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' },
+        { title: 'EdTech & Student Platforms', desc: 'Student data protection controls, exam portal anti-tamper checks, and Cloudflare bot protection.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>' },
+        { title: 'Internal Operations Dashboards', desc: 'Private network access restrictions, admin MFA hardening, and audit logging setup.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>' },
+        { title: 'Supply Chain & B2B Portals', desc: 'Partner portal authentication hardening, webhook signature verification, and backup checks.', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="13" x="1" y="6" rx="2"/></svg>' }
       ],
       faqs: [
-        { q: 'Will a penetration test disrupt our live business operations?', a: 'No. Our senior ethical hackers operate using safe, controlled test methodologies and coordinate with your team to ensure zero downtime or customer disruption.' },
-        { q: 'How is the cybersecurity audit timeline structured?', a: 'We work in dedicated phases (Reconnaissance, Scanning, Penetration, Reporting, Remediation, Re-testing) with critical vulnerability alerts flagged immediately within 24 hours.' },
-        { q: 'What do we receive at the conclusion of the security audit?', a: 'You receive an executive summary for leadership, a detailed engineering remediation report with code snippets, and a formal security attestation certificate.' },
-        { q: 'Do you help fix and patch the vulnerabilities you discover?', a: 'Yes! Unlike firms that just hand over a checklist and leave, our full-stack engineering team patches the vulnerabilities directly in your codebase.' },
-        { q: 'Can this audit help our company pass SOC2 or HIPAA compliance?', a: 'Yes. Our security audits address the core Technical Access Control and Encryption requirements of SOC2, HIPAA, and ISO 27001.' },
-        { q: 'What warranty is provided following security patching?', a: 'We provide a 30-day warranty and perform free re-testing on all patched vulnerabilities to certify that your application remains fully secured.' }
+        { q: 'Will a security audit disrupt our live business operations?', a: 'No. We coordinate scan windows with your team and test code patches in a staging environment first to keep live disruption minimal.' },
+        { q: 'How is the security review and hardening structured?', a: 'We work in clear milestone phases (Scope, Scanning, Manual Review, Findings Report, Patching, Re-Check) and flag critical risks promptly when found.' },
+        { q: 'What deliverables do we receive after the security review?', a: 'You receive a clear summary report of findings, developer fix instructions, applied code/server patches, and verification notes for each resolved item.' },
+        { q: 'Do you also fix the vulnerabilities you find?', a: 'Yes. Rather than just handing over an automated checklist, our engineers help implement the code fixes, security headers, and server firewall rules directly.' },
+        { q: 'Can this work help prepare our technical stack for compliance reviews?', a: 'Yes. We configure technical foundations like access controls, TLS encryption, audit logging, and backup documentation commonly reviewed in SOC2 or GDPR assessments.' },
+        { q: 'What post-patch support is included after completion?', a: 'Every engagement includes a 30-day scoped handover window covering follow-up checks on patched routes and guidance on configuration changes.' }
       ]
     }
   };

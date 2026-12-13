@@ -506,26 +506,26 @@ const PORTFOLIO_DATA = {
       "division": "Division 01",
       "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"m19 9-5 5-4-4-3 3\"/></svg>",
       "title": "Data Analytics & Business Intelligence",
-      "subtitle": "Transform fragmented enterprise data into executive dashboards, automated ETL pipelines, and predictive intelligence.",
-      "description": "We engineer robust data warehouses, automated pipeline architectures, and interactive visualization platforms that empower executives to make high-confidence, data-backed decisions.",
+      "subtitle": "Unified cloud data setup, automated ETL pipelines, and clear executive reporting dashboards.",
+      "description": "We build clean data warehouses, automated ETL pipelines, and interactive dashboards that turn scattered business records into clear, reliable reporting.",
       "tags": ["Python & SQL", "Snowflake / BigQuery", "dbt & Airflow", "Executive Dashboards", "ClickHouse", "PostgreSQL"],
-      "badge": "Enterprise",
+      "badge": "Data Setup",
       "timeline": "Milestone-Based Sprints",
-      "bestFor": "Enterprises, B2B SaaS & Growth Brands seeking an audited single source of truth.",
-      "overview": "We unify disparate databases into an audited single source of truth with low-latency query response times."
+      "bestFor": "Enterprises, B2B SaaS & Growth Brands seeking a clean, unified reporting hub.",
+      "overview": "We unify scattered business databases into automated ETL pipelines and fast executive dashboards."
     },
     {
       "id": "ai-automation",
       "division": "Division 02",
       "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>",
       "title": "AI & Intelligent Automation",
-      "subtitle": "Deploy intelligent autonomous AI agents, enterprise RAG pipelines, and automated business workflows.",
-      "description": "We engineer autonomous AI agents and intelligent automation ecosystems, integrating advanced LLM orchestration, multi-agent systems, and adaptive workflows to transform complex operations.",
-      "tags": ["Autonomous Agents", "Enterprise RAG", "LangChain & Python", "Document Parsing", "FastAPI", "Vector Search"],
-      "badge": "Popular",
+      "subtitle": "Practical AI copilots, private RAG knowledge search, and automated business workflows.",
+      "description": "We build custom AI assistants, structured document extraction pipelines, and workflow automations connecting language models securely with your business tools.",
+      "tags": ["AI Copilots", "Private RAG", "LangChain & Python", "Document Parsing", "FastAPI", "Vector Search"],
+      "badge": "AI Workflows",
       "timeline": "Milestone-Based Sprints",
-      "bestFor": "Businesses seeking to eliminate manual friction and scale operations with intelligent AI workflows.",
-      "overview": "We deploy secure, sandboxed AI copilots and RAG pipelines with 99.5%+ extraction accuracy."
+      "bestFor": "Businesses seeking to reduce repetitive manual tasks with practical, schema-validated AI workflows.",
+      "overview": "We integrate private RAG pipelines and schema-validated AI workflows tailored to your business data."
     },
     {
       "id": "software-web",
@@ -535,7 +535,7 @@ const PORTFOLIO_DATA = {
       "subtitle": "We develop scalable web applications, business portals, ERP systems, CRM solutions, and mobile apps tailored to your business needs.",
       "description": "We develop scalable web applications, business portals, ERP systems, CRM solutions, and high-converting modern websites tailored to your exact business needs.",
       "tags": ["React 19 / Next.js", "Node.js", "Enterprise Portals", "Custom ERP / CRM", "TypeScript", "Tailwind CSS"],
-      "badge": "Flagship",
+      "badge": "Full-Stack",
       "timeline": "Milestone-Based Sprints",
       "bestFor": "Businesses, Startups & Enterprises needing reliable, secure, and scalable custom web applications.",
       "overview": "Our software development services encompass everything from corporate web portals to complex institutional ERP systems."
@@ -561,7 +561,7 @@ const PORTFOLIO_DATA = {
       "subtitle": "Shield digital applications, server infrastructure, and customer records with zero-trust architecture, penetration testing, and security audits.",
       "description": "We engineer advanced cybersecurity frameworks and resilient cloud defense systems, combining proactive threat detection, penetration testing, and zero-trust architectures.",
       "tags": ["OWASP Top 10", "Penetration Testing", "Cloudflare WAF", "Zero-Trust IAM", "SSL/TLS 1.3", "Vulnerability Audits"],
-      "badge": "Critical",
+      "badge": "Zero-Trust",
       "timeline": "Milestone-Based Sprints",
       "bestFor": "Enterprises, FinTechs & SaaS platforms requiring rigorous data protection and compliance readiness.",
       "overview": "We test your systems, fix vulnerabilities, configure automated firewalls, and ensure your customer data is safe."
