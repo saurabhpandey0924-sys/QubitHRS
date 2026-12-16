@@ -5152,7 +5152,7 @@ body.qh-dark-page .btn-back-to-services {
   letter-spacing: 0.05em !important;
   white-space: nowrap !important;
   text-decoration: none !important;
-  transition: background-color var(--transition-fast) !important, border-color var(--transition-fast) !important, color var(--transition-fast) !important, opacity var(--transition-fast) !important, transform var(--transition-fast) !important;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast) !important;
 }
 
 body.qh-dark-page .btn-back-to-services *,
@@ -5181,7 +5181,7 @@ body.qh-dark-page .slide-pager-btn {
   font-weight: 600 !important;
   white-space: nowrap !important;
   text-decoration: none !important;
-  transition: background-color var(--transition-fast) !important, border-color var(--transition-fast) !important, color var(--transition-fast) !important, opacity var(--transition-fast) !important, transform var(--transition-fast) !important;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast) !important;
 }
 
 body.qh-dark-page .slide-pager-btn *,
