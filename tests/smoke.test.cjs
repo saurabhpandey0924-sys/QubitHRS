@@ -38,6 +38,7 @@ function checkHtmlAndAssets() {
     'about.html',
     'industries.html',
     'portfolio.html',
+    'scope.html',
     'service-detail.html',
     'data-analytics.html',
     'ai-automation.html',
