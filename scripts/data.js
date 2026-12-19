@@ -21,13 +21,13 @@ const PORTFOLIO_DATA = {
   about: {
     badge: "The Engineering Team Behind Your Vision",
     headline: "High-Impact Web Development With Dedicated Sprint Execution",
-    bio: "We are QUBITHRS TECHNOLOGY SOLUTIONS — Web · Software · AI · Cybersecurity. Together with our specialized solutions engineering squad, we architect and engineer robust enterprise platforms, intelligent AI workflows, and defense-grade digital ecosystems for founders, modern enterprises, and industry leaders worldwide. We manage the entire engineering lifecycle — from technical architecture and clean UI/UX to scalable cloud backends, hardened cybersecurity protocols, and high-availability production deployments.",
-    quote: "True engineering excellence is delivering clean, scalable systems that solve complex business problems and drive tangible commercial growth.",
+    bio: "We are QUBITHRS Technology Solutions — Data, AI, Software, Cloud & Cybersecurity. Together with our senior solutions engineers, we build scalable web platforms, production AI workflows, cloud infrastructure, and hardened security controls for founders and organizations worldwide. We handle the full build cycle—from data modeling and clean UI/UX to APIs, security hardening, and production launches.",
+    quote: "Good engineering shows in clean, reliable systems that solve real operational problems without unnecessary complexity.",
     
     // Mission & Vision
     mission: {
       title: "Our Mission",
-      statement: "To empower ambitious founders, modern enterprises, and high-growth organizations by engineering bulletproof, high-performance web applications and digital infrastructure that eliminate operational bottlenecks and drive measurable commercial scale.",
+      statement: "To help founders and product teams replace brittle spreadsheets, slow portals, and manual workflows with fast, maintainable web applications and documented cloud infrastructure.",
       pillars: [
         {
           title: "Velocity Without Tech Debt",
@@ -46,7 +46,7 @@ const PORTFOLIO_DATA = {
 
     vision: {
       title: "Our Vision",
-      statement: "To become the global gold standard for boutique digital engineering studios—where technical brilliance, human-centric design, and relentless execution converge to build products that define industry verticals.",
+      statement: "To operate a senior engineering studio known for direct collaboration, legible architecture, and systems that internal teams can run and extend cleanly long after launch.",
       pillars: [
         {
           title: "Architectural Integrity",
@@ -88,7 +88,7 @@ const PORTFOLIO_DATA = {
         name: "Rohan Mehta",
         role: "Lead UI/UX Engineer & Motion Specialist",
         badge: "Design Systems",
-        bio: "Obsessed with micro-interactions, responsive typography, WCAG AAA accessibility, and translating complex workflows into intuitive, beautiful user journeys.",
+        bio: "Focused on accessible typography, restrained interfaces, and translating dense operational workflows into clear, fast views.",
         avatar: "assets/images/qh-logo-monogram.png",
         skills: ["Figma to Code", "Tailwind CSS", "Framer Motion", "Accessibility & Design Systems"]
       },
@@ -148,11 +148,11 @@ const PORTFOLIO_DATA = {
       num: "01",
       badge: "Retail & Omnichannel",
       category: "retail",
-      accentColor: "#00F0FF",
-      glowColor: "rgba(0, 240, 255, 0.35)",
+      accentColor: "#3B82F6",
+      glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Omnichannel Retail & Cloud POS Ecosystems",
       desc: "Unified cloud POS, live multi-store inventory synchronization, customer loyalty programs, and automated barcode checkout.",
-      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop",
+      image: "assets/images/project-ecommerce.jpg",
       metricsList: [
         { value: "<1s", label: "Inventory Sync" },
         { value: "Multi-Store", label: "Cloud POS" },
@@ -165,11 +165,11 @@ const PORTFOLIO_DATA = {
       num: "02",
       badge: "Health & MedTech",
       category: "healthcare",
-      accentColor: "#10B981",
-      glowColor: "rgba(16, 185, 129, 0.35)",
+      accentColor: "#60A5FA",
+      glowColor: "rgba(59, 130, 246, 0.25)",
       title: "HIPAA Telehealth & Encrypted Medical Portals",
       desc: "End-to-end encrypted telemedicine platforms, automated doctor scheduling, WebRTC live video consultations, and HL7/FHIR health sync.",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop",
+      image: "assets/images/project-cybersecurity.jpg",
       metricsList: [
         { value: "WebRTC", label: "HD Consults" },
         { value: "E2EE", label: "Encrypted Vault" },
@@ -183,10 +183,10 @@ const PORTFOLIO_DATA = {
       badge: "Education & EdTech",
       category: "education",
       accentColor: "#3B82F6",
-      glowColor: "rgba(59, 130, 246, 0.35)",
+      glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Interactive Classrooms & Scalable LMS Platforms",
-      desc: "Scalable video streaming architectures, interactive browser code playgrounds, proctored examinations, and automated verifiable certs.",
-      image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop",
+      desc: "Scalable video streaming architectures, interactive browser code playgrounds, proctored examinations, and verifiable certificates.",
+      image: "assets/images/project-ai.jpg",
       metricsList: [
         { value: "Adaptive", label: "HLS Streaming" },
         { value: "Live", label: "Code Sandboxes" },
@@ -199,11 +199,11 @@ const PORTFOLIO_DATA = {
       num: "04",
       badge: "Restaurants & FoodTech",
       category: "restaurants",
-      accentColor: "#38BDF8",
-      glowColor: "rgba(15, 23, 42, 0.35)",
+      accentColor: "#60A5FA",
+      glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Smart Kitchen KDS & Digital Tabletop Ordering",
-      desc: "QR-based digital tabletop ordering, real-time Kitchen Display Systems (KDS), automated aggregator sync (Zomato/Swiggy), and table reservation engines.",
-      image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop",
+      desc: "QR-based digital tabletop ordering, real-time Kitchen Display Systems (KDS), automated aggregator sync, and table reservation engines.",
+      image: "assets/images/project-ecommerce.jpg",
       metricsList: [
         { value: "Real-Time", label: "Kitchen KDS" },
         { value: "QR Order", label: "Tabletop UX" },
@@ -216,11 +216,11 @@ const PORTFOLIO_DATA = {
       num: "05",
       badge: "Industrial & Manufacturing",
       category: "manufacturing",
-      accentColor: "#6366F1",
-      glowColor: "rgba(15, 23, 42, 0.35)",
+      accentColor: "#3B82F6",
+      glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Smart Factory ERP & Supply Chain Telemetry",
       desc: "IoT machine telemetry monitoring, predictive equipment maintenance, automated bill-of-materials (BOM), and raw material inventory forecasting.",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop",
+      image: "assets/images/project-api.jpg",
       metricsList: [
         { value: "MQTT / Edge", label: "Telemetry" },
         { value: "Predictive", label: "Maintenance" },
@@ -233,11 +233,11 @@ const PORTFOLIO_DATA = {
       num: "06",
       badge: "Finance & FinTech",
       category: "finance",
-      accentColor: "#00F0FF",
-      glowColor: "rgba(0, 240, 255, 0.35)",
+      accentColor: "#60A5FA",
+      glowColor: "rgba(59, 130, 246, 0.25)",
       title: "High-Frequency Trading & Payment Gateways",
-      desc: "Sub-50ms trading terminals, multi-currency ledger reconciliation, PCI-DSS compliant checkout flows, and algorithmic fraud protection.",
-      image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop",
+      desc: "Sub-50ms trading terminals, multi-currency ledger reconciliation, PCI-DSS ready checkout flows, and algorithmic fraud protection.",
+      image: "assets/images/project-fintech.jpg",
       metricsList: [
         { value: "<100ms", label: "API Routing" },
         { value: "Audit-Trail", label: "Ledger Core" },
@@ -250,11 +250,11 @@ const PORTFOLIO_DATA = {
       num: "07",
       badge: "Startups & SaaS",
       category: "startups",
-      accentColor: "#8B5CF6",
-      glowColor: "rgba(15, 23, 42, 0.35)",
+      accentColor: "#3B82F6",
+      glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Rapid MVP & Scalable Multi-Tenant Platforms",
-      desc: "Production-ready web apps shipped in agile milestone sprints with multi-tenant databases, Stripe subscription billing, and investor-grade analytics.",
-      image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=1200&auto=format&fit=crop",
+      desc: "Production-ready web apps shipped in milestone sprints with multi-tenant databases, Stripe subscription billing, and operational analytics.",
+      image: "assets/images/project-ai.jpg",
       metricsList: [
         { value: "2-4 Wks", label: "MVP Sprints" },
         { value: "Multi-Tenant", label: "SaaS Core" },
@@ -267,10 +267,10 @@ const PORTFOLIO_DATA = {
       num: "08",
       badge: "E-Commerce & D2C",
       category: "ecommerce",
-      accentColor: "#38BDF8",
-      glowColor: "rgba(15, 23, 42, 0.35)",
+      accentColor: "#60A5FA",
+      glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Low-Latency Headless Commerce & Flash Sales",
-      desc: "Ultra-fast headless architectures that skyrocket conversion rates, sync multi-warehouse inventory across marketplaces, and handle viral flash sales.",
+      desc: "Fast headless storefronts built to improve checkout conversion rates, sync multi-warehouse inventory across marketplaces, and handle traffic spikes cleanly.",
       image: "assets/images/project-ecommerce.jpg",
       metricsList: [
         { value: "<1.2s", label: "Edge Storefront" },
@@ -773,7 +773,7 @@ const PORTFOLIO_DATA = {
     },
     {
       q: "Can you work with our existing codebase or API?",
-      a: "Absolutely. Our engineering squad regularly audits, refactors, and scales existing enterprise codebases (React, Next.js, Node.js, Python, Go, etc.), and seamlessly integrates modern REST, GraphQL, and microservice APIs with zero operational disruption."
+      a: "Yes. Our engineers routinely audit, refactor, and scale existing codebases (React, Next.js, Node.js, Python, Go), and integrate REST, GraphQL, and microservice APIs cleanly with zero operational downtime."
     }
   ]
 };

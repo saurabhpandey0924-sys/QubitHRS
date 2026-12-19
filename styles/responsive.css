@@ -493,13 +493,13 @@ canvas {
     scroll-snap-align: center !important;
     scroll-snap-stop: always !important;
     padding: 28px 22px !important;
-    border-radius: 20px !important;
+    border-radius: var(--radius-lg) !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
-    background: #FFFFFF !important;
-    border: 1px solid var(--border-medium) !important;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
     min-height: 270px !important;
   }
 
@@ -547,11 +547,11 @@ canvas {
     min-width: 280px !important;
     scroll-snap-align: center !important;
     scroll-snap-stop: always !important;
-    border-radius: 20px !important;
+    border-radius: var(--radius-lg) !important;
     overflow: hidden !important;
-    background: #FFFFFF !important;
-    border: 1px solid var(--border-medium) !important;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
   }
 
   .project-content {
@@ -607,13 +607,13 @@ canvas {
     scroll-snap-align: center !important;
     scroll-snap-stop: always !important;
     padding: 26px 22px !important;
-    border-radius: 20px !important;
+    border-radius: var(--radius-lg) !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
-    background: #FFFFFF !important;
-    border: 1px solid var(--border-medium) !important;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
     min-height: 240px !important;
   }
 
@@ -644,10 +644,10 @@ canvas {
     scroll-snap-align: center !important;
     scroll-snap-stop: always !important;
     padding: 26px 20px !important;
-    border-radius: 20px !important;
-    background: #FFFFFF !important;
-    border: 1px solid var(--border-medium) !important;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+    border-radius: var(--radius-lg) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
   }
 
   /* About Page Profile Elements */
@@ -727,13 +727,13 @@ canvas {
     scroll-snap-align: center !important;
     scroll-snap-stop: always !important;
     padding: 26px 22px !important;
-    border-radius: 20px !important;
+    border-radius: var(--radius-lg) !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
-    background: #FFFFFF !important;
-    border: 1px solid var(--border-medium) !important;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
     min-height: 240px !important;
     cursor: default !important;
   }
@@ -793,13 +793,13 @@ canvas {
     scroll-snap-align: center !important;
     scroll-snap-stop: always !important;
     padding: 26px 22px !important;
-    border-radius: 20px !important;
+    border-radius: var(--radius-lg) !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
-    background: #FFFFFF !important;
-    border: 1px solid var(--border-medium) !important;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
     min-height: 280px !important;
   }
 
@@ -1213,9 +1213,28 @@ body.qh-dark-page .vision-card,
 body.qh-dark-page .about-simple-card,
 body.qh-dark-page .glass-card,
 body.qh-dark-page .project-card,
-body.qh-dark-page .industry-card {
-  background: #0A0A0C !important;
-  background-color: #0A0A0C !important;
-  border-color: rgba(255, 255, 255, 0.16) !important;
-  color: #FFFFFF !important;
+body.qh-dark-page .industry-card,
+body.qh-dark-page .process-card,
+body.qh-dark-page .principle-card,
+body.qh-dark-page .faq-item,
+body.qh-dark-page .testimonial-card {
+  background: #11141C !important;
+  background-color: #11141C !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #EEF0F5 !important;
+}
+
+@media (max-width: 480px) {
+  .qh-index-card {
+    padding: 14px;
+  }
+
+  .qh-index-row {
+    padding: 10px 8px;
+    gap: 10px;
+  }
+
+  .qh-index-desc {
+    white-space: normal;
+  }
 }

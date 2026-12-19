@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
 
   <!-- Favicon -->
@@ -36,9 +36,9 @@
   <link rel="icon" type="image/png" href="favicon.png">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="styles/main.css?v=33">
-  <link rel="stylesheet" href="styles/components.css?v=33">
-  <link rel="stylesheet" href="styles/responsive.css?v=33">
+  <link rel="stylesheet" href="styles/main.css?v=35">
+  <link rel="stylesheet" href="styles/components.css?v=35">
+  <link rel="stylesheet" href="styles/responsive.css?v=35">
 
   <!-- JSON-LD Structured Data Schema -->
   <script type="application/ld+json">
@@ -88,8 +88,6 @@
 </head>
 
 <body class="qh-cinema-theme">
-  <!-- Premium Zero-Gravity Parallax Background Engine -->
-  <script src="scripts/parallax-bg.js?v=33"></script>
 
   <!-- ==========================================================================
        QH TRANSPARENT HEADER (MINIMALIST LOGO + 3-LINE HAMBURGER ONLY)
@@ -177,7 +175,7 @@
       </div>
 
       <div class="drawer-footer">
-        <span class="drawer-concierge-badge">Available for Engineering Sprints</span>
+        <span class="drawer-concierge-badge">Engineering Desk</span>
         <div class="drawer-contact-card">
           <div class="drawer-contact-item">
             <span class="contact-lbl">Direct Engineering Desk</span>
@@ -189,10 +187,10 @@
           </div>
         </div>
         <a href="scope.html" class="btn btn-primary btn-lg drawer-cta-btn">
-          <span>Scope Your Project &rarr;</span>
+          <span>Scope a project &rarr;</span>
         </a>
         <div class="drawer-quick-links">
-          <a href="portfolio.html" class="drawer-quick-link">7 Case Studies &rarr;</a>
+          <a href="portfolio.html" class="drawer-quick-link">Case Studies &rarr;</a>
           <a href="industries.html" class="drawer-quick-link">Industries &rarr;</a>
         </div>
       </div>
@@ -202,48 +200,103 @@
   <!-- Floating Quick Chat / Inquiry Button -->
   <a href="contact.html" class="floating-chat-btn" id="floating-chat" aria-label="Chat with us / Start Project Inquiry"
     title="Chat with us / Start Project Inquiry">
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2.2"
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"
       stroke-linecap="round" stroke-linejoin="round">
       <path
         d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-      <circle cx="8.5" cy="11.5" r="1.2" fill="#FFFFFF" />
-      <circle cx="12" cy="11.5" r="1.2" fill="#FFFFFF" />
-      <circle cx="15.5" cy="11.5" r="1.2" fill="#FFFFFF" />
     </svg>
-    <span class="chat-tooltip">Start Project Inquiry</span>
+    <span class="chat-tooltip">Start project inquiry</span>
   </a>
 
   <!-- ==========================================================================
-       SCENE 0: HERO (FULL-VIEWPORT 100vh WITH ULTRA-HUMAN-TECH BACKGROUND VIDEO)
+       SCENE 0: SPLIT HERO & 5-DIVISION ENGINEERING INDEX
        ========================================================================== -->
-  <section class="qh-slide" id="home">
+  <section class="qh-slide qh-hero-slide" id="home">
     <video class="qh-slide-bg" muted loop playsinline="true" webkit-playsinline="true" preload="auto"
       disablepictureinpicture="true" disableremoteplayback="true" id="hero-bg-video"
       src="assets/videos/hero-combined-enterprise.mp4">
       <source id="hero-video-src" src="assets/videos/hero-combined-enterprise.mp4" type="video/mp4">
     </video>
     <div class="qh-slide-overlay"></div>
-    <div class="qh-slide-content reveal">
-      <div class="qh-slide-kicker">QH TECH SOLUTIONS • ENTERPRISE ENGINEERING</div>
-      <h1 class="qh-slide-title">BUILDING HIGH-PERFORMANCE DIGITAL SOLUTIONS</h1>
-      <p class="qh-slide-subtitle">We architect and engineer scalable web applications, enterprise SaaS platforms,
-        intelligent AI agents, next-generation mobile experiences, seamless system integrations, and advanced
-        cybersecurity solutions</p>
-      <div class="qh-btn-group">
-        <a href="#division-01" class="qh-btn">
-          <span>EXPLORE CORE DIVISIONS</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </a>
-        <a href="scope.html" class="qh-btn qh-btn-solid">
-          <span>SCOPE YOUR PROJECT</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        </a>
+    <div class="qh-slide-content qh-hero-split reveal">
+      <div class="qh-hero-left">
+        <div class="qh-slide-kicker">QUBITHRS Engineering Studio</div>
+        <h1 class="qh-slide-title">Custom software, AI workflows, and cloud systems built for reliability.</h1>
+        <p class="qh-slide-subtitle">Senior-led teams engineering BI data warehouses, automated workflows, custom web and mobile software, cloud infrastructure, and application security.</p>
+        <div class="qh-btn-group">
+          <a href="scope.html" class="qh-btn qh-btn-solid">
+            <span>Scope a project</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href="#division-01" class="qh-btn">
+            <span>Explore divisions</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </a>
+        </div>
+        <div class="qh-hero-proof" aria-label="Engineering standards">
+          <span>5 core divisions</span>
+          <span>NDA from day one</span>
+          <span>100% repository &amp; IP handover</span>
+        </div>
       </div>
+
+      <aside class="qh-index-card" aria-label="Core Engineering Divisions Index">
+        <div class="qh-index-header">
+          <span class="qh-index-heading">Engineering Divisions</span>
+          <span class="qh-index-count">01 — 05</span>
+        </div>
+        <div class="qh-index-list">
+          <a href="data-analytics.html" class="qh-index-row">
+            <span class="qh-index-num">01</span>
+            <span class="qh-index-info">
+              <span class="qh-index-title">Data Analytics &amp; BI</span>
+              <span class="qh-index-desc">Warehouses, ETL pipelines, live KPI systems</span>
+            </span>
+            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="ai-automation.html" class="qh-index-row">
+            <span class="qh-index-num">02</span>
+            <span class="qh-index-info">
+              <span class="qh-index-title">AI &amp; Intelligent Automation</span>
+              <span class="qh-index-desc">Production LLM workflows, agents, internal ops</span>
+            </span>
+            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="software-web.html" class="qh-index-row">
+            <span class="qh-index-num">03</span>
+            <span class="qh-index-info">
+              <span class="qh-index-title">Software &amp; Custom Web</span>
+              <span class="qh-index-desc">SaaS platforms, web apps, APIs, mobile backends</span>
+            </span>
+            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="cloud-devops.html" class="qh-index-row">
+            <span class="qh-index-num">04</span>
+            <span class="qh-index-info">
+              <span class="qh-index-title">Cloud &amp; DevOps Engineering</span>
+              <span class="qh-index-desc">CI/CD automation, cloud infra, observability</span>
+            </span>
+            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="cybersecurity-defense.html" class="qh-index-row">
+            <span class="qh-index-num">05</span>
+            <span class="qh-index-info">
+              <span class="qh-index-title">Cybersecurity &amp; Defense</span>
+              <span class="qh-index-desc">App hardening, OWASP reviews, zero-trust controls</span>
+            </span>
+            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <a href="scope.html" class="qh-index-footer">
+          <span>Need multiple systems? Configure project scope</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </aside>
     </div>
   </section>
 
@@ -258,16 +311,16 @@
     </video>
     <div class="qh-slide-overlay"></div>
     <div class="qh-slide-content reveal">
-      <div class="qh-slide-kicker">CORE DIVISION • 01</div>
-      <h2 class="qh-slide-title">DATA ANALYTICS</h2>
+      <div class="qh-slide-kicker">Division 01</div>
+      <h2 class="qh-slide-title">Data Analytics &amp; BI</h2>
       <p class="qh-slide-subtitle">
-        We engineer executive BI dashboards, automated ETL pipelines, and cloud data warehouses to transform fragmented
-        business data into actionable single-source-of-truth intelligence.
+        We engineer executive BI dashboards, automated ETL pipelines, and cloud data warehouses to consolidate scattered
+        records into clear, reliable metrics.
       </p>
       <div class="qh-btn-group">
         <a href="data-analytics.html" class="qh-btn">
-          <span>VIEW DIVISION &amp; SPECS</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <span>Explore division specs</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
@@ -287,16 +340,16 @@
     </video>
     <div class="qh-slide-overlay"></div>
     <div class="qh-slide-content reveal">
-      <div class="qh-slide-kicker">CORE DIVISION • 02</div>
-      <h2 class="qh-slide-title">AI &amp; INTELLIGENT AUTOMATION</h2>
+      <div class="qh-slide-kicker">Division 02</div>
+      <h2 class="qh-slide-title">AI &amp; Intelligent Automation</h2>
       <p class="qh-slide-subtitle">
-        We engineer autonomous AI agents and intelligent automation ecosystems, integrating advanced LLM orchestration,
-        multi-agent systems, and adaptive workflows to transform complex business operations.
+        We build supervised AI workflows and multi-step automation agents using grounded document retrieval, structured validation,
+        and audit trails to replace manual bottlenecks.
       </p>
       <div class="qh-btn-group">
         <a href="ai-automation.html" class="qh-btn">
-          <span>VIEW DIVISION &amp; SPECS</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <span>Explore division specs</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
@@ -316,17 +369,16 @@
     </video>
     <div class="qh-slide-overlay"></div>
     <div class="qh-slide-content reveal">
-      <div class="qh-slide-kicker">CORE DIVISION • 03</div>
-      <h2 class="qh-slide-title">SOFTWARE &amp; CUSTOM WEB DEVELOPMENT</h2>
+      <div class="qh-slide-kicker">Division 03</div>
+      <h2 class="qh-slide-title">Software &amp; Custom Web Development</h2>
       <p class="qh-slide-subtitle">
-        We engineer high-performance web applications, mobile apps, and custom ERP/CRM software solutions, combining
-        cutting-edge
-        technologies, seamless user experiences, and scalable architectures to power your business forward.
+        We build fast web applications, mobile apps, and custom ERP/CRM systems with clean modular codebases, predictable
+        interfaces, and maintainable APIs.
       </p>
       <div class="qh-btn-group">
         <a href="software-web.html" class="qh-btn">
-          <span>VIEW DIVISION &amp; SPECS</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <span>Explore division specs</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
@@ -345,16 +397,16 @@
     </video>
     <div class="qh-slide-overlay"></div>
     <div class="qh-slide-content reveal">
-      <div class="qh-slide-kicker">CORE DIVISION • 04</div>
-      <h2 class="qh-slide-title">CLOUD &amp; DEVOPS ENGINEERING</h2>
+      <div class="qh-slide-kicker">Division 04</div>
+      <h2 class="qh-slide-title">Cloud &amp; DevOps Engineering</h2>
       <p class="qh-slide-subtitle">
         Scalable cloud setup, automated CI/CD deployment pipelines, container orchestration, and dependable server
-        reliability built for steady production growth.
+        monitoring built for steady production growth.
       </p>
       <div class="qh-btn-group">
         <a href="cloud-devops.html" class="qh-btn">
-          <span>VIEW DIVISION &amp; SPECS</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <span>Explore division specs</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
@@ -374,16 +426,16 @@
     </video>
     <div class="qh-slide-overlay"></div>
     <div class="qh-slide-content reveal">
-      <div class="qh-slide-kicker">CORE DIVISION • 05</div>
-      <h2 class="qh-slide-title">CYBERSECURITY &amp; DIGITAL DEFENSE</h2>
+      <div class="qh-slide-kicker">Division 05</div>
+      <h2 class="qh-slide-title">Cybersecurity &amp; Digital Defense</h2>
       <p class="qh-slide-subtitle">
         Zero-Trust access architecture, OWASP Top 10 application hardening, Cloudflare WAF edge rules, and practical
-        vulnerability reviews built to protect your applications and cloud servers.
+        vulnerability reviews built to protect your applications and servers.
       </p>
       <div class="qh-btn-group">
         <a href="cybersecurity-defense.html" class="qh-btn">
-          <span>VIEW DIVISION &amp; SPECS</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <span>Explore division specs</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
@@ -418,15 +470,15 @@
       </div>
 
       <div class="qh-closing-content reveal">
-        <div class="qh-slide-kicker">START YOUR PROJECT</div>
-        <h2 class="qh-slide-title">ENGINEERED FOR SPEED, BUILT TO SCALE</h2>
+        <div class="qh-slide-kicker">Start a project</div>
+        <h2 class="qh-slide-title">Built for reliability, handed over clean</h2>
         <p class="qh-slide-subtitle">
-          Direct senior-led sprints, full repository ownership, and production-grade delivery from architecture to launch.
+          Direct senior-led sprints, full repository ownership, and documented architecture from kickoff to production launch.
         </p>
         <div class="qh-btn-group">
           <a href="scope.html" class="qh-btn qh-btn-solid">
-            <span>SCOPE YOUR PROJECT</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <span>Scope a project</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg>
@@ -446,7 +498,7 @@
         <div class="footer-brand-col">
           <a href="index.html" class="nav-brand footer-brand-link" aria-label="QUBITHRS Tech Solutions Home">
             <span class="brand-badge brand-logo-badge" style="background: transparent; border: none; box-shadow: none;">
-              <img src="assets/images/qh-logo-black-transparent.png" alt="QUBITHRS QH Logo"
+              <img src="assets/images/qh-logo-transparent.png" alt="QUBITHRS QH Logo"
                 class="brand-logo-img footer-logo-img">
             </span>
             <div class="brand-text-wrap">
@@ -455,9 +507,8 @@
             </div>
           </a>
           <p class="footer-bio">
-            We engineer the future of digital business — building intelligent AI ecosystems, enterprise-grade software,
-            scalable cloud platforms, and advanced cybersecurity solutions that empower businesses to innovate, scale,
-            and lead globally.
+            We design and engineer BI data warehouses, AI automation workflows, custom software, cloud infrastructure, and
+            application security—delivered with clear documentation and complete source ownership.
           </p>
           <div class="footer-emails-wrap">
             <a href="mailto:qubithrs@gmail.com" class="footer-email-pill" title="Official Company Email">
@@ -560,11 +611,10 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="scripts/data.js?v=33"></script>
-  <script src="scripts/tilt.js?v=33"></script>
-  <script src="scripts/modal.js?v=33"></script>
-  <script src="scripts/contact.js?v=33"></script>
-  <script src="scripts/main.js?v=33"></script>
+  <script src="scripts/data.js?v=35"></script>
+  <script src="scripts/modal.js?v=35"></script>
+  <script src="scripts/contact.js?v=35"></script>
+  <script src="scripts/main.js?v=35"></script>
 </body>
 
 </html>

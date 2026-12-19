@@ -345,7 +345,7 @@
         {
           num: '01',
           title: 'Custom Web Applications & Client Portals',
-          desc: 'Bespoke full-stack web platforms tailored to complex workflows, high-traffic operations, and seamless user experiences.',
+          desc: 'Bespoke full-stack web platforms tailored to complex workflows, high-traffic operations, and fast, dependable interfaces.',
           icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>'
         },
         {
@@ -794,8 +794,8 @@
         <!-- Top Back Nav & Division Controls -->
         <div class="clean-top-nav">
           <a href="index.html#division-${s.divisionNumber}" class="btn-back-services" aria-label="Back to services showcase">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-            <span>BACK TO SERVICES</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <span>Back to divisions</span>
           </a>
 
           ${isStandalone ? '' : `
@@ -815,17 +815,17 @@
              SECTION 1: HERO (Large heading + description + CTA)
              ======================================================== -->
         <section class="clean-hero-card" id="service-hero">
-          <div class="clean-hero-badge">${s.badge}</div>
+          <div class="clean-hero-badge">Division ${s.divisionNumber}</div>
           <h1 class="clean-hero-title">${s.title}</h1>
           <p class="clean-hero-subtitle">${s.subtitle}</p>
           <div class="clean-hero-actions">
-            <a href="scope.html" class="btn-clean-primary" style="background:#FFFFFF !important; color:#000000 !important; border:1px solid #FFFFFF !important;">
-              <span style="color:#000000 !important; font-weight: 600 !important; font-family:var(--font-heading) !important; font-size:0.95rem !important;">Scope Your Project</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" style="stroke:#000000 !important; color:#000000 !important;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <a href="scope.html" class="btn-clean-primary">
+              <span>Scope your project</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
             <a href="#service-overview" class="btn-clean-ghost">
-              <span>Explore Specifications</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+              <span>Explore specifications</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>
             </a>
           </div>
         </section>
@@ -1009,26 +1009,26 @@
              SECTION 10: CTA (Final Contact & Project Kickoff)
              ======================================================== -->
         <section class="clean-cta-box" id="service-cta">
-          <div class="clean-cta-badge">KICKOFF INQUIRY</div>
-          <h2 class="clean-cta-title">Ready to Engineer Your Solution?</h2>
+          <div class="clean-cta-badge">Project Kickoff</div>
+          <h2 class="clean-cta-title">Ready to engineer your solution?</h2>
           <p class="clean-cta-subtitle">
-            Share your project requirements with our engineering leads. We provide an architectural roadmap, sprint timeline, and scoped proposal within 1 business day.
+            Share your requirements with our engineering leads for a clear architectural outline, milestone plan, and scoped proposal within 1 business day.
           </p>
           <div class="clean-cta-actions">
-            <a href="scope.html" class="btn-clean-primary" style="background:#FFFFFF !important; color:#000000 !important; border:1px solid #FFFFFF !important;">
-              <span style="color:#000000 !important; font-weight: 600 !important; font-family:var(--font-heading) !important; font-size:1rem !important;">Scope Your Project</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" style="stroke:#000000 !important; color:#000000 !important;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <a href="scope.html" class="btn-clean-primary">
+              <span>Scope your project</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
             <a href="mailto:qubithrs@gmail.com" class="clean-cta-email-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               <span>qubithrs@gmail.com</span>
             </a>
           </div>
           <div class="clean-cta-trust-row">
-            <span class="clean-trust-pill">&bull; Under 24h Response</span>
-            <span class="clean-trust-pill">&bull; 100% IP Transfer</span>
-            <span class="clean-trust-pill">&bull; Fixed Milestone Pricing</span>
-            <span class="clean-trust-pill">&bull; 30-Day Support (Scoped)</span>
+            <span class="clean-trust-pill">&bull; 1 business day response</span>
+            <span class="clean-trust-pill">&bull; Full IP ownership transfer</span>
+            <span class="clean-trust-pill">&bull; Milestone-based scope</span>
+            <span class="clean-trust-pill">&bull; 30-day handover support</span>
           </div>
         </section>
       </div>

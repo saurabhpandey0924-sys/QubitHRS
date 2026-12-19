@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.error('Failed to render services:', err);
   }
 
-  // 4. Render Industries We Empower
+  // 4. Render Industries
   try {
     if (data.industries) {
       renderIndustries(data.industries);
@@ -273,6 +273,7 @@ function renderTechnologies(technologies) {
   let targetRotX = 0, targetRotY = 0;
   let isDragging = false;
   let lastMouseX = 0, lastMouseY = 0;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   stage.addEventListener('mousedown', (e) => {
     isDragging = true;
@@ -328,8 +329,8 @@ function renderTechnologies(technologies) {
   }, { passive: true });
 
   function animate() {
-    if (!isDragging) {
-      targetRotY += 0.35; // continuous smooth auto-rotation
+    if (!isDragging && !prefersReducedMotion) {
+      targetRotY += 0.35; // gentle rotation unless user prefers reduced motion
     }
 
     // Smooth damping
@@ -367,7 +368,7 @@ function renderTechnologies(technologies) {
   animate();
 }
 
-/* 2. INDUSTRIES WE EMPOWER (VARIATION 1B: DARK LUXURY EXPANDING ACCORDION) */
+/* 2. INDUSTRIES SECTION */
 function renderIndustries(industries) {
   const container = document.getElementById('industries-container');
   if (!container) return;
@@ -379,14 +380,14 @@ function renderIndustries(industries) {
     <div class="luxury-accordion-stage" id="luxury-accordion">
       ${validIndustries.map((ind, idx) => `
         <div class="luxury-panel ${idx === 0 ? 'active' : ''}" data-industry="${ind.category || ind.id || 'all'}" style="--l-accent: ${ind.accentColor || '#FFFFFF'};">
-          <div class="luxury-panel-bg" style="background-image: url('${ind.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop'}');"></div>
+          <div class="luxury-panel-bg" style="background-image: url('${ind.image || 'assets/images/project-fintech.jpg'}');"></div>
           <div class="luxury-collapsed-title">${ind.num || '0' + (idx + 1)} / ${ind.badge ? ind.badge.split('&')[0].trim().toUpperCase() : 'INDUSTRY'}</div>
           <div class="luxury-content">
             <span class="luxury-badge">${ind.badge || 'Enterprise'}</span>
             <h2 class="luxury-title">${ind.title || ''}</h2>
             <p class="luxury-desc">${ind.desc || ''}</p>
             <a href="contact.html?industry=${ind.id || ''}" class="luxury-cta">
-              <span>Initiate Consultation</span>
+              <span>Discuss workflow</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
@@ -471,7 +472,7 @@ function renderServices(services) {
   if (!container) return;
 
   container.innerHTML = services.map(s => `
-    <div class="glass-card service-card reveal" onclick="window.open('${s.id}.html', '_blank', 'noopener,noreferrer')" tabindex="0" role="button" aria-label="Explore ${s.title}">
+    <div class="glass-card service-card reveal" data-service-href="${s.id}.html" tabindex="0" role="button" aria-label="Explore ${s.title}">
       <div class="service-top">
         <div class="service-icon-wrap">
           ${s.icon}
@@ -483,15 +484,35 @@ function renderServices(services) {
       <div class="service-tags">
         ${s.tags.slice(0, 3).map(t => `<span class="service-tag">${t}</span>`).join('')}
       </div>
-      <a href="${s.id}.html" target="_blank" rel="noopener noreferrer" class="service-card-action" onclick="event.stopPropagation();">
-        <span>LEARN MORE</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <a href="${s.id}.html" target="_blank" rel="noopener noreferrer" class="service-card-action">
+        <span>Learn more</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </a>
     </div>
   `).join('');
+
+  if (!container.dataset.serviceNavBound) {
+    container.dataset.serviceNavBound = 'true';
+    container.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const card = e.target.closest('.service-card[data-service-href]');
+      if (card) {
+        window.open(card.getAttribute('data-service-href'), '_blank', 'noopener,noreferrer');
+      }
+    });
+    container.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target.closest('a')) return;
+      const card = e.target.closest('.service-card[data-service-href]');
+      if (card) {
+        e.preventDefault();
+        window.open(card.getAttribute('data-service-href'), '_blank', 'noopener,noreferrer');
+      }
+    });
+  }
 
   // Mobile Swipe Carousel Dots (Only on Mobile <= 768px)
   let dotsContainer = document.getElementById('services-carousel-dots');
@@ -571,17 +592,17 @@ window.openServiceSlide = function (serviceId) {
   slideWrapper.innerHTML = `
     <!-- Top Action Nav -->
     <div class="slide-top-nav">
-      <button class="btn-back-to-services" onclick="window.closeServiceSlide()" aria-label="Back to all services">
+      <button type="button" class="btn-back-to-services" data-action="close-slide" aria-label="Back to all divisions">
         <span>&larr;</span>
-        <span>BACK TO SERVICES</span>
+        <span>Back to divisions</span>
       </button>
 
       <div class="slide-pager-nav">
-        <span class="slide-pager-counter">Service ${currIdx + 1} of ${services.length}</span>
-        <button class="slide-pager-btn" onclick="window.openServiceSlide('${prevService.id}')" title="Previous: ${prevService.title}" aria-label="Previous service">
+        <span class="slide-pager-counter">Division ${currIdx + 1} of ${services.length}</span>
+        <button type="button" class="slide-pager-btn" data-open-slide="${prevService.id}" title="Previous: ${prevService.title}" aria-label="Previous division">
           &larr; Prev
         </button>
-        <button class="slide-pager-btn" onclick="window.openServiceSlide('${nextService.id}')" title="Next: ${nextService.title}" aria-label="Next service">
+        <button type="button" class="slide-pager-btn" data-open-slide="${nextService.id}" title="Next: ${nextService.title}" aria-label="Next division">
           Next &rarr;
         </button>
       </div>
@@ -687,6 +708,14 @@ window.openServiceSlide = function (serviceId) {
   if (gridContainer) gridContainer.style.display = 'none';
   slideWrapper.style.display = 'block';
 
+  const closeSlideBtn = slideWrapper.querySelector('[data-action="close-slide"]');
+  if (closeSlideBtn) {
+    closeSlideBtn.addEventListener('click', () => window.closeServiceSlide());
+  }
+  slideWrapper.querySelectorAll('[data-open-slide]').forEach(btn => {
+    btn.addEventListener('click', () => window.openServiceSlide(btn.getAttribute('data-open-slide')));
+  });
+
   // Smooth scroll to services section
   const servicesSec = document.getElementById('services');
   if (servicesSec) {
@@ -777,17 +806,17 @@ function initServiceDetailPage() {
   detailContainer.innerHTML = `
     <!-- Top Action Nav -->
     <div class="slide-top-nav">
-      <a href="index.html" class="btn-back-to-services" aria-label="Back to home and services showcase">
+      <a href="index.html" class="btn-back-to-services" aria-label="Back to home">
         <span>&larr;</span>
-        <span>BACK TO SHOWCASE</span>
+        <span>Back to home</span>
       </a>
 
       <div class="slide-pager-nav">
-        <span class="slide-pager-counter">Service ${currIdx + 1} of ${services.length}</span>
-        <a href="${prevService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Previous: ${prevService.title}" aria-label="Previous service">
+        <span class="slide-pager-counter">Division ${currIdx + 1} of ${services.length}</span>
+        <a href="${prevService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Previous: ${prevService.title}" aria-label="Previous division">
           &larr; Prev
         </a>
-        <a href="${nextService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Next: ${nextService.title}" aria-label="Next service">
+        <a href="${nextService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Next: ${nextService.title}" aria-label="Next division">
           Next &rarr;
         </a>
       </div>
@@ -938,15 +967,15 @@ function renderProjects(projects, filter = 'all') {
 
     return `
       <div class="project-card reveal" data-category="${p.category || 'all'}">
-        <div class="project-thumb-wrap" onclick="window.openProjectModal('${p.id}')" style="cursor: pointer;" title="Tap to view project details">
+        <div class="project-thumb-wrap" data-project-open="${p.id}" style="cursor: pointer;" title="Tap to view project details">
           <img src="${thumbnailImg}" alt="${p.title}" loading="lazy">
           <div class="project-overlay">
-            <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); window.openProjectModal('${p.id}');">
+            <button type="button" class="btn btn-primary btn-sm" data-project-open="${p.id}">
               <span>View Project Details</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
             ${p.liveUrl ? `
-              <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" onclick="event.stopPropagation();">
+              <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
                 <span>Live Demo</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               </a>
@@ -956,11 +985,11 @@ function renderProjects(projects, filter = 'all') {
         <div class="project-content">
           <div class="project-header-info">
             <span class="project-category-pill">${categoryLabel}</span>
-            <button onclick="window.openProjectModal('${p.id}')" style="color:var(--accent-primary); font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:4px; background:none; border:none; cursor:pointer;" aria-label="View details for ${p.title}">
+            <button type="button" data-project-open="${p.id}" style="color:var(--accent-primary); font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:4px; background:none; border:none; cursor:pointer;" aria-label="View details for ${p.title}">
               Details &rarr;
             </button>
           </div>
-          <h3 class="project-title" onclick="window.openProjectModal('${p.id}')" style="cursor: pointer;">${p.title}</h3>
+          <h3 class="project-title" data-project-open="${p.id}" style="cursor: pointer;">${p.title}</h3>
           <p class="project-summary">${summaryText}</p>
           
           ${metricsList.length ? `
@@ -981,6 +1010,17 @@ function renderProjects(projects, filter = 'all') {
       </div>
     `;
   }).join('');
+
+  if (!container.dataset.modalBound) {
+    container.dataset.modalBound = 'true';
+    container.addEventListener('click', (e) => {
+      if (e.target.closest('a[target="_blank"]')) return;
+      const trigger = e.target.closest('[data-project-open]');
+      if (trigger && typeof window.openProjectModal === 'function') {
+        window.openProjectModal(trigger.getAttribute('data-project-open'));
+      }
+    });
+  }
 
   attachMobileCarouselDots('projects-container', 'projects-carousel-dots', '.project-card');
 }
