@@ -4099,11 +4099,11 @@ html:has(.qh-slide) {
   inset: 0;
   border-radius: var(--radius-panel);
   padding: 24px;
-  background: linear-gradient(160deg, rgba(17, 20, 28, 0.94) 0%, rgba(11, 13, 20, 0.97) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(238, 240, 245, 0.12);
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55);
+  background: linear-gradient(155deg, rgba(16, 20, 30, 0.24) 0%, rgba(10, 12, 18, 0.14) 100%);
+  backdrop-filter: blur(8px) saturate(125%);
+  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -4116,19 +4116,27 @@ html:has(.qh-slide) {
   transform: translate3d(0, 0, 0) scale(1);
   opacity: 1;
   z-index: 4;
-  border-color: rgba(96, 165, 250, 0.45);
+  border-color: rgba(96, 165, 250, 0.42);
 }
 
 .qh-deck-card[data-pos="1"] {
   transform: translate3d(0, -16px, -55px) scale(0.94);
-  opacity: 0.74;
+  opacity: 0.58;
   z-index: 3;
+  background: rgba(16, 20, 30, 0.14);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 
 .qh-deck-card[data-pos="2"] {
   transform: translate3d(0, -30px, -110px) scale(0.88);
-  opacity: 0.42;
+  opacity: 0.32;
   z-index: 2;
+  background: rgba(16, 20, 30, 0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 
 .qh-deck-card[data-pos="hide"] {
@@ -4136,6 +4144,21 @@ html:has(.qh-slide) {
   opacity: 0;
   z-index: 1;
   pointer-events: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.qh-deck-card[data-pos="0"] > * {
+  opacity: 1;
+  transition: opacity 0.3s ease 0.1s;
+}
+
+.qh-deck-card[data-pos="1"] > *,
+.qh-deck-card[data-pos="2"] > *,
+.qh-deck-card[data-pos="hide"] > * {
+  opacity: 0;
+  transition: opacity 0.18s ease;
 }
 
 .qh-deck-top {
@@ -4151,15 +4174,16 @@ html:has(.qh-slide) {
   font-weight: 500;
   padding: 4px 10px;
   border-radius: var(--radius-sm);
-  background: var(--accent-signal-soft);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.34);
   color: var(--accent-signal-text);
 }
 
 .qh-deck-tag {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: var(--text-muted);
+  color: rgba(226, 232, 240, 0.78);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
 .qh-deck-mid {
@@ -4173,12 +4197,14 @@ html:has(.qh-slide) {
   color: var(--text-primary);
   line-height: 1.28;
   margin-bottom: 6px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
 
 .qh-deck-desc {
   font-size: 0.88rem;
   line-height: 1.55;
-  color: var(--text-secondary);
+  color: rgba(226, 232, 240, 0.88);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
   margin: 0;
 }
 
@@ -4190,8 +4216,8 @@ html:has(.qh-slide) {
   padding: 12px 14px;
   height: 60px;
   border-radius: var(--radius-md);
-  background: rgba(26, 30, 40, 0.72);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .qh-deck-bars {
@@ -4261,8 +4287,10 @@ html:has(.qh-slide) {
   width: 34px;
   height: 34px;
   border-radius: var(--radius-md);
-  background: rgba(26, 30, 40, 0.85);
-  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--text-primary);
   font-size: 0.9rem;
   display: inline-flex;
@@ -4273,8 +4301,8 @@ html:has(.qh-slide) {
 }
 
 .qh-deck-nav-btn:hover {
-  background: #232836;
-  border-color: var(--border-strong);
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.45);
 }
 
 .qh-deck-dots {
@@ -4365,7 +4393,7 @@ html:has(.qh-slide) {
 }
 
 .qh-hero-slide .qh-slide-overlay {
-  background: linear-gradient(105deg, rgba(7, 8, 13, 0.78) 0%, rgba(7, 8, 13, 0.42) 55%, rgba(7, 8, 13, 0.58) 100%);
+  background: linear-gradient(105deg, rgba(7, 8, 13, 0.76) 0%, rgba(7, 8, 13, 0.32) 55%, rgba(7, 8, 13, 0.36) 100%);
 }
 
 .qh-slide-content {
