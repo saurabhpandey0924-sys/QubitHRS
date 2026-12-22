@@ -1626,10 +1626,6 @@ function initHeroShowcaseDeck() {
   if (!stage) return;
 
   const cards = Array.from(stage.querySelectorAll('.qh-deck-card'));
-  const dotsWrap = document.getElementById('qh-deck-dots');
-  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.qh-deck-dot')) : [];
-  const prevBtn = document.getElementById('qh-deck-prev');
-  const nextBtn = document.getElementById('qh-deck-next');
   const deckWrap = stage.closest('.qh-deck-wrap');
   if (!cards.length) return;
 
@@ -1649,12 +1645,6 @@ function initHeroShowcaseDeck() {
         link.tabIndex = diff === 0 ? 0 : -1;
       });
     });
-
-    dots.forEach((dot, i) => {
-      const isActive = i === curr;
-      dot.classList.toggle('active', isActive);
-      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    });
   }
 
   function stepDeck(delta) {
@@ -1668,19 +1658,6 @@ function initHeroShowcaseDeck() {
     card.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
       stepDeck(1);
-    });
-  });
-
-  if (prevBtn) prevBtn.addEventListener('click', () => stepDeck(-1));
-  if (nextBtn) nextBtn.addEventListener('click', () => stepDeck(1));
-
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      const targetIdx = Number(dot.getAttribute('data-dot'));
-      if (!Number.isNaN(targetIdx)) {
-        curr = targetIdx;
-        syncDeck();
-      }
     });
   });
 
