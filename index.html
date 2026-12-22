@@ -37,7 +37,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="styles/main.css?v=35">
-  <link rel="stylesheet" href="styles/components.css?v=36">
+  <link rel="stylesheet" href="styles/components.css?v=37">
   <link rel="stylesheet" href="styles/responsive.css?v=35">
 
   <!-- JSON-LD Structured Data Schema -->
@@ -245,57 +245,133 @@
         </div>
       </div>
 
-      <aside class="qh-index-card" aria-label="Core Engineering Divisions Index">
-        <div class="qh-index-header">
-          <span class="qh-index-heading">Engineering Divisions</span>
-          <span class="qh-index-count">01 — 05</span>
+      <aside class="qh-deck-wrap" aria-label="Core Engineering Divisions Showcase">
+        <div class="qh-deck-stage" id="qh-hero-deck">
+          <article class="qh-deck-card" data-idx="0" data-pos="0">
+            <div class="qh-deck-top">
+              <span class="qh-deck-badge">Division 01</span>
+              <span class="qh-deck-tag">ETL &amp; Warehouses</span>
+            </div>
+            <div class="qh-deck-mid">
+              <h3 class="qh-deck-title">Data Analytics &amp; BI</h3>
+              <p class="qh-deck-desc">Executive KPI dashboards, automated ingestion pipelines, and Snowflake/BigQuery warehouses built for clean reporting.</p>
+            </div>
+            <div class="qh-deck-strip">
+              <div class="qh-deck-bars" aria-hidden="true">
+                <span class="qh-bar" style="--bar-h:46%; --bar-d:0s;"></span>
+                <span class="qh-bar" style="--bar-h:78%; --bar-d:0.14s;"></span>
+                <span class="qh-bar" style="--bar-h:60%; --bar-d:0.28s;"></span>
+                <span class="qh-bar" style="--bar-h:92%; --bar-d:0.42s;"></span>
+                <span class="qh-bar" style="--bar-h:70%; --bar-d:0.56s;"></span>
+                <span class="qh-bar" style="--bar-h:86%; --bar-d:0.70s;"></span>
+              </div>
+              <a href="data-analytics.html" class="qh-deck-link">Explore spec &rarr;</a>
+            </div>
+          </article>
+
+          <article class="qh-deck-card" data-idx="1" data-pos="1" aria-hidden="true">
+            <div class="qh-deck-top">
+              <span class="qh-deck-badge">Division 02</span>
+              <span class="qh-deck-tag">Agents &amp; RAG</span>
+            </div>
+            <div class="qh-deck-mid">
+              <h3 class="qh-deck-title">AI &amp; Intelligent Automation</h3>
+              <p class="qh-deck-desc">Grounded LLM orchestration, structured validation workflows, and supervised agents with full audit logging.</p>
+            </div>
+            <div class="qh-deck-strip">
+              <div class="qh-deck-bars" aria-hidden="true">
+                <span class="qh-bar" style="--bar-h:64%; --bar-d:0s;"></span>
+                <span class="qh-bar" style="--bar-h:88%; --bar-d:0.14s;"></span>
+                <span class="qh-bar" style="--bar-h:96%; --bar-d:0.28s;"></span>
+                <span class="qh-bar" style="--bar-h:72%; --bar-d:0.42s;"></span>
+                <span class="qh-bar" style="--bar-h:94%; --bar-d:0.56s;"></span>
+                <span class="qh-bar" style="--bar-h:80%; --bar-d:0.70s;"></span>
+              </div>
+              <a href="ai-automation.html" class="qh-deck-link">Explore spec &rarr;</a>
+            </div>
+          </article>
+
+          <article class="qh-deck-card" data-idx="2" data-pos="2" aria-hidden="true">
+            <div class="qh-deck-top">
+              <span class="qh-deck-badge">Division 03</span>
+              <span class="qh-deck-tag">SaaS &amp; APIs</span>
+            </div>
+            <div class="qh-deck-mid">
+              <h3 class="qh-deck-title">Software &amp; Custom Web</h3>
+              <p class="qh-deck-desc">Multi-tenant portals, responsive React/Next.js apps, TypeScript backends, and custom ERP/CRM architecture.</p>
+            </div>
+            <div class="qh-deck-strip">
+              <div class="qh-deck-bars" aria-hidden="true">
+                <span class="qh-bar" style="--bar-h:54%; --bar-d:0s;"></span>
+                <span class="qh-bar" style="--bar-h:68%; --bar-d:0.14s;"></span>
+                <span class="qh-bar" style="--bar-h:88%; --bar-d:0.28s;"></span>
+                <span class="qh-bar" style="--bar-h:76%; --bar-d:0.42s;"></span>
+                <span class="qh-bar" style="--bar-h:95%; --bar-d:0.56s;"></span>
+                <span class="qh-bar" style="--bar-h:84%; --bar-d:0.70s;"></span>
+              </div>
+              <a href="software-web.html" class="qh-deck-link">Explore spec &rarr;</a>
+            </div>
+          </article>
+
+          <article class="qh-deck-card" data-idx="3" data-pos="hide" aria-hidden="true">
+            <div class="qh-deck-top">
+              <span class="qh-deck-badge">Division 04</span>
+              <span class="qh-deck-tag">Infra &amp; CI/CD</span>
+            </div>
+            <div class="qh-deck-mid">
+              <h3 class="qh-deck-title">Cloud &amp; DevOps Engineering</h3>
+              <p class="qh-deck-desc">Automated deployment workflows, container orchestration, Terraform modules, and dependable monitoring.</p>
+            </div>
+            <div class="qh-deck-strip">
+              <div class="qh-deck-bars" aria-hidden="true">
+                <span class="qh-bar" style="--bar-h:72%; --bar-d:0s;"></span>
+                <span class="qh-bar" style="--bar-h:84%; --bar-d:0.14s;"></span>
+                <span class="qh-bar" style="--bar-h:66%; --bar-d:0.28s;"></span>
+                <span class="qh-bar" style="--bar-h:90%; --bar-d:0.42s;"></span>
+                <span class="qh-bar" style="--bar-h:78%; --bar-d:0.56s;"></span>
+                <span class="qh-bar" style="--bar-h:94%; --bar-d:0.70s;"></span>
+              </div>
+              <a href="cloud-devops.html" class="qh-deck-link">Explore spec &rarr;</a>
+            </div>
+          </article>
+
+          <article class="qh-deck-card" data-idx="4" data-pos="hide" aria-hidden="true">
+            <div class="qh-deck-top">
+              <span class="qh-deck-badge">Division 05</span>
+              <span class="qh-deck-tag">OWASP &amp; WAF</span>
+            </div>
+            <div class="qh-deck-mid">
+              <h3 class="qh-deck-title">Cybersecurity &amp; Defense</h3>
+              <p class="qh-deck-desc">OWASP Top 10 code reviews, Zero-Trust access hardening, Cloudflare WAF setup, and server security posture.</p>
+            </div>
+            <div class="qh-deck-strip">
+              <div class="qh-deck-bars" aria-hidden="true">
+                <span class="qh-bar" style="--bar-h:86%; --bar-d:0s;"></span>
+                <span class="qh-bar" style="--bar-h:94%; --bar-d:0.14s;"></span>
+                <span class="qh-bar" style="--bar-h:80%; --bar-d:0.28s;"></span>
+                <span class="qh-bar" style="--bar-h:92%; --bar-d:0.42s;"></span>
+                <span class="qh-bar" style="--bar-h:98%; --bar-d:0.56s;"></span>
+                <span class="qh-bar" style="--bar-h:88%; --bar-d:0.70s;"></span>
+              </div>
+              <a href="cybersecurity-defense.html" class="qh-deck-link">Explore spec &rarr;</a>
+            </div>
+          </article>
         </div>
-        <div class="qh-index-list">
-          <a href="data-analytics.html" class="qh-index-row">
-            <span class="qh-index-num">01</span>
-            <span class="qh-index-info">
-              <span class="qh-index-title">Data Analytics &amp; BI</span>
-              <span class="qh-index-desc">Warehouses, ETL pipelines, live KPI systems</span>
-            </span>
-            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="ai-automation.html" class="qh-index-row">
-            <span class="qh-index-num">02</span>
-            <span class="qh-index-info">
-              <span class="qh-index-title">AI &amp; Intelligent Automation</span>
-              <span class="qh-index-desc">Production LLM workflows, agents, internal ops</span>
-            </span>
-            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="software-web.html" class="qh-index-row">
-            <span class="qh-index-num">03</span>
-            <span class="qh-index-info">
-              <span class="qh-index-title">Software &amp; Custom Web</span>
-              <span class="qh-index-desc">SaaS platforms, web apps, APIs, mobile backends</span>
-            </span>
-            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="cloud-devops.html" class="qh-index-row">
-            <span class="qh-index-num">04</span>
-            <span class="qh-index-info">
-              <span class="qh-index-title">Cloud &amp; DevOps Engineering</span>
-              <span class="qh-index-desc">CI/CD automation, cloud infra, observability</span>
-            </span>
-            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="cybersecurity-defense.html" class="qh-index-row">
-            <span class="qh-index-num">05</span>
-            <span class="qh-index-info">
-              <span class="qh-index-title">Cybersecurity &amp; Defense</span>
-              <span class="qh-index-desc">App hardening, OWASP reviews, zero-trust controls</span>
-            </span>
-            <span class="qh-index-arrow" aria-hidden="true">&rarr;</span>
-          </a>
+
+        <div class="qh-deck-controls">
+          <div class="qh-deck-pager">
+            <button type="button" class="qh-deck-nav-btn" id="qh-deck-prev" aria-label="Previous division">&larr;</button>
+            <div class="qh-deck-dots" id="qh-deck-dots" role="tablist" aria-label="Select division">
+              <button type="button" class="qh-deck-dot active" data-dot="0" aria-label="Division 1"></button>
+              <button type="button" class="qh-deck-dot" data-dot="1" aria-label="Division 2"></button>
+              <button type="button" class="qh-deck-dot" data-dot="2" aria-label="Division 3"></button>
+              <button type="button" class="qh-deck-dot" data-dot="3" aria-label="Division 4"></button>
+              <button type="button" class="qh-deck-dot" data-dot="4" aria-label="Division 5"></button>
+            </div>
+            <button type="button" class="qh-deck-nav-btn" id="qh-deck-next" aria-label="Next division">&rarr;</button>
+          </div>
+          <a href="scope.html" class="qh-deck-scope-link">Configure scope &rarr;</a>
         </div>
-        <a href="scope.html" class="qh-index-footer">
-          <span>Need multiple systems? Configure project scope</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
       </aside>
     </div>
   </section>
@@ -614,7 +690,7 @@
   <script src="scripts/data.js?v=35"></script>
   <script src="scripts/modal.js?v=35"></script>
   <script src="scripts/contact.js?v=35"></script>
-  <script src="scripts/main.js?v=35"></script>
+  <script src="scripts/main.js?v=37"></script>
 </body>
 
 </html>

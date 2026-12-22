@@ -223,6 +223,13 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (err) {
     console.error('Failed to init slide nav:', err);
   }
+
+  // 15. Hero 3D Showcase Deck (Auto-Rotating Divisions Card Stack)
+  try {
+    initHeroShowcaseDeck();
+  } catch (err) {
+    console.error('Failed to init hero showcase deck:', err);
+  }
 });
 
 /* --------------------------------------------------------------------------
@@ -1609,5 +1616,106 @@ function initCinematicSlideNav() {
       }
     });
   });
+}
+
+/* --------------------------------------------------------------------------
+   15. HERO 3D SHOWCASE DECK CONTROLLER
+-------------------------------------------------------------------------- */
+function initHeroShowcaseDeck() {
+  const stage = document.getElementById('qh-hero-deck');
+  if (!stage) return;
+
+  const cards = Array.from(stage.querySelectorAll('.qh-deck-card'));
+  const dotsWrap = document.getElementById('qh-deck-dots');
+  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.qh-deck-dot')) : [];
+  const prevBtn = document.getElementById('qh-deck-prev');
+  const nextBtn = document.getElementById('qh-deck-next');
+  const deckWrap = stage.closest('.qh-deck-wrap');
+  if (!cards.length) return;
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const total = cards.length;
+  let curr = 0;
+  let paused = false;
+  let inView = true;
+
+  function syncDeck() {
+    cards.forEach((card, i) => {
+      const diff = (i - curr + total) % total;
+      const pos = diff <= 2 ? String(diff) : 'hide';
+      card.setAttribute('data-pos', pos);
+      card.setAttribute('aria-hidden', diff === 0 ? 'false' : 'true');
+      card.querySelectorAll('a').forEach(link => {
+        link.tabIndex = diff === 0 ? 0 : -1;
+      });
+    });
+
+    dots.forEach((dot, i) => {
+      const isActive = i === curr;
+      dot.classList.toggle('active', isActive);
+      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
+
+  function stepDeck(delta) {
+    curr = (curr + delta + total) % total;
+    syncDeck();
+  }
+
+  syncDeck();
+
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      stepDeck(1);
+    });
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => stepDeck(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => stepDeck(1));
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const targetIdx = Number(dot.getAttribute('data-dot'));
+      if (!Number.isNaN(targetIdx)) {
+        curr = targetIdx;
+        syncDeck();
+      }
+    });
+  });
+
+  if (deckWrap) {
+    deckWrap.addEventListener('mouseenter', () => { paused = true; });
+    deckWrap.addEventListener('mouseleave', () => { paused = false; });
+    deckWrap.addEventListener('focusin', () => { paused = true; });
+    deckWrap.addEventListener('focusout', () => { paused = false; });
+    deckWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepDeck(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepDeck(-1);
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const heroSlide = document.getElementById('home');
+    if (heroSlide) {
+      const obs = new IntersectionObserver((entries) => {
+        inView = entries[0] ? entries[0].isIntersecting : true;
+      }, { threshold: 0.15 });
+      obs.observe(heroSlide);
+    }
+  }
+
+  if (!prefersReducedMotion) {
+    setInterval(() => {
+      if (!paused && inView && !document.hidden && window.innerWidth > 768) {
+        stepDeck(1);
+      }
+    }, 3400);
+  }
 }
 
