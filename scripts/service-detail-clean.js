@@ -856,10 +856,6 @@
             <div class="clean-3d-track" id="clean-3d-track">
               ${s.whatsIncluded.map((item, idx) => `
                 <div class="clean-feature-card${idx === 0 ? ' is-active' : ''}" data-card-index="${idx}">
-                  <div class="clean-feature-top">
-                    <span class="clean-feature-num">${item.num}</span>
-                    <span class="clean-feature-icon-wrap">${item.icon}</span>
-                  </div>
                   <h3 class="clean-feature-title">${item.title}</h3>
                   <p class="clean-feature-desc">${item.desc}</p>
                 </div>

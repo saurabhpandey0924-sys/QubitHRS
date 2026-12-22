@@ -321,14 +321,15 @@ body.qh-dark-page {
 
 .clean-feature-card {
   flex: 0 0 var(--clean-card-w);
-  min-height: 244px;
+  min-height: 184px;
   scroll-snap-align: center;
   background: linear-gradient(160deg, rgba(20, 24, 34, 0.96) 0%, rgba(12, 15, 22, 0.98) 100%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 26px 24px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   backface-visibility: hidden;
   transform-origin: center center;
   will-change: transform, opacity;
@@ -345,16 +346,6 @@ body.qh-dark-page {
 .clean-feature-card.is-active {
   border-color: rgba(96, 165, 250, 0.42);
   box-shadow: 0 24px 54px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(59, 130, 246, 0.14);
-}
-
-.clean-feature-card.is-active .clean-feature-num {
-  color: #60A5FA;
-}
-
-.clean-feature-card.is-active .clean-feature-icon-wrap {
-  border-color: rgba(96, 165, 250, 0.35);
-  color: #93C5FD;
-  background: rgba(59, 130, 246, 0.12);
 }
 
 .clean-3d-footer {
@@ -405,34 +396,6 @@ body.qh-dark-page {
   }
 }
 
-.clean-feature-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-.clean-feature-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-}
-
-.clean-feature-icon-wrap {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-secondary);
-}
-
-.clean-feature-icon-wrap svg,
 .clean-tech-icon svg,
 .clean-cap-icon-box svg,
 .clean-why-badge svg,
@@ -447,7 +410,7 @@ body.qh-dark-page {
   font-size: 16px;
   font-weight: 500;
   color: var(--text-primary);
-  margin: 0 0 8px 0;
+  margin: 0 0 10px 0;
   line-height: 1.35;
 }
 
@@ -457,7 +420,6 @@ body.qh-dark-page {
   line-height: 1.55;
   color: var(--text-secondary);
   margin: 0;
-  flex-grow: 1;
 }
 
 /* Section 4: Technologies Grid */
