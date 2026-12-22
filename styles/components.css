@@ -4099,7 +4099,7 @@ html:has(.qh-slide) {
 .qh-deck-stage {
   position: relative;
   perspective: 1100px;
-  height: 274px;
+  height: 296px;
   margin-top: 28px;
   width: 100%;
 }
