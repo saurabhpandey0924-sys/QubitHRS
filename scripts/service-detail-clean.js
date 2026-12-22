@@ -897,7 +897,6 @@
           </div>
           ` : ''}
           <div class="clean-hero-content">
-            <div class="clean-hero-badge">Division ${s.divisionNumber}</div>
             <h1 class="clean-hero-title">${s.title}</h1>
             <p class="clean-hero-subtitle">${s.subtitle}</p>
             <div class="clean-hero-actions">
@@ -917,20 +916,9 @@
              SECTION 2: WHAT'S INCLUDED (Horizontal 3D Scroll Deck)
              ======================================================== -->
         <section class="clean-block" id="service-whats-included">
-          <div class="clean-block-header clean-block-header-row">
-            <div>
-              <h2 class="clean-block-title">What's Included in This Division</h2>
-              <p class="clean-block-desc">A complete breakdown of the 10 core service modules engineered under this division.</p>
-            </div>
-            <div class="clean-3d-nav" aria-label="Module carousel navigation">
-              <span class="clean-3d-counter" id="clean-3d-counter">01 / ${String(s.whatsIncluded.length).padStart(2, '0')}</span>
-              <button type="button" class="clean-3d-nav-btn" id="clean-3d-prev" aria-label="Previous module">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <button type="button" class="clean-3d-nav-btn" id="clean-3d-next" aria-label="Next module">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
+          <div class="clean-block-header">
+            <h2 class="clean-block-title">What's Included in This Division</h2>
+            <p class="clean-block-desc">A complete breakdown of the 10 core service modules engineered under this division.</p>
           </div>
 
           <div class="clean-3d-viewport" id="clean-3d-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Division service modules">
@@ -1157,9 +1145,6 @@
     const section = container.querySelector('#service-whats-included');
     const viewport = container.querySelector('#clean-3d-viewport');
     const track = container.querySelector('#clean-3d-track');
-    const counterEl = container.querySelector('#clean-3d-counter');
-    const prevBtn = container.querySelector('#clean-3d-prev');
-    const nextBtn = container.querySelector('#clean-3d-next');
     const dots = Array.from(container.querySelectorAll('.clean-3d-dot'));
     const cards = Array.from(container.querySelectorAll('#clean-3d-track .clean-feature-card'));
 
@@ -1167,7 +1152,6 @@
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const total = cards.length;
-    const totalStr = String(total).padStart(2, '0');
     let offsets = [];
     let step = 380;
     let activeIdx = 0;
@@ -1226,10 +1210,6 @@
 
       if (closestIdx !== activeIdx) {
         activeIdx = closestIdx;
-      }
-
-      if (counterEl) {
-        counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${totalStr}`;
       }
 
       for (let i = 0; i < dots.length; i++) {
@@ -1367,9 +1347,6 @@
         }
       });
     });
-
-    if (prevBtn) prevBtn.addEventListener('click', () => scrollToCard(activeIdx - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => scrollToCard(activeIdx + 1));
 
     dots.forEach((dot, idx) => {
       dot.addEventListener('click', () => scrollToCard(idx));
