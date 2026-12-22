@@ -4603,14 +4603,15 @@ body:not(.qh-cinema-theme) .navbar.scrolled:hover .qh-nav-actions {
   pointer-events: auto !important;
 }
 
-/* SIRF active page pill stays floating, Starlink-grade matte obsidian badge! */
+/* SIRF active page label stays floating as transparent text! */
 body:not(.qh-cinema-theme) .navbar.scrolled .nav-active-page-pill {
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
-  background: linear-gradient(180deg, #1A1B1E 0%, #0E0F12 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-shadow: 0 2px 12px rgba(7, 8, 13, 0.85);
   transform: translate3d(0, 0, 0) !important;
 }
 
@@ -4702,36 +4703,37 @@ body.qh-cinema-theme .nav-crumb-separator {
   color: rgba(255, 255, 255, 0.35);
 }
 
-/* Starlink-grade Matte Obsidian Active Page Badge */
+/* Pure Transparent Active Page Label (Content Only - No Box/Border) */
 .nav-active-page-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 14px;
-  border-radius: 6px;
-  background: linear-gradient(180deg, #1A1B1E 0%, #0E0F12 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  padding: 0;
+  border-radius: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   font-family: var(--font-heading);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   color: #FFFFFF !important;
   user-select: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+  transition: color 0.25s ease, opacity 0.25s ease;
 }
 
 .nav-active-page-pill:hover {
-  background: linear-gradient(180deg, #24262B 0%, #141519 100%);
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transform: translateY(-1px);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 0.78;
+  transform: none;
 }
 
 .nav-active-page-pill .active-page-name {
-  color: #FFFFFF !important;
+  color: inherit !important;
   line-height: 1;
 }
 
@@ -4804,7 +4806,7 @@ body.qh-cinema-theme .menu-toggle-btn:hover .hamburger-line:nth-child(2) {
   }
 
   .nav-active-page-pill {
-    padding: 3px 9px;
+    padding: 0;
     font-size: 0.74rem;
     gap: 6px;
   }
@@ -5347,9 +5349,11 @@ body.qh-dark-page .nav-crumb-separator {
 }
 
 body.qh-dark-page .nav-active-page-pill,
-body.qh-dark-page .navbar.scrolled .nav-active-page-pill {
-  background: #1A1E28 !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+body.qh-dark-page .navbar.scrolled .nav-active-page-pill,
+body.qh-dark-page .nav-active-page-pill:hover {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   color: var(--text-primary) !important;
 }
 
