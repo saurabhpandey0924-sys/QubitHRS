@@ -58,10 +58,12 @@ async function run() {
     for (const [i, service] of services.entries()) {
       await page.goto(base + service + '.html');
       await page.locator('a.btn-clean-primary').first().click();
+      await page.waitForSelector('[data-scope-service][aria-pressed="true"]');
       assert.equal(await page.locator('[data-scope-service].active').getAttribute('data-scope-service'), service);
       if (i < 4) await page.locator('[data-scope-timeline]').nth(i).click();
       const timeline = await page.innerText('#summary-timeline');
       await page.click('#scope-continue-btn');
+      await page.waitForURL('**/contact.html?**', { waitUntil: 'domcontentloaded' });
       assert.equal(await page.inputValue('#contact-timeline'), timelines[Math.min(i, 3)]);
       assert.equal(await page.locator('#contact-service-type').evaluate(el => el.selectedIndex), i);
       assert.ok((await page.inputValue('#contact-message')).includes(timeline));
