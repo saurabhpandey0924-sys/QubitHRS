@@ -351,7 +351,7 @@ body.qh-dark-page {
 .clean-3d-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px;
   margin-top: 4px;
   flex-wrap: wrap;
@@ -381,12 +381,6 @@ body.qh-dark-page {
 .clean-3d-dot.active {
   width: 22px;
   background: #60A5FA;
-}
-
-.clean-3d-hint {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -907,10 +901,6 @@ body.qh-dark-page {
     --clean-card-w: min(78vw, 310px);
     gap: 16px;
     padding: 22px calc(50% - var(--clean-card-w) / 2) 30px;
-  }
-
-  .clean-3d-hint {
-    display: none;
   }
 
   .clean-capabilities-grid,

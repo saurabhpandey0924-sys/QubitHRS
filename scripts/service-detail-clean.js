@@ -869,7 +869,6 @@
                 <button type="button" class="clean-3d-dot${idx === 0 ? ' active' : ''}" data-dot-index="${idx}" aria-label="Module ${item.num}" aria-selected="${idx === 0 ? 'true' : 'false'}"></button>
               `).join('')}
             </div>
-            <span class="clean-3d-hint">Drag, swipe, or scroll</span>
           </div>
         </section>
 
