@@ -136,13 +136,6 @@ body.qh-dark-page {
   overflow: hidden;
 }
 
-.clean-hero-card.has-hero-image {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: clamp(24px, 3.6vw, 44px);
-  align-items: center;
-}
-
 .clean-hero-content {
   position: relative;
   z-index: 2;
@@ -150,14 +143,13 @@ body.qh-dark-page {
 }
 
 .clean-hero-media {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-lg);
+  height: 100%;
+  z-index: 0;
   overflow: hidden;
-  border: 1px solid rgba(96, 165, 250, 0.24);
-  background: #0B0D14;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
 }
 
 .clean-hero-media::after {
@@ -166,8 +158,9 @@ body.qh-dark-page {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  background: linear-gradient(180deg, rgba(11, 13, 20, 0.44) 0%, rgba(11, 13, 20, 0.04) 40%, rgba(11, 13, 20, 0.26) 100%);
+  background:
+    linear-gradient(95deg, rgba(9, 11, 18, 0.86) 0%, rgba(9, 11, 18, 0.64) 44%, rgba(9, 11, 18, 0.24) 100%),
+    linear-gradient(180deg, rgba(9, 11, 18, 0.68) 0%, rgba(9, 11, 18, 0.14) 46%, rgba(9, 11, 18, 0.44) 100%);
 }
 
 .clean-hero-media .clean-hero-img {
@@ -176,21 +169,26 @@ body.qh-dark-page {
   object-fit: cover;
   object-position: center 62%;
   display: block;
-  transition: transform 0.65s var(--ease-standard);
+  filter: brightness(0.92) contrast(1.06) saturate(1.08);
+  transition: transform 0.8s var(--ease-standard);
 }
 
-.clean-hero-media:hover .clean-hero-img {
+.clean-hero-card.has-hero-image:hover .clean-hero-img {
   transform: scale(1.03);
 }
 
-@media (max-width: 900px) {
-  .clean-hero-card.has-hero-image {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
+.clean-hero-card.has-hero-image .clean-hero-title {
+  text-shadow: 0 2px 18px rgba(7, 8, 13, 0.65);
+}
 
-  .clean-hero-media {
-    aspect-ratio: 16 / 9;
+.clean-hero-card.has-hero-image .clean-hero-subtitle {
+  color: #D8DEE9;
+  text-shadow: 0 1px 12px rgba(7, 8, 13, 0.65);
+}
+
+@media (max-width: 900px) {
+  .clean-hero-media::after {
+    background: linear-gradient(180deg, rgba(9, 11, 18, 0.72) 0%, rgba(9, 11, 18, 0.52) 55%, rgba(9, 11, 18, 0.78) 100%);
   }
 }
 

@@ -891,6 +891,11 @@
              SECTION 1: HERO (Large heading + description + CTA)
              ======================================================== -->
         <section class="clean-hero-card${s.heroImage ? ' has-hero-image' : ''}" id="service-hero">
+          ${s.heroImage ? `
+          <div class="clean-hero-media" aria-hidden="true">
+            <img src="${s.heroImage}" alt="" class="clean-hero-img" loading="eager" decoding="async">
+          </div>
+          ` : ''}
           <div class="clean-hero-content">
             <div class="clean-hero-badge">Division ${s.divisionNumber}</div>
             <h1 class="clean-hero-title">${s.title}</h1>
@@ -906,11 +911,6 @@
               </a>
             </div>
           </div>
-          ${s.heroImage ? `
-          <div class="clean-hero-media">
-            <img src="${s.heroImage}" alt="${s.title} architecture visual" class="clean-hero-img" loading="eager" decoding="async">
-          </div>
-          ` : ''}
         </section>
 
         <!-- ========================================================
