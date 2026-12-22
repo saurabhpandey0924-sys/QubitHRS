@@ -763,6 +763,8 @@
     });
   }
 
+  let carouselCleanup = null;
+
   function renderCleanService(serviceId, pushState = true) {
     const container = document.getElementById('service-detail-container');
     if (!container) return;
@@ -831,24 +833,47 @@
         </section>
 
         <!-- ========================================================
-             SECTION 2: WHAT'S INCLUDED (Exactly 10 Service Cards)
+             SECTION 2: WHAT'S INCLUDED (Horizontal 3D Scroll Deck)
              ======================================================== -->
         <section class="clean-block" id="service-whats-included">
-          <div class="clean-block-header">
-            <h2 class="clean-block-title">What's Included in This Division</h2>
-            <p class="clean-block-desc">A complete breakdown of the 10 core service modules engineered under this division.</p>
+          <div class="clean-block-header clean-block-header-row">
+            <div>
+              <h2 class="clean-block-title">What's Included in This Division</h2>
+              <p class="clean-block-desc">A complete breakdown of the 10 core service modules engineered under this division.</p>
+            </div>
+            <div class="clean-3d-nav" aria-label="Module carousel navigation">
+              <span class="clean-3d-counter" id="clean-3d-counter">01 / ${String(s.whatsIncluded.length).padStart(2, '0')}</span>
+              <button type="button" class="clean-3d-nav-btn" id="clean-3d-prev" aria-label="Previous module">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="clean-3d-nav-btn" id="clean-3d-next" aria-label="Next module">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
           </div>
-          <div class="clean-cards-grid-10">
-            ${s.whatsIncluded.map(item => `
-              <div class="clean-feature-card">
-                <div class="clean-feature-top">
-                  <span class="clean-feature-num">${item.num}</span>
-                  <span class="clean-feature-icon-wrap">${item.icon}</span>
+
+          <div class="clean-3d-viewport" id="clean-3d-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Division service modules">
+            <div class="clean-3d-track" id="clean-3d-track">
+              ${s.whatsIncluded.map((item, idx) => `
+                <div class="clean-feature-card${idx === 0 ? ' is-active' : ''}" data-card-index="${idx}">
+                  <div class="clean-feature-top">
+                    <span class="clean-feature-num">${item.num}</span>
+                    <span class="clean-feature-icon-wrap">${item.icon}</span>
+                  </div>
+                  <h3 class="clean-feature-title">${item.title}</h3>
+                  <p class="clean-feature-desc">${item.desc}</p>
                 </div>
-                <h3 class="clean-feature-title">${item.title}</h3>
-                <p class="clean-feature-desc">${item.desc}</p>
-              </div>
-            `).join('')}
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="clean-3d-footer">
+            <div class="clean-3d-dots" id="clean-3d-dots" role="tablist" aria-label="Select module">
+              ${s.whatsIncluded.map((item, idx) => `
+                <button type="button" class="clean-3d-dot${idx === 0 ? ' active' : ''}" data-dot-index="${idx}" aria-label="Module ${item.num}" aria-selected="${idx === 0 ? 'true' : 'false'}"></button>
+              `).join('')}
+            </div>
+            <span class="clean-3d-hint">Drag, swipe, or scroll</span>
           </div>
         </section>
 
@@ -1045,8 +1070,270 @@
       }
     });
 
+    // Horizontal 3D Scrolling Carousel for What's Included section
+    initWhatsIncluded3DCarousel(container);
+
     // Smooth scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function initWhatsIncluded3DCarousel(container) {
+    if (carouselCleanup) {
+      carouselCleanup();
+      carouselCleanup = null;
+    }
+
+    const section = container.querySelector('#service-whats-included');
+    const viewport = container.querySelector('#clean-3d-viewport');
+    const track = container.querySelector('#clean-3d-track');
+    const counterEl = container.querySelector('#clean-3d-counter');
+    const prevBtn = container.querySelector('#clean-3d-prev');
+    const nextBtn = container.querySelector('#clean-3d-next');
+    const dots = Array.from(container.querySelectorAll('.clean-3d-dot'));
+    const cards = Array.from(container.querySelectorAll('#clean-3d-track .clean-feature-card'));
+
+    if (!section || !viewport || !track || !cards.length) return;
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const total = cards.length;
+    const totalStr = String(total).padStart(2, '0');
+    let offsets = [];
+    let step = 380;
+    let activeIdx = 0;
+    let rafId = 0;
+    let scrubRafId = 0;
+    let manualOverride = false;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+    let dragMoved = 0;
+    let scrubTarget = 0;
+
+    function measureCards() {
+      const firstLeft = cards[0].offsetLeft;
+      offsets = cards.map(c => c.offsetLeft - firstLeft);
+      step = offsets.length > 1 ? Math.max(1, offsets[1] - offsets[0]) : Math.max(1, cards[0].offsetWidth);
+    }
+
+    function updateTransforms() {
+      rafId = 0;
+      const sl = track.scrollLeft;
+      let closestIdx = 0;
+      let closestDist = Infinity;
+
+      for (let i = 0; i < cards.length; i++) {
+        const d = (offsets[i] - sl) / step;
+        const absD = Math.abs(d);
+        if (absD < closestDist) {
+          closestDist = absD;
+          closestIdx = i;
+        }
+
+        const card = cards[i];
+        const isActive = absD < 0.42;
+        card.classList.toggle('is-active', isActive);
+
+        if (prefersReducedMotion) {
+          card.style.transform = '';
+          card.style.opacity = '';
+          card.style.zIndex = '';
+          continue;
+        }
+
+        const c = Math.max(-2.5, Math.min(2.5, d));
+        const absC = Math.abs(c);
+        const rotY = Math.max(-32, Math.min(32, -c * 18));
+        const scale = Math.max(0.78, 1.02 - absC * 0.105);
+        const z = 24 - absC * 72;
+        const shiftX = -c * absC * 12;
+        const opacity = Math.max(0.28, 1 - absC * 0.25);
+
+        card.style.transform = `perspective(1100px) translate3d(${shiftX.toFixed(1)}px, 0px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(Math.round(20 - absC * 5));
+      }
+
+      if (closestIdx !== activeIdx) {
+        activeIdx = closestIdx;
+      }
+
+      if (counterEl) {
+        counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${totalStr}`;
+      }
+
+      for (let i = 0; i < dots.length; i++) {
+        const on = i === activeIdx;
+        dots[i].classList.toggle('active', on);
+        dots[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    }
+
+    function requestUpdate() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateTransforms);
+      }
+    }
+
+    function scrollToCard(idx) {
+      const target = (idx + total) % total;
+      manualOverride = true;
+      track.classList.remove('is-scrubbing');
+      if (scrubRafId) {
+        window.cancelAnimationFrame(scrubRafId);
+        scrubRafId = 0;
+      }
+      track.scrollTo({ left: offsets[target] || 0, behavior: 'smooth' });
+    }
+
+    function stepScrub() {
+      scrubRafId = 0;
+      if (manualOverride || isDragging || prefersReducedMotion) {
+        track.classList.remove('is-scrubbing');
+        return;
+      }
+      const diff = scrubTarget - track.scrollLeft;
+      if (Math.abs(diff) < 0.75) {
+        track.scrollLeft = scrubTarget;
+        track.classList.remove('is-scrubbing');
+        requestUpdate();
+        return;
+      }
+      track.classList.add('is-scrubbing');
+      track.scrollLeft += diff * 0.14;
+      requestUpdate();
+      scrubRafId = window.requestAnimationFrame(stepScrub);
+    }
+
+    function onWindowScroll() {
+      if (manualOverride || isDragging || prefersReducedMotion) return;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startTop = vh * 0.78;
+      const endTop = -rect.height * 0.25;
+      if (rect.top > startTop) {
+        scrubTarget = 0;
+      } else if (rect.top < endTop) {
+        scrubTarget = step * Math.min(3, total - 1);
+      } else {
+        const p = Math.max(0, Math.min(1, (startTop - rect.top) / Math.max(1, startTop - endTop)));
+        scrubTarget = p * step * Math.min(3, total - 1);
+      }
+      if (!scrubRafId && Math.abs(scrubTarget - track.scrollLeft) > 1) {
+        scrubRafId = window.requestAnimationFrame(stepScrub);
+      }
+    }
+
+    function onTrackScroll() {
+      requestUpdate();
+    }
+
+    function onWheel(e) {
+      if (Math.abs(e.deltaX) > 2) {
+        manualOverride = true;
+      } else if (e.shiftKey && Math.abs(e.deltaY) > 0) {
+        e.preventDefault();
+        manualOverride = true;
+        track.scrollLeft += e.deltaY;
+      }
+    }
+
+    function onPointerDown(e) {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      isDragging = true;
+      manualOverride = true;
+      dragMoved = 0;
+      dragStartX = e.clientX;
+      dragStartScroll = track.scrollLeft;
+      track.classList.remove('is-scrubbing');
+      track.classList.add('is-dragging');
+    }
+
+    function onWindowPointerMove(e) {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      dragMoved = Math.max(dragMoved, Math.abs(dx));
+      track.scrollLeft = dragStartScroll - dx * 1.15;
+    }
+
+    function onWindowPointerUp() {
+      if (!isDragging) return;
+      isDragging = false;
+      track.classList.remove('is-dragging');
+      if (dragMoved > 6) {
+        const nearest = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / step)));
+        track.scrollTo({ left: offsets[nearest] || 0, behavior: 'smooth' });
+      }
+    }
+
+    function onTouchStart() {
+      manualOverride = true;
+      track.classList.remove('is-scrubbing');
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollToCard(activeIdx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollToCard(activeIdx - 1);
+      }
+    }
+
+    function onResize() {
+      measureCards();
+      requestUpdate();
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        if (dragMoved > 6) {
+          dragMoved = 0;
+          return;
+        }
+        if (idx !== activeIdx) {
+          scrollToCard(idx);
+        }
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => scrollToCard(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => scrollToCard(activeIdx + 1));
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => scrollToCard(idx));
+    });
+
+    track.addEventListener('scroll', onTrackScroll, { passive: true });
+    track.addEventListener('wheel', onWheel, { passive: false });
+    track.addEventListener('pointerdown', onPointerDown);
+    track.addEventListener('touchstart', onTouchStart, { passive: true });
+    viewport.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointermove', onWindowPointerMove);
+    window.addEventListener('pointerup', onWindowPointerUp);
+    window.addEventListener('pointercancel', onWindowPointerUp);
+    window.addEventListener('scroll', onWindowScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    let resizeObserver = null;
+    if ('ResizeObserver' in window) {
+      resizeObserver = new ResizeObserver(onResize);
+      resizeObserver.observe(track);
+    }
+
+    measureCards();
+    updateTransforms();
+
+    carouselCleanup = () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (scrubRafId) window.cancelAnimationFrame(scrubRafId);
+      if (resizeObserver) resizeObserver.disconnect();
+      window.removeEventListener('pointermove', onWindowPointerMove);
+      window.removeEventListener('pointerup', onWindowPointerUp);
+      window.removeEventListener('pointercancel', onWindowPointerUp);
+      window.removeEventListener('scroll', onWindowScroll);
+      window.removeEventListener('resize', onResize);
+    };
   }
 
   // Auto-init
