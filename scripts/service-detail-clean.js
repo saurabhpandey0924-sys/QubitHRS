@@ -32,6 +32,7 @@
       divisionNumber: '01',
       badge: 'DIVISION 01 • DATA ANALYTICS & BI',
       title: 'Data Analytics & Business Intelligence',
+      heroImage: 'assets/images/division-01-analytics-hero.jpg',
       subtitle: 'Unified cloud data setup, automated ETL pipelines, and clean executive dashboards built to turn scattered business data into clear reporting.',
       overview: 'Our Data Analytics & BI division builds clean data warehouses, automated ETL pipelines, and interactive dashboards tailored to your KPIs. We connect your scattered databases, CRMs, and payment platforms into one reliable reporting layer so teams make decisions using consistent numbers.',
       metrics: [
@@ -889,19 +890,26 @@
         <!-- ========================================================
              SECTION 1: HERO (Large heading + description + CTA)
              ======================================================== -->
-        <section class="clean-hero-card" id="service-hero">
-          <div class="clean-hero-badge">Division ${s.divisionNumber}</div>
-          <h1 class="clean-hero-title">${s.title}</h1>
-          <p class="clean-hero-subtitle">${s.subtitle}</p>
-          <div class="clean-hero-actions">
-            <a href="scope.html" class="btn-clean-primary">
-              <span>Scope your project</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <a href="#service-whats-included" class="btn-clean-ghost">
-              <span>Explore specifications</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>
-            </a>
+        <section class="clean-hero-card${s.heroImage ? ' has-hero-image' : ''}" id="service-hero">
+          ${s.heroImage ? `
+          <div class="clean-hero-media" aria-hidden="true">
+            <img src="${s.heroImage}" alt="" class="clean-hero-img" loading="eager" decoding="async">
+          </div>
+          ` : ''}
+          <div class="clean-hero-content">
+            <div class="clean-hero-badge">Division ${s.divisionNumber}</div>
+            <h1 class="clean-hero-title">${s.title}</h1>
+            <p class="clean-hero-subtitle">${s.subtitle}</p>
+            <div class="clean-hero-actions">
+              <a href="scope.html" class="btn-clean-primary">
+                <span>Scope your project</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="#service-whats-included" class="btn-clean-ghost">
+                <span>Explore specifications</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>
+              </a>
+            </div>
           </div>
         </section>
 
