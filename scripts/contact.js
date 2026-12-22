@@ -14,12 +14,18 @@
     const timelineSelect = document.getElementById('contact-timeline');
     const messageInput = document.getElementById('contact-message');
     const submitBtn = document.getElementById('contact-submit-btn');
+    const fallback = document.getElementById('contact-fallback');
 
     // Check URL parameters for service or industry prefill on page load
     const urlParams = new URLSearchParams(window.location.search);
     const serviceParam = urlParams.get('service');
     const industryParam = urlParams.get('industry');
-    const timelineParam = urlParams.get('timeline');
+    const timeline = urlParams.get('timeline');
+    const timelineParam = new Map([
+      ['ASAP (1-2 Weeks)', 'Immediate / High Priority'],
+      ['Standard (1-2 Months)', '1 - 2 Months'],
+      ['Flexible / Let’s Discuss', 'Flexible / Exploring']
+    ]).get(timeline) || timeline;
     const scopeParam = urlParams.get('scope');
 
     if (timelineParam && timelineSelect) {
@@ -74,21 +80,20 @@
         edtech: 'EdTech & Learning'
       };
       const hasOwnInd = Object.prototype.hasOwnProperty;
-      const indName = hasOwnInd.call(industryNames, industryParam)
+      const industry = window.PORTFOLIO_DATA?.industries?.find(item => item.id === industryParam);
+      const indName = industry?.badge || (hasOwnInd.call(industryNames, industryParam)
         ? industryNames[industryParam]
-        : String(industryParam).slice(0, 80);
+        : String(industryParam).slice(0, 80));
       if (!messageInput.value) {
-        messageInput.value = `Hi QUBITHRS, our team is interested in exploring a custom technology solution and architecture for the ${indName} vertical.`;
+        messageInput.value = `Hi QUBITHRS, I’d like to discuss a project in ${indName}.`;
       }
       if (serviceSelect) {
         serviceSelect.value = industryParam === 'saas' ? 'Cloud & DevOps Engineering' : 'Software & Custom Web Development';
       }
     }
 
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-
-      const payload = {
+    function readFields() {
+      return {
         name: nameInput ? nameInput.value.trim() : '',
         email: emailInput ? emailInput.value.trim() : '',
         phone: phoneInput ? phoneInput.value.trim() : '',
@@ -96,7 +101,23 @@
         service: serviceSelect ? serviceSelect.value : '',
         message: messageInput ? messageInput.value.trim() : ''
       };
+    }
 
+    fallback?.querySelector('a').addEventListener('click', () => {
+      const payload = readFields();
+      const subject = encodeURIComponent(`[Project Inquiry] ${payload.service || 'General'} - ${payload.name}`);
+      const body = encodeURIComponent(
+        `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'N/A'}\nTimeline: ${payload.timeline || 'N/A'}\nService: ${payload.service || 'General'}\n\n${payload.message}`
+      );
+      fallback.querySelector('a').href = `mailto:qubithrs@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (submitBtn.disabled) return;
+      if (fallback) fallback.hidden = true;
+
+      const payload = readFields();
       if (!payload.name || !payload.email || !payload.message) {
         showToast('Please fill out all required fields.', 'error');
         return;
@@ -138,15 +159,6 @@
         return fsData;
       };
 
-      const openMailtoFallback = () => {
-        const subject = encodeURIComponent(`[Project Inquiry] ${payload.service || 'General'} - ${payload.name}`);
-        const body = encodeURIComponent(
-          `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'N/A'}\nTimeline: ${payload.timeline || 'N/A'}\nService: ${payload.service || 'General'}\n\n${payload.message}`
-        );
-        window.location.href = `mailto:qubithrs@gmail.com?subject=${subject}&body=${body}`;
-        showToast('Direct API unavailable here — opening your email client to send to qubithrs@gmail.com.', 'success');
-      };
-
       try {
         const endpoint = window.QUBITHRS_CONTACT_ENDPOINT || '/api/contact';
         const res = await fetch(endpoint, {
@@ -154,7 +166,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-        if (res.status === 404 || res.status === 405) {
+        if (!window.QUBITHRS_CONTACT_ENDPOINT && (res.status === 404 || res.status === 405)) {
           await submitToFormSubmit();
           showToast('Thank you. Your inquiry has been received. Our solutions team will respond within 24 hours.', 'success');
           form.reset();
@@ -168,20 +180,13 @@
         if (!window.QUBITHRS_CONTACT_ENDPOINT) {
           submitToFormSubmit().catch(() => {});
         }
-        showToast(`Inquiry received (${result.id}). Our solutions team will respond within 24 hours.`, 'success');
+        const reference = result.id ? ` (${result.id})` : '';
+        showToast(`Inquiry received${reference}. Our solutions team will respond within 24 hours.`, 'success');
         form.reset();
       } catch (err) {
-        if (!window.QUBITHRS_CONTACT_ENDPOINT && err instanceof TypeError) {
-          openMailtoFallback();
-          return;
-        }
-        try {
-          if (!window.QUBITHRS_CONTACT_ENDPOINT && err.message === 'Email relay submission failed') {
-            openMailtoFallback();
-            return;
-          }
-        } catch {}
-        showToast(err.message || 'Unable to send inquiry. Please email qubithrs@gmail.com.', 'error');
+        if (fallback) fallback.hidden = false;
+        showToast(err instanceof TypeError ? 'Connection failed. Try again or send by email.' :
+          err.message || 'Unable to send inquiry. Please email qubithrs@gmail.com.', 'error');
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
@@ -189,7 +194,9 @@
     });
   }
 
+  let hideToast;
   function showToast(message, type = 'success') {
+    clearTimeout(hideToast);
     let toast = document.getElementById('site-toast');
     if (!toast) {
       toast = document.createElement('div');
@@ -213,7 +220,8 @@
       font-size: 0.95rem;
       font-weight: 500;
       z-index: 9999;
-      max-width: 400px;
+      max-width: min(400px, calc(100vw - 48px));
+      overflow-wrap: anywhere;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -234,7 +242,7 @@
       toast.style.opacity = '1';
     });
 
-    setTimeout(() => {
+    hideToast = setTimeout(() => {
       toast.style.transform = 'translateY(100px)';
       toast.style.opacity = '0';
     }, 4500);

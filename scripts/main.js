@@ -17,20 +17,7 @@ function attachMobileCarouselDots(containerId, dotsId, cardSelector) {
 
   if (!dotsContainer) return;
 
-  const cards = container.querySelectorAll(cardSelector);
-  const isHorizontallyScrollable = cards.length > 1 && container.scrollWidth > container.clientWidth + 8;
-
-  if (!isHorizontallyScrollable) {
-    dotsContainer.innerHTML = '';
-    dotsContainer.style.display = 'none';
-    return;
-  }
-
-  dotsContainer.style.display = '';
-  dotsContainer.innerHTML = Array.from(cards).map((_, idx) => `
-    <button class="carousel-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}" aria-label="Go to slide ${idx + 1}"></button>
-  `).join('');
-
+  // Register even when the first render is a desktop grid.
   if (!container._hasCarouselResizeListener) {
     container._hasCarouselResizeListener = true;
     let resizeTimer = null;
@@ -42,6 +29,18 @@ function attachMobileCarouselDots(containerId, dotsId, cardSelector) {
     }, { passive: true });
   }
 
+  const cards = container.querySelectorAll(cardSelector);
+  const isHorizontallyScrollable = cards.length > 1 && container.scrollWidth > container.clientWidth + 8;
+  if (!isHorizontallyScrollable) {
+    dotsContainer.innerHTML = '';
+    dotsContainer.style.display = 'none';
+    return;
+  }
+
+  dotsContainer.style.display = '';
+  dotsContainer.innerHTML = Array.from(cards).map((_, idx) => `
+    <button class="carousel-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}" aria-label="Go to slide ${idx + 1}"></button>
+  `).join('');
   const dots = dotsContainer.querySelectorAll('.carousel-dot');
 
   dots.forEach((dot, idx) => {
@@ -1171,7 +1170,7 @@ function initNavigation() {
   const dropdownLinks = document.querySelectorAll('.dropdown-item');
 
   const currentPath = window.location.pathname.toLowerCase();
-  const isHomePage = currentPath === '/' || currentPath.endsWith('index.html') || currentPath === '';
+  const isHomePage = currentPath.endsWith('/') || currentPath.endsWith('/index.html');
 
   // Highlight active link based on current page
   const highlightPageLink = () => {
@@ -1303,14 +1302,13 @@ function initNavigation() {
       menuBtn.setAttribute('aria-expanded', 'true');
     }
     modal.setAttribute('aria-hidden', 'false');
+    modal.inert = false;
     if (window.innerWidth <= 768) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
     }
-    if (closeBtn) {
-      setTimeout(() => closeBtn.focus(), 60);
-    }
+    closeBtn?.focus({ preventScroll: true });
   };
 
   const closeModal = (restoreFocus = true) => {
@@ -1327,12 +1325,16 @@ function initNavigation() {
       const tgl = acc.querySelector('.drawer-accordion-toggle');
       if (tgl) tgl.setAttribute('aria-expanded', 'false');
     });
+    if (restoreFocus && menuBtn) menuBtn.focus();
+    modal.inert = true;
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (restoreFocus && menuBtn) menuBtn.focus();
   };
 
   if (menuBtn && modal) {
+    modal.inert = true;
+    modal.setAttribute('aria-label', 'Site navigation');
+    menuBtn.setAttribute('aria-controls', modal.id);
     modal.querySelectorAll('.drawer-accordion-toggle').forEach(toggle => {
       toggle.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1365,8 +1367,18 @@ function initNavigation() {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') {
         closeModal(true);
+      } else if (e.key === 'Tab') {
+        const controls = Array.from(modal.querySelectorAll('a[href], button:not(:disabled)'))
+          .filter(el => el.getClientRects().length);
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (document.activeElement === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
       }
     });
   }
@@ -1565,7 +1577,7 @@ function initCinematicSlideNav() {
   const alignHashSlide = () => {
     const hash = window.location.hash;
     if (hash && (hash.startsWith('#division-') || hash === '#home' || hash === '#closing')) {
-      const targetEl = document.querySelector(hash);
+      const targetEl = document.getElementById(hash.slice(1));
       if (targetEl) {
         const targetY = targetEl.getBoundingClientRect().top + window.pageYOffset;
         window.scrollTo({

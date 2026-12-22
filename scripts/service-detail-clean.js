@@ -774,6 +774,9 @@
     }
 
     const s = SERVICES_SPEC_DATA[serviceId];
+    const scopeUrl = `scope.html?service=${encodeURIComponent(serviceId)}`;
+    const drawerCTA = document.querySelector('.drawer-cta-btn');
+    if (drawerCTA) drawerCTA.href = scopeUrl;
     const currIdx = DIVISION_KEYS.indexOf(serviceId);
     const prevIdx = (currIdx - 1 + DIVISION_KEYS.length) % DIVISION_KEYS.length;
     const nextIdx = (currIdx + 1) % DIVISION_KEYS.length;
@@ -819,7 +822,7 @@
           <h1 class="clean-hero-title">${s.title}</h1>
           <p class="clean-hero-subtitle">${s.subtitle}</p>
           <div class="clean-hero-actions">
-            <a href="scope.html" class="btn-clean-primary">
+            <a href="${scopeUrl}" class="btn-clean-primary">
               <span>Scope your project</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
@@ -1015,7 +1018,7 @@
             Share your requirements with our engineering leads for a clear architectural outline, milestone plan, and scoped proposal within 1 business day.
           </p>
           <div class="clean-cta-actions">
-            <a href="scope.html" class="btn-clean-primary">
+            <a href="${scopeUrl}" class="btn-clean-primary">
               <span>Scope your project</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>

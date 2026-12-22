@@ -17,6 +17,11 @@
     const industryBtns = root.querySelectorAll('[data-scope-industry]');
     const deliverableBtns = root.querySelectorAll('[data-scope-deliverable]');
     const timelineBtns = root.querySelectorAll('[data-scope-timeline]');
+    const requested = new URLSearchParams(window.location.search).get('service');
+    if (Array.from(serviceBtns).some(btn => btn.dataset.scopeService === requested)) {
+      selected.services = new Set([requested]);
+      if (requested !== 'software-web') selected.deliverables.clear();
+    }
 
     const summaryServices = document.getElementById('summary-services');
     const summaryIndustry = document.getElementById('summary-industry');

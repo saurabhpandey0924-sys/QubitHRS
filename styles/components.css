@@ -4022,8 +4022,7 @@ html:has(.qh-slide) {
 .qh-slide {
   position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  /* A full viewport is a minimum. Stacked content must remain scrollable. */
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -4067,7 +4066,11 @@ html:has(.qh-slide) {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: #C2CCDA;
+}
+
+.qh-hero-slide .qh-slide-subtitle {
+  color: #E2E8F0;
 }
 
 .qh-hero-proof span {
@@ -4663,8 +4666,6 @@ body.qh-cinema-theme .menu-toggle-btn:hover .hamburger-line:nth-child(2) {
 @media (max-width: 768px) {
   .qh-slide {
     padding: 76px 0 60px 0;
-    height: 100vh;
-    height: 100dvh;
     min-height: 100vh;
     min-height: 100dvh;
     scroll-margin-top: 0 !important;
@@ -5531,7 +5532,7 @@ body.qh-dark-page .mission-vision-simple-grid .mv-statement {
   }
 
   /* Clear luminous gradient: top 50% lets video shine bright, bottom 50% guarantees text contrast */
-  .qh-slide-overlay {
+  .qh-slide:not(.qh-hero-slide) .qh-slide-overlay {
     background: linear-gradient(180deg,
         rgba(10, 10, 12, 0.35) 0%,
         rgba(10, 10, 12, 0.06) 25%,
@@ -5544,8 +5545,6 @@ body.qh-dark-page .mission-vision-simple-grid .mv-statement {
   .qh-slide {
     padding: 76px 0 calc(36px + env(safe-area-inset-bottom, 0px)) 0 !important;
     justify-content: flex-end !important;
-    height: 100vh !important;
-    height: 100dvh !important;
     min-height: 100vh !important;
     min-height: 100dvh !important;
   }
@@ -5631,7 +5630,7 @@ body.qh-dark-page .mission-vision-simple-grid .mv-statement {
 /* Landscape mobile optimization (when device is rotated horizontally) */
 @media (max-height: 520px) and (orientation: landscape) {
   .qh-slide {
-    padding: 56px 0 16px 0 !important;
+    padding: 76px 0 16px 0 !important;
   }
 
   .qh-slide-content {
@@ -5882,4 +5881,15 @@ body.qh-dark-page .advantage-summary-banner {
   .advantage-standard-val {
     text-align: left;
   }
+}
+
+#contact-fallback {
+  margin-top: 1rem;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+#contact-fallback a {
+  color: inherit;
+  text-decoration: underline;
 }

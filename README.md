@@ -116,7 +116,7 @@ Open `http://localhost:3000` in your browser.
 | `TRUST_PROXY` | `false` | Set `true` behind a trusted reverse proxy to read `X-Forwarded-For` |
 | `ALLOWED_ORIGINS` | `qubithrs.com`, `github.io`, `localhost` | Comma-separated CORS allowlist for `/api/*` |
 | `LEAD_WEBHOOK_URL` | unset | Optional webhook URL notified via `POST` JSON on new inquiries |
-| `window.QUBITHRS_CONTACT_ENDPOINT` | `/api/contact` | Optional frontend override for external API hosting (falls back to `mailto:qubithrs@gmail.com` on static hosts) |
+| `window.QUBITHRS_CONTACT_ENDPOINT` | `/api/contact` | A custom endpoint bypasses FormSubmit. With the default endpoint, static 404/405 responses use FormSubmit and successful API saves also request an email notification. If delivery fails, visitors can choose to send an email manually. |
 
 ---
 
