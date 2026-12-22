@@ -414,20 +414,30 @@
   display: flex !important;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: var(--radius-sm);
-  background: rgba(15, 23, 42, 0.05);
-  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: transparent;
+  border: none;
+  box-shadow: none;
   cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
   z-index: 10;
 }
 
-.menu-toggle-btn:hover {
-  background: rgba(15, 23, 42, 0.1);
-  border-color: rgba(15, 23, 42, 0.25);
-  transform: translateY(-1px);
+.menu-toggle-btn:hover,
+.menu-toggle-btn:focus,
+.menu-toggle-btn:active {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  opacity: 0.78;
+}
+
+.menu-toggle-btn:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.75);
+  outline-offset: 4px;
 }
 
 .nav-modal-backdrop {
@@ -4747,7 +4757,8 @@ body.qh-cinema-theme .qh-nav-actions {
 }
 
 .qh-hamburger-btn,
-body.qh-cinema-theme .menu-toggle-btn {
+body.qh-cinema-theme .menu-toggle-btn,
+body.qh-dark-page .menu-toggle-btn {
   display: flex !important;
   flex-direction: column;
   justify-content: center;
@@ -4766,9 +4777,21 @@ body.qh-cinema-theme .menu-toggle-btn {
 }
 
 .qh-hamburger-btn:hover,
-body.qh-cinema-theme .menu-toggle-btn:hover {
+.qh-hamburger-btn:active,
+body.qh-cinema-theme .menu-toggle-btn:hover,
+body.qh-dark-page .menu-toggle-btn:hover,
+body.qh-dark-page .menu-toggle-btn:focus,
+body.qh-dark-page .menu-toggle-btn:active {
   background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   opacity: 0.75;
+}
+
+.qh-hamburger-btn:focus-visible,
+body.qh-dark-page .menu-toggle-btn:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.75) !important;
+  outline-offset: 4px;
 }
 
 .qh-hamburger-btn .hamburger-line,
@@ -5366,9 +5389,11 @@ body.qh-dark-page .menu-toggle-btn .hamburger-line {
   background-color: var(--text-primary) !important;
 }
 
-body.qh-dark-page .menu-toggle-btn {
-  border-color: rgba(255, 255, 255, 0.16) !important;
-  background: rgba(255, 255, 255, 0.04) !important;
+body.qh-dark-page .menu-toggle-btn,
+body.qh-dark-page .menu-toggle-btn:hover {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 /* ==========================================================================
