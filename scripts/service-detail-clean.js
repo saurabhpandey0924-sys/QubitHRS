@@ -730,6 +730,8 @@
     const container = document.getElementById('service-detail-container');
     if (!container) return;
 
+    initAntigravity3DField();
+
     const lockedDivision = container.getAttribute('data-division');
     if (lockedDivision && hasOwn(SERVICES_SPEC_DATA, lockedDivision)) {
       renderCleanService(lockedDivision, false);
@@ -1382,6 +1384,241 @@
       window.removeEventListener('scroll', onWindowScroll);
       window.removeEventListener('resize', onResize);
     };
+  }
+
+  /* ------------------------------------------------------------------------
+     ANTIGRAVITY 3D INTERACTIVE MAGNETIC CAPSULE FIELD
+     ------------------------------------------------------------------------ */
+  function initAntigravity3DField() {
+    if (document.getElementById('clean-antigravity-canvas')) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'clean-antigravity-canvas';
+    canvas.className = 'clean-antigravity-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const palette = ['#60A5FA', '#38BDF8', '#818CF8', '#93C5FD', '#E2E8F0'];
+    const particles = [];
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let magnetRadius = 300;
+    let ringRadius = 138;
+    let magnetX = 0;
+    let magnetY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let lastPointerTime = 0;
+    let hasPointer = false;
+    let clickWaveR = 0;
+    let clickWaveActive = false;
+    let clickWaveX = 0;
+    let clickWaveY = 0;
+    let rafId = 0;
+    let lastTs = 0;
+    let scrollY = window.scrollY || 0;
+
+    function buildParticles() {
+      const count = width <= 768 ? 110 : 210;
+      particles.length = 0;
+      const spanW = width + 80;
+      const spanH = height + 80;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          ox: Math.random() * spanW - 40,
+          oy: Math.random() * spanH - 40,
+          z: Math.random() * 640 - 260,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.5) * 14,
+          angle: Math.random() * Math.PI * 2,
+          seed: Math.random() * Math.PI * 2,
+          colorIdx: i % palette.length,
+          len: 6 + Math.random() * 7
+        });
+      }
+    }
+
+    function resize() {
+      width = window.innerWidth || 1280;
+      height = window.innerHeight || 720;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      magnetRadius = width <= 768 ? 185 : 300;
+      ringRadius = width <= 768 ? 88 : 138;
+      if (!hasPointer) {
+        magnetX = width * 0.62;
+        magnetY = height * 0.42;
+        targetX = magnetX;
+        targetY = magnetY;
+      }
+      buildParticles();
+    }
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function renderFrame(dt, elapsedSec) {
+      ctx.clearRect(0, 0, width, height);
+
+      const now = performance.now();
+      const pointerIdle = !hasPointer || now - lastPointerTime > 2800;
+      if (pointerIdle) {
+        targetX = width * 0.5 + Math.sin(elapsedSec * 0.45) * width * 0.24;
+        targetY = height * 0.48 + Math.cos(elapsedSec * 0.33) * height * 0.16;
+      }
+
+      const followRate = Math.min(1, dt * 6.5);
+      magnetX += (targetX - magnetX) * followRate;
+      magnetY += (targetY - magnetY) * followRate;
+
+      if (clickWaveActive) {
+        clickWaveR += dt * 640;
+        if (clickWaveR > 540) {
+          clickWaveActive = false;
+        }
+      }
+
+      const spanW = width + 80;
+      const spanH = height + 80;
+      ctx.lineCap = 'round';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.ox += p.vx * dt;
+        p.oy += p.vy * dt;
+        p.angle += 0.18 * dt;
+
+        const scale = 680 / (680 + p.z);
+        const scrollShift = scrollY * (0.12 + scale * 0.16);
+        const bx = mod(p.ox + 40, spanW) - 40;
+        const by = mod(p.oy - scrollShift + 40, spanH) - 40;
+
+        const dx = bx - magnetX;
+        const dy = by - magnetY;
+        const dist = Math.hypot(dx, dy) || 0.001;
+
+        let px = bx;
+        let py = by;
+        let inf = 0;
+        let drawAngle = p.angle + Math.sin(elapsedSec * 0.8 + p.seed) * 0.35;
+
+        if (dist < magnetRadius) {
+          const raw = 1 - dist / magnetRadius;
+          inf = raw * raw * (3 - 2 * raw);
+          const ang = Math.atan2(dy, dx);
+          const targetR = ringRadius + Math.sin(elapsedSec * 2.4 + ang * 4 + p.seed) * 14;
+          const orbitAng = ang + elapsedSec * 0.32 * scale;
+          const rx = magnetX + Math.cos(orbitAng) * targetR;
+          const ry = magnetY + Math.sin(orbitAng) * targetR;
+          px = bx + (rx - bx) * inf * 0.74;
+          py = by + (ry - by) * inf * 0.74;
+
+          // Shortest angular blend toward radial field tangent
+          const targetAngle = ang;
+          let diff = targetAngle - drawAngle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          drawAngle += diff * inf;
+        }
+
+        if (clickWaveActive) {
+          const wdx = px - clickWaveX;
+          const wdy = py - clickWaveY;
+          const wDist = Math.hypot(wdx, wdy) || 1;
+          const band = Math.abs(wDist - clickWaveR);
+          if (band < 75) {
+            const push = (1 - band / 75) * 24 * (1 - clickWaveR / 540);
+            px += (wdx / wDist) * push;
+            py += (wdy / wDist) * push;
+          }
+        }
+
+        const capLen = p.len * scale * (1 + inf * 0.45);
+        const capWidth = (1.8 + scale * 1.35) * (1 + inf * 0.2);
+        const alpha = Math.min(0.86, 0.18 + scale * 0.24 + inf * 0.44);
+
+        const halfLen = capLen * 0.5;
+        const cosA = Math.cos(drawAngle);
+        const sinA = Math.sin(drawAngle);
+
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = palette[p.colorIdx];
+        ctx.lineWidth = capWidth;
+        ctx.beginPath();
+        ctx.moveTo(px - cosA * halfLen, py - sinA * halfLen);
+        ctx.lineTo(px + cosA * halfLen, py + sinA * halfLen);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function loop(ts) {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) * 0.001);
+      lastTs = ts;
+      renderFrame(dt, ts * 0.001);
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    resize();
+
+    if (prefersReducedMotion) {
+      renderFrame(0, 0);
+      window.addEventListener('resize', () => {
+        resize();
+        renderFrame(0, 0);
+      }, { passive: true });
+      return;
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      hasPointer = true;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      lastPointerTime = performance.now();
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+      hasPointer = true;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      lastPointerTime = performance.now();
+      clickWaveActive = true;
+      clickWaveR = 0;
+      clickWaveX = e.clientX;
+      clickWaveY = e.clientY;
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      scrollY = window.scrollY || 0;
+    }, { passive: true });
+
+    window.addEventListener('resize', resize, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !rafId) {
+        lastTs = 0;
+        rafId = window.requestAnimationFrame(loop);
+      }
+    });
+
+    rafId = window.requestAnimationFrame(loop);
   }
 
   // Auto-init
