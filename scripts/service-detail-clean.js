@@ -790,7 +790,20 @@
 
     document.title = `${s.title} | QUBITHRS Technology Solutions`;
 
-    // Construct the 10-Section Architecture
+    const techMidpoint = Math.ceil(s.technologies.length / 2);
+    const techRow1 = s.technologies.slice(0, techMidpoint);
+    const techRow2 = s.technologies.slice(techMidpoint);
+    const renderTechCards = list => list.map(t => `
+      <div class="clean-tech-card">
+        <div class="clean-tech-icon">${t.icon}</div>
+        <div class="clean-tech-info">
+          <span class="clean-tech-name">${t.name}</span>
+          <span class="clean-tech-cat">${t.category}</span>
+        </div>
+      </div>
+    `).join('');
+
+    // Construct Division Specification Architecture
     container.innerHTML = `
       <div class="clean-spec-wrapper">
         <!-- Top Back Nav & Division Controls -->
@@ -873,23 +886,24 @@
         </section>
 
         <!-- ========================================================
-             SECTION 4: TECHNOLOGIES (Technology Logo Grid)
+             SECTION 3: TECHNOLOGIES (Dual-Track Infinite Marquee)
              ======================================================== -->
         <section class="clean-block" id="service-technologies">
           <div class="clean-block-header">
             <h2 class="clean-block-title">Technologies & Frameworks</h2>
             <p class="clean-block-desc">Engineered exclusively with modern, battle-tested languages, databases, and cloud infrastructures.</p>
           </div>
-          <div class="clean-tech-grid">
-            ${s.technologies.map(t => `
-              <div class="clean-tech-card">
-                <div class="clean-tech-icon">${t.icon}</div>
-                <div class="clean-tech-info">
-                  <span class="clean-tech-name">${t.name}</span>
-                  <span class="clean-tech-cat">${t.category}</span>
-                </div>
-              </div>
-            `).join('')}
+          <div class="clean-tech-marquee-wrapper">
+            <div class="clean-tech-marquee-track track-left">
+              <div class="clean-tech-set">${renderTechCards(techRow1)}</div>
+              <div class="clean-tech-set" aria-hidden="true">${renderTechCards(techRow1)}</div>
+            </div>
+            ${techRow2.length ? `
+            <div class="clean-tech-marquee-track track-right">
+              <div class="clean-tech-set">${renderTechCards(techRow2)}</div>
+              <div class="clean-tech-set" aria-hidden="true">${renderTechCards(techRow2)}</div>
+            </div>
+            ` : ''}
           </div>
         </section>
 
