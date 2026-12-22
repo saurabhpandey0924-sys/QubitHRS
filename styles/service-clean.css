@@ -233,54 +233,7 @@ body.qh-dark-page {
   transform: scale(0.98);
 }
 
-/* Section 2: Overview & Metrics */
-.clean-overview-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: clamp(24px, 3vw, 32px);
-}
-
-.clean-overview-text {
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  margin: 0 0 24px 0;
-  max-width: 78ch;
-}
-
-.clean-metrics-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.clean-metric-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.clean-metric-val {
-  font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  font-weight: 500;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-}
-
-.clean-metric-lbl {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.01em;
-  color: var(--text-muted);
-}
-
-/* Section 3: What's Included (10 Service Cards) */
+/* Section 2: What's Included (10 Service Cards) */
 .clean-cards-grid-10 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));

@@ -823,7 +823,7 @@
               <span>Scope your project</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
-            <a href="#service-overview" class="btn-clean-ghost">
+            <a href="#service-whats-included" class="btn-clean-ghost">
               <span>Explore specifications</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>
             </a>
@@ -831,27 +831,7 @@
         </section>
 
         <!-- ========================================================
-             SECTION 2: OVERVIEW (Short introduction + key metrics)
-             ======================================================== -->
-        <section class="clean-block clean-overview-block" id="service-overview">
-          <div class="clean-block-header">
-            <h2 class="clean-block-title">Overview & Delivery Commitments</h2>
-          </div>
-          <div class="clean-overview-card">
-            <p class="clean-overview-text">${s.overview}</p>
-            <div class="clean-metrics-row">
-              ${s.metrics.map(m => `
-                <div class="clean-metric-item">
-                  <span class="clean-metric-val">${m.value}</span>
-                  <span class="clean-metric-lbl">${m.label}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================
-             SECTION 3: WHAT'S INCLUDED (Exactly 10 Service Cards)
+             SECTION 2: WHAT'S INCLUDED (Exactly 10 Service Cards)
              ======================================================== -->
         <section class="clean-block" id="service-whats-included">
           <div class="clean-block-header">
