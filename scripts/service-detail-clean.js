@@ -766,6 +766,7 @@
 
   let carouselCleanup = null;
   let capabilitiesCleanup = null;
+  let whySpotlightCleanup = null;
 
   const TECH_BRAND_LOGOS = {
     'Python': `<svg viewBox="0 0 100 100" fill="none"><g clip-path="url(#qh-py-clip)"><path fill="url(#qh-py-a)" d="M49.866 0c-4.08.02-7.973.367-11.4.974C28.368 2.757 26.537 6.49 26.537 13.376v9.092h23.856v3.03h-32.81c-6.934 0-13.005 4.168-14.904 12.098-2.191 9.086-2.288 14.758 0 24.246 1.695 7.063 5.745 12.095 12.68 12.095h8.203v-10.9c0-7.875 6.812-14.82 14.903-14.82h23.83c6.633 0 11.928-5.463 11.928-12.123V13.377c0-6.466-5.455-11.323-11.928-12.402-4.1-.682-8.352-.993-12.43-.974M36.964 7.314c2.464 0 4.477 2.046 4.477 4.562 0 2.505-2.013 4.53-4.477 4.53-2.473 0-4.476-2.025-4.476-4.53-.001-2.516 2.003-4.562 4.476-4.562"/><path fill="url(#qh-py-b)" d="M77.198 25.498v10.594c0 8.212-6.964 15.125-14.903 15.125h-23.83c-6.527 0-11.928 5.587-11.928 12.124V86.06c0 6.464 5.621 10.268 11.928 12.122 7.551 2.219 14.793 2.621 23.83 0 6.005-1.74 11.927-5.24 11.927-12.122v-9.094H50.394v-3.031h35.758c6.933 0 9.519-4.836 11.93-12.095 2.491-7.473 2.383-14.66 0-24.246-1.714-6.903-4.986-12.097-11.93-12.097zm-13.403 57.53c2.474 0 4.477 2.026 4.477 4.533 0 2.514-2.004 4.56-4.477 4.56-2.464 0-4.476-2.046-4.476-4.56 0-2.507 2.012-4.533 4.476-4.533"/></g><defs><linearGradient id="qh-py-a" x1="-1.392" x2="53.633" y1="2.844" y2="49.769" gradientUnits="userSpaceOnUse"><stop stop-color="#5a9fd4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="qh-py-b" x1="74.335" x2="54.603" y1="78.937" y2="51.265" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd43b"/><stop offset="1" stop-color="#ffe873"/></linearGradient><clipPath id="qh-py-clip"><path fill="#fff" d="M0 0h100v100H0z"/></clipPath></defs></svg>`,
@@ -1144,6 +1145,9 @@
 
     // Velocity-Skew Horizontal Momentum Rail for Engineering Capabilities
     initCapabilitiesVelocitySkew(container);
+
+    // Cursor Spotlight Border Trace for Why Choose QUBITHRS Bento Grid
+    initWhyChooseSpotlight(container);
 
     // Smooth scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1617,6 +1621,66 @@
       window.removeEventListener('pointercancel', onWindowPointerUp);
       window.removeEventListener('scroll', onWindowScroll);
       window.removeEventListener('resize', syncDots);
+    };
+  }
+
+  function initWhyChooseSpotlight(container) {
+    if (whySpotlightCleanup) {
+      whySpotlightCleanup();
+      whySpotlightCleanup = null;
+    }
+
+    const grid = container.querySelector('#service-why-choose-us .clean-why-grid');
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll('.clean-why-card'));
+    if (!cards.length) return;
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    let rafId = 0;
+    let clientX = -999;
+    let clientY = -999;
+
+    function updateSpotlight() {
+      rafId = 0;
+      const rects = cards.map(card => card.getBoundingClientRect());
+      for (let i = 0; i < cards.length; i++) {
+        const rect = rects[i];
+        cards[i].style.setProperty('--mx', `${(clientX - rect.left).toFixed(1)}px`);
+        cards[i].style.setProperty('--my', `${(clientY - rect.top).toFixed(1)}px`);
+      }
+    }
+
+    function onPointerMove(e) {
+      clientX = e.clientX;
+      clientY = e.clientY;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateSpotlight);
+      }
+    }
+
+    function onPointerLeave() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      clientX = -999;
+      clientY = -999;
+      for (let i = 0; i < cards.length; i++) {
+        cards[i].style.setProperty('--mx', '-999px');
+        cards[i].style.setProperty('--my', '-999px');
+      }
+    }
+
+    grid.addEventListener('pointermove', onPointerMove, { passive: true });
+    grid.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+    whySpotlightCleanup = () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      grid.removeEventListener('pointermove', onPointerMove);
+      grid.removeEventListener('pointerleave', onPointerLeave);
     };
   }
 

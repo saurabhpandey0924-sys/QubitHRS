@@ -579,7 +579,7 @@ body.qh-dark-page {
   margin: 0;
 }
 
-/* Section 6: Why Choose Us */
+/* Section 5: Why Choose Us (Linear / Vercel Cursor Spotlight Bento) */
 .clean-why-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -587,16 +587,58 @@ body.qh-dark-page {
 }
 
 .clean-why-card {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 24px;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform 0.28s var(--ease-standard);
+}
+
+.clean-why-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), rgba(96, 165, 250, 0.72), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  z-index: 2;
+}
+
+.clean-why-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgba(59, 130, 246, 0.09), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  z-index: 1;
+}
+
+.clean-why-grid:hover .clean-why-card::before,
+.clean-why-grid:hover .clean-why-card::after {
+  opacity: 1;
 }
 
 .clean-why-card:hover {
-  border-color: var(--border-medium);
+  border-color: rgba(96, 165, 250, 0.28);
   background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.clean-why-badge,
+.clean-why-title,
+.clean-why-desc {
+  position: relative;
+  z-index: 2;
 }
 
 .clean-why-badge {
@@ -610,6 +652,24 @@ body.qh-dark-page {
   justify-content: center;
   color: var(--accent-signal-ink);
   margin-bottom: 16px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.clean-why-card:hover .clean-why-badge {
+  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(59, 130, 246, 0.14);
+  color: #93C5FD;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clean-why-card::before,
+  .clean-why-card::after {
+    display: none;
+  }
+
+  .clean-why-card:hover {
+    transform: none;
+  }
 }
 
 .clean-why-title {
