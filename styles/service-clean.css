@@ -496,24 +496,58 @@ body.qh-dark-page {
   }
 }
 
-/* Section 5: Capabilities Grid */
-.clean-capabilities-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+/* Section 4: Capabilities Velocity-Skew Momentum Rail */
+.clean-cap-viewport {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.clean-cap-track {
+  display: flex;
+  align-items: stretch;
   gap: 16px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 14px 18px 22px;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.clean-cap-track::-webkit-scrollbar {
+  display: none;
+}
+
+.clean-cap-track.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .clean-cap-card {
+  flex: 0 0 clamp(290px, 31vw, 340px);
+  min-height: 204px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 24px;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform;
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .clean-cap-card:hover {
   border-color: var(--border-medium);
   background: var(--bg-card-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clean-cap-card {
+    transform: none !important;
+  }
 }
 
 .clean-cap-icon-box {
@@ -930,7 +964,15 @@ body.qh-dark-page {
     padding: 22px calc(50% - var(--clean-card-w) / 2) 30px;
   }
 
-  .clean-capabilities-grid,
+  .clean-cap-track {
+    gap: 14px;
+    padding: 12px 12px 18px;
+  }
+
+  .clean-cap-card {
+    flex: 0 0 min(80vw, 310px);
+  }
+
   .clean-why-grid,
   .clean-industries-grid {
     grid-template-columns: 1fr;

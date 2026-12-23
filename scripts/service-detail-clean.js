@@ -765,6 +765,7 @@
   }
 
   let carouselCleanup = null;
+  let capabilitiesCleanup = null;
 
   const TECH_BRAND_LOGOS = {
     'Python': `<svg viewBox="0 0 100 100" fill="none"><g clip-path="url(#qh-py-clip)"><path fill="url(#qh-py-a)" d="M49.866 0c-4.08.02-7.973.367-11.4.974C28.368 2.757 26.537 6.49 26.537 13.376v9.092h23.856v3.03h-32.81c-6.934 0-13.005 4.168-14.904 12.098-2.191 9.086-2.288 14.758 0 24.246 1.695 7.063 5.745 12.095 12.68 12.095h8.203v-10.9c0-7.875 6.812-14.82 14.903-14.82h23.83c6.633 0 11.928-5.463 11.928-12.123V13.377c0-6.466-5.455-11.323-11.928-12.402-4.1-.682-8.352-.993-12.43-.974M36.964 7.314c2.464 0 4.477 2.046 4.477 4.562 0 2.505-2.013 4.53-4.477 4.53-2.473 0-4.476-2.025-4.476-4.53-.001-2.516 2.003-4.562 4.476-4.562"/><path fill="url(#qh-py-b)" d="M77.198 25.498v10.594c0 8.212-6.964 15.125-14.903 15.125h-23.83c-6.527 0-11.928 5.587-11.928 12.124V86.06c0 6.464 5.621 10.268 11.928 12.122 7.551 2.219 14.793 2.621 23.83 0 6.005-1.74 11.927-5.24 11.927-12.122v-9.094H50.394v-3.031h35.758c6.933 0 9.519-4.836 11.93-12.095 2.491-7.473 2.383-14.66 0-24.246-1.714-6.903-4.986-12.097-11.93-12.097zm-13.403 57.53c2.474 0 4.477 2.026 4.477 4.533 0 2.514-2.004 4.56-4.477 4.56-2.464 0-4.476-2.046-4.476-4.56 0-2.507 2.012-4.533 4.476-4.533"/></g><defs><linearGradient id="qh-py-a" x1="-1.392" x2="53.633" y1="2.844" y2="49.769" gradientUnits="userSpaceOnUse"><stop stop-color="#5a9fd4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="qh-py-b" x1="74.335" x2="54.603" y1="78.937" y2="51.265" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd43b"/><stop offset="1" stop-color="#ffe873"/></linearGradient><clipPath id="qh-py-clip"><path fill="#fff" d="M0 0h100v100H0z"/></clipPath></defs></svg>`,
@@ -958,21 +959,30 @@
         </section>
 
         <!-- ========================================================
-             SECTION 5: CAPABILITIES (Feature Grid)
+             SECTION 4: CAPABILITIES (Velocity-Skew Horizontal Rail)
              ======================================================== -->
         <section class="clean-block" id="service-capabilities">
           <div class="clean-block-header">
             <h2 class="clean-block-title">Engineering Capabilities</h2>
             <p class="clean-block-desc">Built according to enterprise standards for high concurrency, zero-trust security, and horizontal scalability.</p>
           </div>
-          <div class="clean-capabilities-grid">
-            ${s.capabilities.map(cap => `
-              <div class="clean-cap-card">
-                <div class="clean-cap-icon-box">${cap.icon}</div>
-                <h3 class="clean-cap-title">${cap.title}</h3>
-                <p class="clean-cap-desc">${cap.desc}</p>
-              </div>
-            `).join('')}
+          <div class="clean-cap-viewport" id="clean-cap-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Engineering capabilities">
+            <div class="clean-cap-track" id="clean-cap-track">
+              ${s.capabilities.map((cap, idx) => `
+                <div class="clean-cap-card" data-cap-index="${idx}">
+                  <div class="clean-cap-icon-box">${cap.icon}</div>
+                  <h3 class="clean-cap-title">${cap.title}</h3>
+                  <p class="clean-cap-desc">${cap.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="clean-3d-footer">
+            <div class="clean-3d-dots" id="clean-cap-dots" role="tablist" aria-label="Select capability">
+              ${s.capabilities.map((_, idx) => `
+                <button type="button" class="clean-3d-dot${idx === 0 ? ' active' : ''}" data-cap-dot="${idx}" aria-label="Capability ${idx + 1}" aria-selected="${idx === 0 ? 'true' : 'false'}"></button>
+              `).join('')}
+            </div>
           </div>
         </section>
 
@@ -1132,6 +1142,9 @@
     // Horizontal 3D Scrolling Carousel for What's Included section
     initWhatsIncluded3DCarousel(container);
 
+    // Velocity-Skew Horizontal Momentum Rail for Engineering Capabilities
+    initCapabilitiesVelocitySkew(container);
+
     // Smooth scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1145,7 +1158,7 @@
     const section = container.querySelector('#service-whats-included');
     const viewport = container.querySelector('#clean-3d-viewport');
     const track = container.querySelector('#clean-3d-track');
-    const dots = Array.from(container.querySelectorAll('.clean-3d-dot'));
+    const dots = Array.from(container.querySelectorAll('#clean-3d-dots .clean-3d-dot'));
     const cards = Array.from(container.querySelectorAll('#clean-3d-track .clean-feature-card'));
 
     if (!section || !viewport || !track || !cards.length) return;
@@ -1381,6 +1394,229 @@
       window.removeEventListener('pointercancel', onWindowPointerUp);
       window.removeEventListener('scroll', onWindowScroll);
       window.removeEventListener('resize', onResize);
+    };
+  }
+
+  function initCapabilitiesVelocitySkew(container) {
+    if (capabilitiesCleanup) {
+      capabilitiesCleanup();
+      capabilitiesCleanup = null;
+    }
+
+    const section = container.querySelector('#service-capabilities');
+    const viewport = container.querySelector('#clean-cap-viewport');
+    const track = container.querySelector('#clean-cap-track');
+    const dots = Array.from(container.querySelectorAll('#clean-cap-dots .clean-3d-dot'));
+    const cards = Array.from(container.querySelectorAll('#clean-cap-track .clean-cap-card'));
+
+    if (!section || !viewport || !track || !cards.length) return;
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const total = cards.length;
+    let lastSL = track.scrollLeft;
+    let skewVal = 0;
+    let skewRafId = 0;
+    let momentumRafId = 0;
+    let scrubRafId = 0;
+    let scrubTarget = 0;
+    let manualOverride = false;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+    let lastPointerX = 0;
+    let velocityX = 0;
+
+    function syncDots() {
+      if (!dots.length || total <= 1) return;
+      const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+      const ratio = Math.max(0, Math.min(1, track.scrollLeft / maxScroll));
+      const activeIdx = Math.round(ratio * (total - 1));
+      dots.forEach((dot, i) => {
+        const on = i === activeIdx;
+        dot.classList.toggle('active', on);
+        dot.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    function applySkewFrame() {
+      skewRafId = 0;
+      skewVal *= 0.85;
+      if (Math.abs(skewVal) < 0.06) skewVal = 0;
+
+      if (!prefersReducedMotion) {
+        const transform = skewVal
+          ? `perspective(900px) skewX(${skewVal.toFixed(2)}deg) scaleY(${(1 - Math.abs(skewVal) * 0.004).toFixed(3)})`
+          : '';
+        for (let i = 0; i < cards.length; i++) {
+          cards[i].style.transform = transform;
+        }
+      }
+
+      if (skewVal !== 0) {
+        skewRafId = window.requestAnimationFrame(applySkewFrame);
+      }
+    }
+
+    function stepMomentum() {
+      momentumRafId = 0;
+      if (isDragging || Math.abs(velocityX) < 0.35) {
+        velocityX = 0;
+        return;
+      }
+      const prev = track.scrollLeft;
+      track.scrollLeft += velocityX;
+      velocityX *= 0.92;
+      if (track.scrollLeft === prev) {
+        velocityX = 0;
+        return;
+      }
+      momentumRafId = window.requestAnimationFrame(stepMomentum);
+    }
+
+    function stepScrub() {
+      scrubRafId = 0;
+      if (manualOverride || isDragging || prefersReducedMotion) return;
+      const diff = scrubTarget - track.scrollLeft;
+      if (Math.abs(diff) < 0.75) {
+        track.scrollLeft = scrubTarget;
+        syncDots();
+        return;
+      }
+      track.scrollLeft += diff * 0.14;
+      syncDots();
+      scrubRafId = window.requestAnimationFrame(stepScrub);
+    }
+
+    function onWindowScroll() {
+      if (manualOverride || isDragging || prefersReducedMotion) return;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startTop = vh * 0.78;
+      const endTop = -rect.height * 0.25;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const maxScrub = Math.min(maxScroll, maxScroll * 0.48);
+
+      if (rect.top > startTop) {
+        scrubTarget = 0;
+      } else if (rect.top < endTop) {
+        scrubTarget = maxScrub;
+      } else {
+        const p = Math.max(0, Math.min(1, (startTop - rect.top) / Math.max(1, startTop - endTop)));
+        scrubTarget = p * maxScrub;
+      }
+
+      if (!scrubRafId && Math.abs(scrubTarget - track.scrollLeft) > 1) {
+        scrubRafId = window.requestAnimationFrame(stepScrub);
+      }
+    }
+
+    function onTrackScroll() {
+      const delta = track.scrollLeft - lastSL;
+      lastSL = track.scrollLeft;
+      if (!prefersReducedMotion && Math.abs(delta) > 0.2) {
+        const nextSkew = Math.max(-13, Math.min(13, -delta * 0.32));
+        skewVal = Math.abs(nextSkew) > Math.abs(skewVal) ? nextSkew : skewVal * 0.5 + nextSkew * 0.5;
+        if (!skewRafId) {
+          skewRafId = window.requestAnimationFrame(applySkewFrame);
+        }
+      }
+      syncDots();
+    }
+
+    function onWheel(e) {
+      if (Math.abs(e.deltaX) > 2) {
+        manualOverride = true;
+      } else if (e.shiftKey && Math.abs(e.deltaY) > 0) {
+        e.preventDefault();
+        manualOverride = true;
+        track.scrollLeft += e.deltaY;
+      }
+    }
+
+    function onPointerDown(e) {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      isDragging = true;
+      manualOverride = true;
+      velocityX = 0;
+      if (momentumRafId) {
+        window.cancelAnimationFrame(momentumRafId);
+        momentumRafId = 0;
+      }
+      dragStartX = e.clientX;
+      lastPointerX = e.clientX;
+      dragStartScroll = track.scrollLeft;
+      track.classList.add('is-dragging');
+    }
+
+    function onWindowPointerMove(e) {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      velocityX = (lastPointerX - e.clientX) * 1.1;
+      lastPointerX = e.clientX;
+      track.scrollLeft = dragStartScroll - dx * 1.1;
+    }
+
+    function onWindowPointerUp() {
+      if (!isDragging) return;
+      isDragging = false;
+      track.classList.remove('is-dragging');
+      if (Math.abs(velocityX) > 1.2 && !prefersReducedMotion) {
+        momentumRafId = window.requestAnimationFrame(stepMomentum);
+      }
+    }
+
+    function onTouchStart() {
+      manualOverride = true;
+      velocityX = 0;
+    }
+
+    function scrollToCapDot(idx) {
+      manualOverride = true;
+      velocityX = 0;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const target = total > 1 ? (idx / (total - 1)) * maxScroll : 0;
+      track.scrollTo({ left: target, behavior: 'smooth' });
+    }
+
+    function onKeyDown(e) {
+      const step = Math.max(260, (cards[0].offsetWidth || 320) + 16);
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        manualOverride = true;
+        track.scrollBy({ left: step, behavior: 'smooth' });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        manualOverride = true;
+        track.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    }
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => scrollToCapDot(idx));
+    });
+
+    track.addEventListener('scroll', onTrackScroll, { passive: true });
+    track.addEventListener('wheel', onWheel, { passive: false });
+    track.addEventListener('pointerdown', onPointerDown);
+    track.addEventListener('touchstart', onTouchStart, { passive: true });
+    viewport.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointermove', onWindowPointerMove);
+    window.addEventListener('pointerup', onWindowPointerUp);
+    window.addEventListener('pointercancel', onWindowPointerUp);
+    window.addEventListener('scroll', onWindowScroll, { passive: true });
+    window.addEventListener('resize', syncDots, { passive: true });
+
+    syncDots();
+
+    capabilitiesCleanup = () => {
+      if (skewRafId) window.cancelAnimationFrame(skewRafId);
+      if (momentumRafId) window.cancelAnimationFrame(momentumRafId);
+      if (scrubRafId) window.cancelAnimationFrame(scrubRafId);
+      window.removeEventListener('pointermove', onWindowPointerMove);
+      window.removeEventListener('pointerup', onWindowPointerUp);
+      window.removeEventListener('pointercancel', onWindowPointerUp);
+      window.removeEventListener('scroll', onWindowScroll);
+      window.removeEventListener('resize', syncDots);
     };
   }
 
