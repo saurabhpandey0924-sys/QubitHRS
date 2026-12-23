@@ -387,7 +387,6 @@ body.qh-dark-page {
 }
 
 .clean-cap-icon-box svg,
-.clean-why-badge svg,
 .clean-ind-icon-wrap svg {
   width: 18px;
   height: 18px;
@@ -634,31 +633,10 @@ body.qh-dark-page {
   transform: translateY(-2px);
 }
 
-.clean-why-badge,
 .clean-why-title,
 .clean-why-desc {
   position: relative;
   z-index: 2;
-}
-
-.clean-why-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent-signal-ink);
-  margin-bottom: 16px;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.clean-why-card:hover .clean-why-badge {
-  border-color: rgba(96, 165, 250, 0.4);
-  background: rgba(59, 130, 246, 0.14);
-  color: #93C5FD;
 }
 
 @media (prefers-reduced-motion: reduce) {

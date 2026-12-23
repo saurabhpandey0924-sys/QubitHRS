@@ -998,9 +998,6 @@
           <div class="clean-why-grid">
             ${s.whyChooseUs.map(benefit => `
               <div class="clean-why-card">
-                <div class="clean-why-badge">
-                  <span class="clean-why-icon">${benefit.icon}</span>
-                </div>
                 <h3 class="clean-why-title">${benefit.title}</h3>
                 <p class="clean-why-desc">${benefit.desc}</p>
               </div>
