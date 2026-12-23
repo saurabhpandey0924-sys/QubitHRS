@@ -771,11 +771,26 @@
   let processTimelineCleanup = null;
 
   const PROCESS_MEDIA_MAP = {
-    'data-analytics': 'assets/images/division-01-analytics-hero.jpg',
-    'ai-automation': 'assets/images/project-ai.jpg',
-    'software-web': 'assets/images/project-fintech.jpg',
-    'cloud-devops': 'assets/images/project-api.jpg',
-    'cybersecurity-defense': 'assets/images/project-cybersecurity.jpg',
+    'data-analytics': {
+      video: 'assets/videos/division-05-api-integration.mp4',
+      poster: 'assets/images/division-01-analytics-hero.jpg',
+    },
+    'ai-automation': {
+      video: 'assets/videos/division-03-ai-automation.mp4',
+      poster: 'assets/images/project-ai.jpg',
+    },
+    'software-web': {
+      video: 'assets/videos/division-01-web-dev.mp4',
+      poster: 'assets/images/project-fintech.jpg',
+    },
+    'cloud-devops': {
+      video: 'assets/videos/division-02-saas-cloud.mp4',
+      poster: 'assets/images/project-api.jpg',
+    },
+    'cybersecurity-defense': {
+      video: 'assets/videos/division-06-cybersecurity.mp4',
+      poster: 'assets/images/project-cybersecurity.jpg',
+    },
   };
 
   function buildTimelineWords(text) {
@@ -965,7 +980,9 @@
     const processSteps = (s.processSteps || []).map((st, idx) => ({ ...st, idx }));
     const topProcessSteps = processSteps.filter(st => st.idx % 2 === 0);
     const bottomProcessSteps = processSteps.filter(st => st.idx % 2 === 1);
-    const processImg = s.heroImage || PROCESS_MEDIA_MAP[s.id] || 'assets/images/division-01-analytics-hero.jpg';
+    const fallbackMedia = PROCESS_MEDIA_MAP[s.id] || PROCESS_MEDIA_MAP['data-analytics'];
+    const processVideo = fallbackMedia.video;
+    const processPoster = s.heroImage || fallbackMedia.poster;
 
     // Construct Division Specification Architecture
     container.innerHTML = `
@@ -1187,7 +1204,21 @@
           <div class="htl-sticky">
             <div class="htl-slider" data-htl-slider>
               <div class="htl-media-card">
-                <img src="${escapeHtml(processImg)}" alt="${escapeHtml(s.title)} workflow visualization" class="htl-media-img" loading="lazy" decoding="async" draggable="false" />
+                <video
+                  class="htl-media-img"
+                  data-htl-video
+                  muted
+                  loop
+                  playsinline
+                  autoplay
+                  preload="metadata"
+                  disablepictureinpicture
+                  disableremoteplayback
+                  poster="${escapeHtml(processPoster)}"
+                  aria-label="${escapeHtml(s.title)} workflow preview video"
+                >
+                  <source src="${escapeHtml(processVideo)}" type="video/mp4" />
+                </video>
                 <div class="htl-media-caption">
                   <span class="htl-media-kicker">${escapeHtml(s.badge || s.title)}</span>
                   <span class="htl-media-count">01 — 0${processSteps.length} Phases</span>
@@ -2204,6 +2235,7 @@
     const sticky = section.querySelector('.htl-sticky');
     const slider = section.querySelector('[data-htl-slider]');
     const spineFill = section.querySelector('[data-htl-spine-fill]');
+    const mediaVideo = section.querySelector('[data-htl-video]');
     if (!sticky || !slider || !spineFill) return;
 
     const stepModels = Array.from(section.querySelectorAll('[data-htl-step]'))
@@ -2313,6 +2345,13 @@
       const e = entries[0];
       if (!e) return;
       live = e.isIntersecting;
+      if (mediaVideo) {
+        if (live && !reduce) {
+          mediaVideo.play().catch(() => {});
+        } else {
+          mediaVideo.pause();
+        }
+      }
       if (live) requestUpdate();
     });
     io.observe(section);
@@ -2330,10 +2369,14 @@
     measure();
     smoothP = readProgress();
     applyFrame(smoothP);
+    if (mediaVideo && reduce) {
+      mediaVideo.pause();
+    }
 
     processTimelineCleanup = () => {
       live = false;
       if (raf) window.cancelAnimationFrame(raf);
+      if (mediaVideo) mediaVideo.pause();
       io.disconnect();
       if (ro) ro.disconnect();
       window.removeEventListener('scroll', requestUpdate);
