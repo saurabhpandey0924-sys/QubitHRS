@@ -12,28 +12,6 @@ body.qh-dark-page {
   overflow-x: hidden;
 }
 
-.clean-antigravity-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  display: block;
-}
-
-body.qh-dark-page main#service-detail-container {
-  background: transparent !important;
-  background-color: transparent !important;
-  position: relative;
-  z-index: 2;
-}
-
-body.qh-dark-page .footer {
-  position: relative;
-  z-index: 2;
-}
-
 .clean-spec-wrapper {
   max-width: 1120px;
   margin: 0 auto;
