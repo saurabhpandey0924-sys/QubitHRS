@@ -767,6 +767,7 @@
   let carouselCleanup = null;
   let capabilitiesCleanup = null;
   let whyStepperCleanup = null;
+  let faqAccordionCleanup = null;
 
   /*
    * Technical line-art vectors for Why Choose QUBITHRS interactive ProcessStepper.
@@ -1189,28 +1190,14 @@
         </section>
 
         <!-- ========================================================
-             SECTION 9: FAQS (Interactive Accordion)
+             SECTION 9: FAQS (Liquid Glass Accordion)
              ======================================================== -->
         <section class="clean-block" id="service-faqs">
           <div class="clean-block-header">
             <h2 class="clean-block-title">Frequently Asked Questions</h2>
             <p class="clean-block-desc">Direct answers regarding timelines, intellectual property, pricing, and post-launch support.</p>
           </div>
-          <div class="clean-faq-list">
-            ${s.faqs.map((faq, i) => `
-              <div class="clean-faq-item ${i === 0 ? 'open' : ''}">
-                <button type="button" class="clean-faq-header" aria-expanded="${i === 0 ? 'true' : 'false'}">
-                  <span class="clean-faq-question">${faq.q}</span>
-                  <span class="clean-faq-toggle-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                  </span>
-                </button>
-                <div class="clean-faq-body">
-                  <p class="clean-faq-answer">${faq.a}</p>
-                </div>
-              </div>
-            `).join('')}
-          </div>
+          <div class="clean-faq-list" data-liquid-faqs></div>
         </section>
 
         <!-- ========================================================
@@ -1253,25 +1240,31 @@
       });
     });
 
-    // FAQs Accordion Interactive Toggle Handler
-    const faqItems = container.querySelectorAll('.clean-faq-item');
-    faqItems.forEach(item => {
-      const header = item.querySelector('.clean-faq-header');
-      if (header) {
-        header.addEventListener('click', () => {
-          const isOpen = item.classList.contains('open');
-          faqItems.forEach(other => {
-            other.classList.remove('open');
-            const otherBtn = other.querySelector('.clean-faq-header');
-            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
-          });
-          if (!isOpen) {
-            item.classList.add('open');
-            header.setAttribute('aria-expanded', 'true');
-          }
-        });
-      }
-    });
+    // FAQs Liquid Glass Accordion ("Spillway" WebGL + CSS fallback)
+    if (faqAccordionCleanup) {
+      faqAccordionCleanup();
+      faqAccordionCleanup = null;
+    }
+    const faqHost = container.querySelector('#service-faqs [data-liquid-faqs]');
+    if (faqHost && typeof window.mountLiquidAccordion === 'function') {
+      faqAccordionCleanup = window.mountLiquidAccordion(faqHost, {
+        items: s.faqs,
+        defaultOpen: 0,
+        collapsible: true,
+        tone: 'dark',
+        sound: false,
+        headingLevel: 3,
+      });
+    } else if (faqHost) {
+      faqHost.innerHTML = s.faqs.map((faq, i) => `
+        <div class="nimbus-faq" data-tone="dark" data-gl="off">
+          <div class="nf-item" data-open="${i === 0 ? 'true' : 'false'}">
+            <h3 class="nf-h"><button type="button" class="nf-q" aria-expanded="${i === 0 ? 'true' : 'false'}"><span class="nf-qt">${escapeHtml(faq.q)}</span><span class="nf-ico" aria-hidden="true"></span></button></h3>
+            <div class="nf-panel"><div class="nf-inner"><div class="nf-a"><p>${escapeHtml(faq.a)}</p></div></div></div>
+          </div>
+        </div>
+      `).join('');
+    }
 
     // Horizontal 3D Scrolling Carousel for What's Included section
     initWhatsIncluded3DCarousel(container);

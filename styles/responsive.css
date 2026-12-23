@@ -699,72 +699,14 @@ canvas {
   }
 
 
-  /* FAQ Mobile Horizontal Side-Scroll Carousel (Swipeable Question Cards) */
+  /* FAQ Container stays vertical for Liquid Glass Accordion on mobile */
   #faq-container,
   .faqs-container {
-    display: flex !important;
-    flex-direction: row !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-    gap: 16px !important;
-    padding: 12px 16px 20px 16px !important;
-    margin-left: -16px !important;
-    margin-right: -16px !important;
-    scrollbar-width: none !important;
-    scroll-padding: 0 16px !important;
-  }
-
-  #faq-container::-webkit-scrollbar,
-  .faqs-container::-webkit-scrollbar {
-    display: none !important;
-  }
-
-  .faq-item {
-    flex: 0 0 calc(100vw - 52px) !important;
-    max-width: 360px !important;
-    min-width: 280px !important;
-    scroll-snap-align: center !important;
-    scroll-snap-stop: always !important;
-    padding: 26px 22px !important;
-    border-radius: var(--radius-lg) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border-subtle) !important;
-    box-shadow: none !important;
-    min-height: 240px !important;
-    cursor: default !important;
-  }
-
-  .faq-item .faq-question-btn {
-    padding: 0 !important;
-    border-bottom: 1px solid var(--border-subtle) !important;
-    padding-bottom: 14px !important;
-    margin-bottom: 14px !important;
-    font-size: 1.05rem !important;
-    font-weight: 600 !important;
-    color: var(--text-primary) !important;
-    text-align: left !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-  }
-
-  .faq-item .faq-answer {
     display: block !important;
-    max-height: none !important;
-    opacity: 1 !important;
+    width: 100% !important;
+    overflow: visible !important;
     padding: 0 !important;
-    font-size: 0.94rem !important;
-    line-height: 1.65 !important;
-    color: var(--text-secondary) !important;
-  }
-
-  .faq-item .faq-icon {
-    display: none !important;
+    margin: 0 auto !important;
   }
 
   /* Testimonials Mobile Horizontal Side-Scroll Carousel */

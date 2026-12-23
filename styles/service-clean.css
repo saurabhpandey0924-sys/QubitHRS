@@ -1328,88 +1328,11 @@ body.qh-dark-page {
   margin: 0;
 }
 
-/* Section 9: FAQs Accordion */
+/* Section 9: FAQs (Liquid Glass Accordion host) */
 .clean-faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  width: 100%;
   max-width: 880px;
   margin: 0 auto;
-}
-
-.clean-faq-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.clean-faq-item.open {
-  border-color: var(--border-medium);
-  background: var(--bg-card-hover);
-}
-
-.clean-faq-header {
-  width: 100%;
-  background: none;
-  border: none;
-  padding: 20px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  text-align: left;
-  cursor: pointer;
-  color: var(--text-primary);
-  font-family: var(--font-heading);
-}
-
-.clean-faq-question {
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.45;
-  padding-right: 16px;
-  color: var(--text-primary);
-}
-
-.clean-faq-toggle-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-secondary);
-  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
-  flex-shrink: 0;
-}
-
-.clean-faq-item.open .clean-faq-toggle-icon {
-  transform: rotate(45deg);
-  background: rgba(238, 240, 245, 0.12);
-  color: var(--text-primary);
-}
-
-.clean-faq-body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height var(--transition-smooth), padding var(--transition-smooth);
-  padding: 0 24px;
-}
-
-.clean-faq-item.open .clean-faq-body {
-  max-height: 360px;
-  padding: 0 24px 20px 24px;
-}
-
-.clean-faq-answer {
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--text-secondary);
-  margin: 0;
 }
 
 /* Section 10: Final CTA Box */

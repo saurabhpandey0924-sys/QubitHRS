@@ -1124,7 +1124,19 @@ function renderFAQs(faqs) {
   const container = document.getElementById('faq-container');
   if (!container) return;
 
-  container.innerHTML = faqs.map((f, index) => `
+  if (typeof window.mountLiquidAccordion === 'function') {
+    window.mountLiquidAccordion(container, {
+      items: faqs || [],
+      defaultOpen: 0,
+      collapsible: true,
+      tone: 'dark',
+      sound: false,
+      headingLevel: 3,
+    });
+    return;
+  }
+
+  container.innerHTML = (faqs || []).map((f, index) => `
     <div class="faq-item reveal ${index === 0 ? 'open' : ''}">
       <button class="faq-question-btn" type="button" aria-expanded="${index === 0 ? 'true' : 'false'}">
         <span>${f.q}</span>
@@ -1136,7 +1148,6 @@ function renderFAQs(faqs) {
     </div>
   `).join('');
 
-  // Accordion toggle click handler
   const items = container.querySelectorAll('.faq-item');
   items.forEach(item => {
     const btn = item.querySelector('.faq-question-btn');
@@ -1152,8 +1163,6 @@ function renderFAQs(faqs) {
       }
     });
   });
-
-  attachMobileCarouselDots('faq-container', 'faq-carousel-dots', '.faq-item');
 }
 
 function renderAbout(about) {
