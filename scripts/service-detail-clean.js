@@ -770,6 +770,7 @@
   let faqAccordionCleanup = null;
   let processTimelineCleanup = null;
   let hero3dCleanup = null;
+  let ctaVideoCleanup = null;
 
   const PROCESS_MEDIA_MAP = {
     'data-analytics': {
@@ -1333,26 +1334,33 @@
              SECTION 10: CTA (Final Contact & Project Kickoff)
              ======================================================== -->
         <section class="clean-cta-box" id="service-cta">
-          <div class="clean-cta-badge">Project Kickoff</div>
-          <h2 class="clean-cta-title">Ready to engineer your solution?</h2>
-          <p class="clean-cta-subtitle">
-            Share your requirements with our engineering leads for a clear architectural outline, milestone plan, and scoped proposal within 1 business day.
-          </p>
-          <div class="clean-cta-actions">
-            <a href="scope.html" class="btn-clean-primary">
-              <span>Scope your project</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <a href="mailto:qubithrs@gmail.com" class="clean-cta-email-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <span>qubithrs@gmail.com</span>
-            </a>
-          </div>
-          <div class="clean-cta-trust-row">
-            <span class="clean-trust-pill">&bull; 1 business day response</span>
-            <span class="clean-trust-pill">&bull; Full IP ownership transfer</span>
-            <span class="clean-trust-pill">&bull; Milestone-based scope</span>
-            <span class="clean-trust-pill">&bull; 30-day handover support</span>
+          <video class="clean-cta-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+            disablepictureinpicture disableremoteplayback>
+            <source src="assets/videos/cta-builders-stage.mp4" type="video/mp4">
+          </video>
+          <div class="clean-cta-scrim" aria-hidden="true"></div>
+          <div class="clean-cta-content">
+            <div class="clean-cta-badge">Project Kickoff</div>
+            <h2 class="clean-cta-title">Ready to engineer your solution?</h2>
+            <p class="clean-cta-subtitle">
+              Share your requirements with our engineering leads for a clear architectural outline, milestone plan, and scoped proposal within 1 business day.
+            </p>
+            <div class="clean-cta-actions">
+              <a href="scope.html" class="btn-clean-primary">
+                <span>Scope your project</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="mailto:qubithrs@gmail.com" class="clean-cta-email-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>qubithrs@gmail.com</span>
+              </a>
+            </div>
+            <div class="clean-cta-trust-row">
+              <span class="clean-trust-pill">&bull; 1 business day response</span>
+              <span class="clean-trust-pill">&bull; Full IP ownership transfer</span>
+              <span class="clean-trust-pill">&bull; Milestone-based scope</span>
+              <span class="clean-trust-pill">&bull; 30-day handover support</span>
+            </div>
           </div>
         </section>
       </div>
@@ -1417,8 +1425,64 @@
     // Horizontal Scroll-Scrubbed 7-Step Timeline (Hyperiux Vault port)
     initProcessTimeline(container);
 
+    // Ambient Builders Stage Video inside Section 10 CTA
+    initCtaVideo(container);
+
     // Smooth scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function initCtaVideo(container) {
+    if (ctaVideoCleanup) {
+      ctaVideoCleanup();
+      ctaVideoCleanup = null;
+    }
+
+    const ctaBox = container.querySelector('#service-cta');
+    const vid = ctaBox ? ctaBox.querySelector('video.clean-cta-video') : null;
+    if (!ctaBox || !vid) return;
+
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.setAttribute('playsinline', 'true');
+    vid.setAttribute('webkit-playsinline', 'true');
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    if (reduce || saveData) {
+      vid.removeAttribute('autoplay');
+      vid.pause();
+      return;
+    }
+
+    const safePlay = () => {
+      vid.muted = true;
+      vid.defaultMuted = true;
+      const p = vid.play();
+      if (p !== undefined) {
+        p.catch(() => {
+          vid.addEventListener('canplay', () => vid.play().catch(() => {}), { once: true });
+        });
+      }
+    };
+
+    let io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(entries => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) safePlay();
+        else vid.pause();
+      }, { threshold: 0.1 });
+      io.observe(ctaBox);
+    } else {
+      safePlay();
+    }
+
+    ctaVideoCleanup = () => {
+      if (io) io.disconnect();
+      vid.pause();
+    };
   }
 
   function initWhatsIncluded3DCarousel(container) {
