@@ -768,6 +768,40 @@
   let capabilitiesCleanup = null;
   let whyStepperCleanup = null;
   let faqAccordionCleanup = null;
+  let processTimelineCleanup = null;
+
+  const PROCESS_MEDIA_MAP = {
+    'data-analytics': 'assets/images/division-01-analytics-hero.jpg',
+    'ai-automation': 'assets/images/project-ai.jpg',
+    'software-web': 'assets/images/project-fintech.jpg',
+    'cloud-devops': 'assets/images/project-api.jpg',
+    'cybersecurity-defense': 'assets/images/project-cybersecurity.jpg',
+  };
+
+  function buildTimelineWords(text) {
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    return words
+      .map((word, idx) => `<span class="htl-w-mask"><span class="htl-w-in">${escapeHtml(word)}${idx < words.length - 1 ? ' ' : ''}</span></span>`)
+      .join('');
+  }
+
+  function renderTimelineStepCard(step, idx, isTop) {
+    return `
+      <div class="htl-item ${isTop ? 'htl-item-top' : 'htl-item-bottom'}" data-htl-step="${idx}">
+        <div class="htl-stem ${isTop ? 'htl-stem-top' : 'htl-stem-bottom'}" aria-hidden="true">
+          ${isTop ? '<span class="htl-dot"></span><span class="htl-bar"></span>' : '<span class="htl-bar"></span><span class="htl-dot"></span>'}
+        </div>
+        <div class="htl-copy">
+          <div class="htl-eyebrow">
+            <span>Step ${escapeHtml(step.step)}</span>
+            <span class="htl-phase-pill">${escapeHtml(step.duration)}</span>
+          </div>
+          <h3 class="htl-step-heading">${buildTimelineWords(step.title)}</h3>
+          <p class="htl-step-copy">${buildTimelineWords(step.desc)}</p>
+        </div>
+      </div>
+    `;
+  }
 
   /*
    * Technical line-art vectors for Why Choose QUBITHRS interactive ProcessStepper.
@@ -928,6 +962,10 @@
     const whySteps = s.whyChooseUs || [];
     const stepperUid = `qh-ps-${s.id}`;
     const stepperStepLen = 54;
+    const processSteps = (s.processSteps || []).map((st, idx) => ({ ...st, idx }));
+    const topProcessSteps = processSteps.filter(st => st.idx % 2 === 0);
+    const bottomProcessSteps = processSteps.filter(st => st.idx % 2 === 1);
+    const processImg = s.heroImage || PROCESS_MEDIA_MAP[s.id] || 'assets/images/division-01-analytics-hero.jpg';
 
     // Construct Division Specification Architecture
     container.innerHTML = `
@@ -1143,30 +1181,48 @@
         </section>
 
         <!-- ========================================================
-             SECTION 7: DEVELOPMENT PROCESS (7-Step Timeline)
+             SECTION 7: DEVELOPMENT PROCESS (Horizontal Scroll-Scrubbed Timeline)
              ======================================================== -->
-        <section class="clean-block" id="service-process">
-          <div class="clean-block-header">
-            <h2 class="clean-block-title">7-Step Development Process</h2>
-            <p class="clean-block-desc">A structured, transparent engineering methodology from kickoff to production handover.</p>
-          </div>
-          <div class="clean-timeline-track">
-            ${s.processSteps.map((step, idx) => `
-              <div class="clean-timeline-step">
-                <div class="clean-step-indicator">
-                  <span class="clean-step-num">${step.step}</span>
-                  ${idx < s.processSteps.length - 1 ? '<span class="clean-step-line"></span>' : ''}
-                </div>
-                <div class="clean-step-content">
-                  <div class="clean-step-meta">
-                    <span class="clean-step-tag">Step ${step.step}</span>
-                    <span class="clean-step-duration">${step.duration}</span>
-                  </div>
-                  <h3 class="clean-step-title">${step.title}</h3>
-                  <p class="clean-step-desc">${step.desc}</p>
+        <section class="clean-block clean-block-process" id="service-process">
+          <div class="htl-sticky">
+            <div class="htl-slider" data-htl-slider>
+              <div class="htl-media-card">
+                <img src="${escapeHtml(processImg)}" alt="${escapeHtml(s.title)} workflow visualization" class="htl-media-img" loading="lazy" decoding="async" draggable="false" />
+                <div class="htl-media-caption">
+                  <span class="htl-media-kicker">${escapeHtml(s.badge || s.title)}</span>
+                  <span class="htl-media-count">01 — 0${processSteps.length} Phases</span>
                 </div>
               </div>
-            `).join('')}
+
+              <div class="htl-board" data-htl-board>
+                <div class="htl-spine" aria-hidden="true">
+                  <span class="htl-spine-cap"></span>
+                  <div class="htl-spine-rail">
+                    <span class="htl-spine-fill" data-htl-spine-fill></span>
+                  </div>
+                  <span class="htl-spine-cap"></span>
+                </div>
+
+                <div class="htl-row htl-row-top">
+                  <div class="htl-intro-top">
+                    <h2 class="htl-title">7-Step<br/>Development<br/>Process</h2>
+                  </div>
+                  <div class="htl-items htl-items-top">
+                    ${topProcessSteps.map(step => renderTimelineStepCard(step, step.idx, true)).join('')}
+                  </div>
+                </div>
+
+                <div class="htl-row htl-row-bottom">
+                  <div class="htl-intro-bottom">
+                    <p class="htl-period">Phase 01 — Phase 0${processSteps.length}</p>
+                    <p class="htl-lead">A structured, transparent engineering methodology from kickoff to production handover.</p>
+                  </div>
+                  <div class="htl-items htl-items-bottom">
+                    ${bottomProcessSteps.map(step => renderTimelineStepCard(step, step.idx, false)).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1274,6 +1330,9 @@
 
     // Interactive Scroll-Driven Process Stepper for Why Choose QUBITHRS
     initWhyProcessStepper(container, whySteps, stepperUid);
+
+    // Horizontal Scroll-Scrubbed 7-Step Timeline (Hyperiux Vault port)
+    initProcessTimeline(container);
 
     // Smooth scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2130,6 +2189,155 @@
       dotHandlers.forEach(([btn, fn]) => btn.removeEventListener('click', fn));
       leaveTimers.forEach(timer => clearTimeout(timer));
       leaveTimers.clear();
+    };
+  }
+
+  function initProcessTimeline(container) {
+    if (processTimelineCleanup) {
+      processTimelineCleanup();
+      processTimelineCleanup = null;
+    }
+
+    const section = container.querySelector('#service-process');
+    if (!section) return;
+
+    const sticky = section.querySelector('.htl-sticky');
+    const slider = section.querySelector('[data-htl-slider]');
+    const spineFill = section.querySelector('[data-htl-spine-fill]');
+    if (!sticky || !slider || !spineFill) return;
+
+    const stepModels = Array.from(section.querySelectorAll('[data-htl-step]'))
+      .sort((a, b) => Number(a.getAttribute('data-htl-step')) - Number(b.getAttribute('data-htl-step')))
+      .map((el, idx) => ({
+        idx,
+        bar: el.querySelector('.htl-bar'),
+        dot: el.querySelector('.htl-dot'),
+        words: Array.from(el.querySelectorAll('.htl-w-in')),
+      }));
+
+    if (!stepModels.length) return;
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+    const easeOut = t => 1 - Math.pow(1 - t, 2.5);
+
+    let maxSlidePx = 0;
+    let smoothP = 0;
+    let targetP = 0;
+    let raf = 0;
+    let live = true;
+
+    function measure() {
+      maxSlidePx = Math.max(0, slider.scrollWidth - sticky.clientWidth);
+    }
+
+    function readProgress() {
+      const rect = section.getBoundingClientRect();
+      const scrollRange = Math.max(1, rect.height - window.innerHeight);
+      return clamp(-rect.top / scrollRange, 0, 1);
+    }
+
+    function applyFrame(p) {
+      slider.style.transform = `translate3d(${(-p * maxSlidePx).toFixed(2)}px, 0, 0)`;
+
+      const lineRatio = reduce ? 1 : clamp(Math.max(0.02, p / 0.88), 0, 1);
+      spineFill.style.width = `${(lineRatio * 100).toFixed(2)}%`;
+
+      const count = stepModels.length;
+      const isCompact = window.innerWidth < 680;
+      const span = isCompact ? 0.24 : 0.22;
+      const stride = (0.86 - span) / Math.max(1, count - 1);
+
+      for (let i = 0; i < count; i++) {
+        const m = stepModels[i];
+        if (reduce) {
+          if (m.bar) m.bar.style.transform = 'scaleY(1)';
+          if (m.dot) m.dot.style.transform = 'scale(1)';
+          for (let w = 0; w < m.words.length; w++) {
+            m.words[w].style.transform = 'translate3d(0, 0, 0)';
+            m.words[w].style.opacity = '1';
+          }
+          continue;
+        }
+
+        const start = -0.05 + i * (stride + 0.01);
+        const end = start + span;
+        const u = clamp((p - start) / Math.max(0.01, end - start), 0, 1);
+        const stemU = easeOut(clamp(u / 0.45, 0, 1));
+
+        if (m.bar) m.bar.style.transform = `scaleY(${stemU.toFixed(4)})`;
+        if (m.dot) m.dot.style.transform = `scale(${stemU.toFixed(4)})`;
+
+        const textU = clamp((u - 0.16) / 0.84, 0, 1);
+        const totalWords = m.words.length;
+        for (let w = 0; w < totalWords; w++) {
+          const wStart = totalWords > 1 ? (w / totalWords) * 0.48 : 0;
+          const wu = easeOut(clamp((textU - wStart) / 0.52, 0, 1));
+          m.words[w].style.transform = `translate3d(0, ${((1 - wu) * 108).toFixed(1)}%, 0)`;
+          m.words[w].style.opacity = wu.toFixed(3);
+        }
+      }
+    }
+
+    function tick() {
+      targetP = readProgress();
+      const diff = targetP - smoothP;
+      if (reduce || Math.abs(diff) < 0.0005) {
+        smoothP = targetP;
+        applyFrame(smoothP);
+        raf = 0;
+        return;
+      }
+      smoothP += diff * 0.18;
+      applyFrame(smoothP);
+      if (live) {
+        raf = window.requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    }
+
+    function requestUpdate() {
+      if (!raf) {
+        raf = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function onResize() {
+      measure();
+      smoothP = readProgress();
+      applyFrame(smoothP);
+    }
+
+    const io = new IntersectionObserver(entries => {
+      const e = entries[0];
+      if (!e) return;
+      live = e.isIntersecting;
+      if (live) requestUpdate();
+    });
+    io.observe(section);
+
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(onResize);
+      ro.observe(slider);
+      ro.observe(sticky);
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    measure();
+    smoothP = readProgress();
+    applyFrame(smoothP);
+
+    processTimelineCleanup = () => {
+      live = false;
+      if (raf) window.cancelAnimationFrame(raf);
+      io.disconnect();
+      if (ro) ro.disconnect();
+      window.removeEventListener('scroll', requestUpdate);
+      window.removeEventListener('resize', onResize);
     };
   }
 
