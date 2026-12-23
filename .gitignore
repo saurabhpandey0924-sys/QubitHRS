@@ -24,6 +24,9 @@ data/
 video/out/
 video/public/screens/
 
+# Local unchosen video concept previews
+assets/videos/concepts/
+
 # Permanently banned images
 assets/images/project-saas.jpg
 project-saas.jpg

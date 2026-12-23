@@ -1000,6 +1000,18 @@ canvas {
     gap: 12px;
     font-size: 0.82rem;
   }
+
+  .qh-footer-video {
+    object-position: center bottom;
+    opacity: 0.28;
+  }
+
+  .qh-footer-scrim {
+    background: linear-gradient(180deg,
+      rgba(7, 8, 13, 0.94) 0%,
+      rgba(7, 8, 13, 0.78) 52%,
+      rgba(7, 8, 13, 0.60) 100%);
+  }
 }
 
 /* --------------------------------------------------------------------------

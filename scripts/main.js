@@ -1433,8 +1433,8 @@ function initScrollAnimations() {
   // Also observe skill columns directly
   document.querySelectorAll('.skills-column').forEach(el => observer.observe(el));
 
-  // Defensively ensure background slide videos play smoothly & efficiently on desktop & mobile
-  const slideVideos = document.querySelectorAll('video.qh-slide-bg');
+  // Defensively ensure background slide and footer videos play smoothly & efficiently on desktop & mobile
+  const slideVideos = document.querySelectorAll('video.qh-slide-bg, video.qh-footer-video');
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveDataEnabled = Boolean(navigator.connection && navigator.connection.saveData);
 
@@ -1503,11 +1503,10 @@ function initScrollAnimations() {
         slideVideos.forEach(v => {
           v.muted = true;
           v.defaultMuted = true;
+          if (v.paused && v.getBoundingClientRect().top < window.innerHeight * 1.4) {
+            safePlay(v);
+          }
         });
-        const firstVid = document.querySelector('.qh-slide video');
-        if (firstVid && firstVid.paused) {
-          safePlay(firstVid);
-        }
         window.removeEventListener('touchstart', unlockMobileVideos);
         window.removeEventListener('scroll', unlockMobileVideos);
         window.removeEventListener('click', unlockMobileVideos);
