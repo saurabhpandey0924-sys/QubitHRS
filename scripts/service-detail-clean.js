@@ -32,7 +32,6 @@
       divisionNumber: '01',
       badge: 'DIVISION 01 • DATA ANALYTICS & BI',
       title: 'Data Analytics & Business Intelligence',
-      heroImage: 'assets/images/division-01-analytics-hero.jpg',
       subtitle: 'Unified cloud data setup, automated ETL pipelines, and clean executive dashboards built to turn scattered business data into clear reporting.',
       overview: 'Our Data Analytics & BI division builds clean data warehouses, automated ETL pipelines, and interactive dashboards tailored to your KPIs. We connect your scattered databases, CRMs, and payment platforms into one reliable reporting layer so teams make decisions using consistent numbers.',
       metrics: [
