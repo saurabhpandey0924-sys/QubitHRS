@@ -136,6 +136,188 @@ body.qh-dark-page {
   overflow: hidden;
 }
 
+.clean-hero-card.has-3d-stage {
+  background: radial-gradient(120% 100% at 82% 18%, rgba(28, 36, 56, 0.34) 0%, rgba(10, 12, 20, 0.98) 62%), #080A10;
+  border: 1px solid rgba(238, 240, 245, 0.1);
+  padding: 0;
+  min-height: 460px;
+  --hx: 70%;
+  --hy: 35%;
+}
+
+.clean-hero-card.has-3d-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(460px circle at var(--hx) var(--hy), rgba(96, 165, 250, 0.12), transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.clean-hero-spotlight {
+  position: absolute;
+  top: -110px;
+  left: -40px;
+  width: min(115%, 980px);
+  height: 520px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  animation: cleanSpotlightIn 1.4s var(--ease-standard) 0.15s forwards;
+}
+
+@keyframes cleanSpotlightIn {
+  0% {
+    opacity: 0;
+    transform: translate(-18%, -14%) scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.clean-hero-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: 460px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.clean-hero-card.has-3d-stage .clean-hero-content {
+  flex: 1.08;
+  padding: clamp(32px, 5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.clean-hero-card.has-3d-stage .clean-hero-title {
+  background: linear-gradient(180deg, #F8FAFC 12%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
+}
+
+.clean-hero-3d {
+  flex: 0.92;
+  min-width: 0;
+  position: relative;
+  height: 460px;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
+}
+
+.clean-hero-3d::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.03) 48%, transparent 72%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.clean-hero-3d.is-grabbing {
+  cursor: grabbing;
+}
+
+.clean-hero-3d-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100% !important;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.55s var(--ease-standard);
+}
+
+.clean-hero-3d-canvas.is-ready {
+  opacity: 1;
+}
+
+.clean-hero-3d-loader {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(238, 240, 245, 0.14);
+  border-top-color: rgba(96, 165, 250, 0.8);
+  animation: cleanSpin 0.8s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.clean-hero-3d.is-ready .clean-hero-3d-loader,
+.clean-hero-3d[data-gl="off"] .clean-hero-3d-loader {
+  display: none;
+}
+
+@keyframes cleanSpin {
+  to { transform: rotate(360deg); }
+}
+
+.clean-hero-3d-fallback {
+  display: none;
+  position: relative;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  background: radial-gradient(circle at 38% 35%, rgba(96, 165, 250, 0.22), rgba(17, 20, 28, 0.9) 70%);
+  box-shadow: inset 0 0 40px rgba(59, 130, 246, 0.22), 0 0 48px rgba(59, 130, 246, 0.14);
+}
+
+.clean-hero-3d[data-gl="off"] .clean-hero-3d-canvas {
+  display: none;
+}
+
+.clean-hero-3d[data-gl="off"] .clean-hero-3d-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .clean-hero-layout {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .clean-hero-card.has-3d-stage {
+    min-height: auto;
+  }
+
+  .clean-hero-card.has-3d-stage .clean-hero-content {
+    padding: 32px 24px 8px;
+  }
+
+  .clean-hero-3d {
+    width: 100%;
+    min-height: 320px;
+    height: 320px;
+  }
+
+  .clean-hero-spotlight {
+    left: -10%;
+    top: -140px;
+    width: 140%;
+    height: 440px;
+  }
+}
+
 .clean-hero-content {
   position: relative;
   z-index: 2;
@@ -1807,5 +1989,18 @@ body.qh-dark-page {
   .clean-hero-card,
   .clean-cta-box {
     padding: 28px 20px;
+  }
+
+  .clean-hero-card.has-3d-stage {
+    padding: 0;
+  }
+
+  .clean-hero-card.has-3d-stage .clean-hero-content {
+    padding: 28px 20px 8px;
+  }
+
+  .clean-hero-3d {
+    min-height: 290px;
+    height: 290px;
   }
 }

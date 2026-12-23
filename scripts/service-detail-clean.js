@@ -769,6 +769,7 @@
   let whyStepperCleanup = null;
   let faqAccordionCleanup = null;
   let processTimelineCleanup = null;
+  let hero3dCleanup = null;
 
   const PROCESS_MEDIA_MAP = {
     'data-analytics': {
@@ -1010,12 +1011,11 @@
         <!-- ========================================================
              SECTION 1: HERO (Large heading + description + CTA)
              ======================================================== -->
-        <section class="clean-hero-card${s.heroImage ? ' has-hero-image' : ''}" id="service-hero">
+        <section class="clean-hero-card${s.heroImage ? ' has-hero-image' : ' has-3d-stage'}" id="service-hero">
           ${s.heroImage ? `
           <div class="clean-hero-media" aria-hidden="true">
             <img src="${s.heroImage}" alt="" class="clean-hero-img" loading="eager" decoding="async">
           </div>
-          ` : ''}
           <div class="clean-hero-content">
             <h1 class="clean-hero-title">${s.title}</h1>
             <p class="clean-hero-subtitle">${s.subtitle}</p>
@@ -1030,6 +1030,48 @@
               </a>
             </div>
           </div>
+          ` : `
+          <svg class="clean-hero-spotlight" viewBox="0 0 3787 2842" fill="none" aria-hidden="true">
+            <g filter="url(#qh-spot-${s.id})">
+              <ellipse cx="1924.71" cy="273.501" rx="1924.71" ry="273.501" transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)" fill="rgba(226, 232, 240, 0.20)" />
+            </g>
+            <defs>
+              <filter id="qh-spot-${s.id}" x="0.860352" y="0.838989" width="3785.16" height="2840.26" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur stdDeviation="151" result="effect1_foregroundBlur_spot" />
+              </filter>
+            </defs>
+          </svg>
+          <div class="clean-hero-layout">
+            <div class="clean-hero-content">
+              <h1 class="clean-hero-title">${s.title}</h1>
+              <p class="clean-hero-subtitle">${s.subtitle}</p>
+              <div class="clean-hero-actions">
+                <a href="scope.html" class="btn-clean-primary">
+                  <span>Scope your project</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="#service-whats-included" class="btn-clean-ghost">
+                  <span>Explore specifications</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="clean-hero-3d" data-hero-3d-stage aria-hidden="true">
+              <span class="clean-hero-3d-loader" aria-hidden="true"></span>
+              <canvas class="clean-hero-3d-canvas" data-hero-3d-canvas></canvas>
+              <div class="clean-hero-3d-fallback">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(96, 165, 250, 0.85)" stroke-width="1.5">
+                  <rect x="4" y="6" width="16" height="12" rx="4" />
+                  <circle cx="9.5" cy="12" r="1.4" fill="rgba(96, 165, 250, 0.9)" />
+                  <circle cx="14.5" cy="12" r="1.4" fill="rgba(96, 165, 250, 0.9)" />
+                  <path d="M12 6V3" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          `}
         </section>
 
         <!-- ========================================================
@@ -1351,6 +1393,16 @@
           </div>
         </div>
       `).join('');
+    }
+
+    // Interactive 3D Robot Bust Hero Stage & Studio Spotlight
+    if (hero3dCleanup) {
+      hero3dCleanup();
+      hero3dCleanup = null;
+    }
+    const hero3dCard = container.querySelector('#service-hero.has-3d-stage');
+    if (hero3dCard && typeof window.mountHero3DStage === 'function') {
+      hero3dCleanup = window.mountHero3DStage(hero3dCard);
     }
 
     // Horizontal 3D Scrolling Carousel for What's Included section
