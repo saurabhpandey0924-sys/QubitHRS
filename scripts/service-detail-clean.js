@@ -15,9 +15,8 @@
  * 5. Capabilities - Technical feature grid
  * 6. Why Choose Us - Enterprise client benefits section
  * 7. Development Process - 7-step chronological timeline (Phase-based)
- * 8. Industries / Clients - Target client categories & verticals
- * 9. FAQs - Interactive accordion
- * 10. CTA - Final high-impact contact & project kickoff section
+ * 8. FAQs - Interactive accordion
+ * 9. CTA - Final high-impact contact & project kickoff section
  *
  * Theme: QUBITHRS Monochromatic Obsidian Luxury (#000000, #FFFFFF, Slate #94A3B8)
  */
@@ -1300,26 +1299,7 @@
         </section>
 
         <!-- ========================================================
-             SECTION 8: INDUSTRIES / CLIENTS (Client Categories)
-             ======================================================== -->
-        <section class="clean-block" id="service-industries">
-          <div class="clean-block-header">
-            <h2 class="clean-block-title">Industries & Client Verticals</h2>
-            <p class="clean-block-desc">Bespoke technical solutions tailored to the compliance and operational demands of distinct industries.</p>
-          </div>
-          <div class="clean-industries-grid">
-            ${s.industries.map(ind => `
-              <div class="clean-industry-card">
-                <div class="clean-ind-icon-wrap">${ind.icon}</div>
-                <h3 class="clean-ind-title">${ind.title}</h3>
-                <p class="clean-ind-desc">${ind.desc}</p>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <!-- ========================================================
-             SECTION 9: FAQS (Liquid Glass Accordion)
+             SECTION 8: FAQS (Liquid Glass Accordion)
              ======================================================== -->
         <section class="clean-block" id="service-faqs">
           <div class="clean-block-header">

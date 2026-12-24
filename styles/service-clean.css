@@ -1699,56 +1699,7 @@ body.qh-dark-page {
   }
 }
 
-/* Section 8: Industries Grid */
-.clean-industries-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
-  gap: 16px;
-}
-
-.clean-industry-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.clean-industry-card:hover {
-  border-color: var(--border-medium);
-  background: var(--bg-card-hover);
-}
-
-.clean-ind-icon-wrap {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-secondary);
-  margin-bottom: 12px;
-}
-
-.clean-ind-title {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin: 0 0 6px 0;
-}
-
-.clean-ind-desc {
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-/* Section 9: FAQs (Liquid Glass Accordion host) */
+/* Section 8: FAQs (Liquid Glass Accordion host) */
 .clean-faq-list {
   width: 100%;
   max-width: 880px;
@@ -1903,10 +1854,6 @@ body.qh-dark-page {
 
   .clean-cap-card {
     flex: 0 0 min(80vw, 310px);
-  }
-
-  .clean-industries-grid {
-    grid-template-columns: 1fr;
   }
 
   .ps-sticky {
