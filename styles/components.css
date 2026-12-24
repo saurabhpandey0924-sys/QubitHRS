@@ -4098,6 +4098,8 @@ html:has(.qh-slide) {
   min-height: 100dvh;
   justify-content: center;
   padding: 112px 0 80px 0;
+  background-color: transparent;
+  z-index: 1;
 }
 
 .qh-hero-split {
@@ -4347,6 +4349,8 @@ html:has(.qh-slide) {
 
 .qh-slide[id^="division-"] {
   cursor: pointer;
+  z-index: 2;
+  background-color: #0B0D14;
 }
 
 .qh-slide-bg {
@@ -4463,7 +4467,8 @@ html:has(.qh-slide) {
 
 /* Closing Slide */
 .qh-closing-slide {
-  background-color: #0B0D14;
+  background-color: rgba(7, 8, 13, 0.44);
+  z-index: 1;
   justify-content: center;
   padding: 96px 0 72px 0;
   height: auto;
@@ -4956,7 +4961,7 @@ body.qh-dark-page {
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
-/* Sections on Dark Pages */
+/* Sections on Dark Pages — transparent so global Prisma backdrop breathes cleanly */
 body.qh-dark-page .section,
 body.qh-dark-page main,
 body.qh-dark-page .metrics-section,
@@ -4968,8 +4973,10 @@ body.qh-dark-page #reviews,
 body.qh-dark-page #contact,
 body.qh-dark-page #about,
 body.qh-dark-page #mission-vision {
-  background-color: #0B0D14 !important;
-  background: #0B0D14 !important;
+  background-color: transparent !important;
+  background: transparent !important;
+  position: relative;
+  z-index: 1;
 }
 
 /* Headings across Dark Pages */
@@ -5070,11 +5077,13 @@ body.qh-dark-page .vision-card,
 body.qh-dark-page .value-card,
 body.qh-dark-page .modal-dialog,
 body.qh-dark-page .faq-item {
-  background: #11141C !important;
-  background-color: #11141C !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(14, 17, 26, 0.80) !important;
+  background-color: rgba(14, 17, 26, 0.80) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
   border-radius: var(--radius-lg) !important;
-  box-shadow: none !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35) !important;
 }
 
 /* Primary Card Hover States (color/border only — no vertical bounce) */
@@ -6516,18 +6525,12 @@ body.qh-dark-page .advantage-summary-banner {
 
 .qh-contact-globe-stage.is-loaded canvas {
   opacity: 1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 38%, rgba(0, 0, 0, 0.52) 72%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 38%, rgba(0, 0, 0, 0.52) 72%, transparent 98%);
 }
 
 .qh-contact-globe-fade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    #0B0D14 4%,
-    rgba(11, 13, 20, 0.65) 42%,
-    rgba(11, 13, 20, 0.0) 82%
-  );
+  display: none;
 }
 
 .qh-contact-globe-caption {
@@ -6539,7 +6542,8 @@ body.qh-dark-page .advantage-summary-banner {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.04em;
-  color: #64748B;
+  color: #94A3B8;
+  text-shadow: 0 1px 10px rgba(5, 7, 12, 0.9);
 }
 
 .qh-contact-steps {
@@ -6777,4 +6781,83 @@ body.qh-dark-page .advantage-summary-banner {
     font-size: 16px;
     min-height: 46px;
   }
+}
+
+/* ==========================================================================
+   GLOBAL PRISMA HERO AMBIENT WEBSITE BACKDROP (ALL PAGES)
+   Video + Noise Overlay + Calibrated Obsidian Gradient Veil
+   ========================================================================== */
+.qh-prisma-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #07080D;
+}
+
+.qh-prisma-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(0.76) contrast(1.06);
+}
+
+body.qh-cinema-theme .qh-prisma-video {
+  filter: brightness(0.86) contrast(1.08);
+}
+
+.qh-prisma-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+  background-image: url("../assets/images/prisma-noise.svg");
+}
+
+.qh-prisma-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 8, 13, 0.56) 0%,
+    rgba(11, 13, 20, 0.44) 44%,
+    rgba(7, 8, 13, 0.72) 100%
+  );
+}
+
+body.qh-dark-page .qh-prisma-veil {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 8, 13, 0.68) 0%,
+      rgba(11, 13, 20, 0.54) 46%,
+      rgba(7, 8, 13, 0.78) 100%
+    );
+}
+
+body.qh-dark-page .qh-contact-card {
+  background: rgba(14, 17, 26, 0.84) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body.qh-dark-page .section-title,
+body.qh-dark-page .qh-contact-title,
+body.qh-dark-page .qh-contact-intro-title,
+body.qh-dark-page .section-subtitle,
+body.qh-dark-page .qh-contact-desc,
+body.qh-dark-page .qh-contact-intro-copy,
+body.qh-dark-page .clean-block-title,
+body.qh-dark-page .clean-block-desc {
+  text-shadow: 0 2px 14px rgba(5, 7, 12, 0.85);
+}
+
+.footer {
+  z-index: 2;
 }

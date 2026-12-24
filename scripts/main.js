@@ -1433,8 +1433,8 @@ function initScrollAnimations() {
   // Also observe skill columns directly
   document.querySelectorAll('.skills-column').forEach(el => observer.observe(el));
 
-  // Defensively ensure background slide and footer videos play smoothly & efficiently on desktop & mobile
-  const slideVideos = document.querySelectorAll('video.qh-slide-bg, video.qh-footer-video');
+  // Defensively ensure background slide, footer, and global Prisma videos play smoothly on desktop & mobile
+  const slideVideos = document.querySelectorAll('video.qh-slide-bg, video.qh-footer-video, video.qh-prisma-video');
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveDataEnabled = Boolean(navigator.connection && navigator.connection.saveData);
 

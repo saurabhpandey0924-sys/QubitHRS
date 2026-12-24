@@ -37,7 +37,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="styles/main.css?v=36">
-  <link rel="stylesheet" href="styles/components.css?v=43">
+  <link rel="stylesheet" href="styles/components.css?v=46">
   <link rel="stylesheet" href="styles/responsive.css?v=38">
 
   <!-- JSON-LD Structured Data Schema -->
@@ -88,6 +88,15 @@
 </head>
 
 <body class="qh-cinema-theme">
+  <!-- PrismaHero Ambient Website Background -->
+  <div class="qh-prisma-backdrop" aria-hidden="true">
+    <video class="qh-prisma-video" id="hero-bg-video" autoplay muted loop playsinline preload="auto"
+      disablepictureinpicture disableremoteplayback>
+      <source src="assets/videos/prisma-ambient-bg.mp4" type="video/mp4">
+    </video>
+    <div class="qh-prisma-noise"></div>
+    <div class="qh-prisma-veil"></div>
+  </div>
 
   <!-- ==========================================================================
        QH TRANSPARENT HEADER (MINIMALIST LOGO + 3-LINE HAMBURGER ONLY)
@@ -211,11 +220,6 @@
        SCENE 0: SPLIT HERO & 5-SERVICE ENGINEERING INDEX
        ========================================================================== -->
   <section class="qh-slide qh-hero-slide" id="home">
-    <video class="qh-slide-bg" muted loop playsinline="true" webkit-playsinline="true" preload="auto"
-      disablepictureinpicture="true" disableremoteplayback="true" id="hero-bg-video"
-      src="assets/videos/hero-combined-enterprise.mp4">
-      <source id="hero-video-src" src="assets/videos/hero-combined-enterprise.mp4" type="video/mp4">
-    </video>
     <div class="qh-slide-overlay"></div>
     <div class="qh-slide-content qh-hero-split reveal">
       <div class="qh-hero-left">
@@ -688,7 +692,7 @@
   <script src="scripts/data.js?v=36"></script>
   <script src="scripts/modal.js?v=35"></script>
   <script src="scripts/contact.js?v=35"></script>
-  <script src="scripts/main.js?v=40"></script>
+  <script src="scripts/main.js?v=41"></script>
 </body>
 
 </html>

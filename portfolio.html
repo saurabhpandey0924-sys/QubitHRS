@@ -39,7 +39,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="styles/main.css?v=36">
-  <link rel="stylesheet" href="styles/components.css?v=43">
+  <link rel="stylesheet" href="styles/components.css?v=46">
   <link rel="stylesheet" href="styles/responsive.css?v=38">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Portfolio & Projects | QUBITHRS Technology Solutions","url":"https://qubithrs.com/portfolio.html","description":"Selected engineering projects across AI automation, mobile safety, embedded TinyML, and web platforms."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://qubithrs.com/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://qubithrs.com/portfolio.html"}]}]}
@@ -47,6 +47,15 @@
 </head>
 
 <body class="qh-dark-page">
+  <!-- PrismaHero Ambient Website Background -->
+  <div class="qh-prisma-backdrop" aria-hidden="true">
+    <video class="qh-prisma-video" autoplay muted loop playsinline preload="auto"
+      disablepictureinpicture disableremoteplayback>
+      <source src="assets/videos/prisma-ambient-bg.mp4" type="video/mp4">
+    </video>
+    <div class="qh-prisma-noise"></div>
+    <div class="qh-prisma-veil"></div>
+  </div>
   <!-- Navigation Bar -->
   <nav class="navbar transparent-nav" id="navbar">
     <div class="nav-container qh-nav-container">
@@ -195,7 +204,7 @@
           <button type="button" class="filter-btn" data-filter="embedded-iot"><span>Embedded &amp; IoT</span></button>
         </div>
 
-        <!-- Projects Grid (Populated dynamically by scripts/main.js?v=40 from scripts/data.js?v=36) -->
+        <!-- Projects Grid (Populated dynamically by scripts/main.js?v=41 from scripts/data.js?v=36) -->
         <div id="projects-container" class="projects-grid"></div>
         <div id="projects-carousel-dots" class="mobile-carousel-dots"></div>
 
@@ -350,7 +359,7 @@
   <script src="scripts/data.js?v=36"></script>
   <script src="scripts/modal.js?v=35"></script>
   <script src="scripts/contact.js?v=35"></script>
-  <script src="scripts/main.js?v=40"></script>
+  <script src="scripts/main.js?v=41"></script>
 </body>
 
 </html>
