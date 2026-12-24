@@ -7914,3 +7914,143 @@ canvas.gf-sheet-art[data-ready] {
     transform: none;
   }
 }
+
+
+/* ==========================================================================
+   FUZZY CRITTER FOOTER ADDITION (THREE.JS FUR CREATURES + CURVING WORDMARK)
+   Preserves all existing footer columns, links, contact pills, and background video.
+   ========================================================================== */
+
+.footer.fcf-root {
+  padding-bottom: 0 !important;
+}
+
+.footer.fcf-root .footer-bottom {
+  position: relative;
+  z-index: 6;
+}
+
+.fcf-controls {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.fcf-again {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: inherit;
+  color: #e2e8f0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(226, 232, 240, 0.28);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.fcf-again:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+.fcf-again:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.fcf-word {
+  position: relative;
+  z-index: 2;
+  display: block;
+  left: 50%;
+  width: max-content;
+  margin: clamp(84px, 11vw, 152px) 0 0;
+  padding: 0 0.045em 0.05em 0;
+  transform: translateX(-50%);
+  font-family: var(--font-heading);
+  font-size: 18vw;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.84;
+  white-space: nowrap;
+  color: rgba(238, 240, 245, 0.26);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fcf-ch {
+  display: inline-block;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.fcf-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 15%, #000 32%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 15%, #000 32%, #000 100%);
+  transition: opacity 0.4s ease;
+}
+
+.fcf-stage.fcf-ready {
+  opacity: 1;
+}
+
+.fcf-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+}
+
+.fcf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer.fcf-root.fcf-over {
+    cursor: grab;
+  }
+}
+
+.footer.fcf-root.fcf-grab,
+.footer.fcf-root.fcf-grab * {
+  cursor: grabbing !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 640px) {
+  .fcf-word {
+    margin: 92px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcf-stage,
+  .fcf-again {
+    transition: none;
+  }
+}
