@@ -959,7 +959,7 @@ function renderProjects(projects, filter = 'all') {
     : projects.filter(p => p.category === filter);
 
   if (!filtered || filtered.length === 0) {
-    container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">No projects found in this category.</p>`;
+    container.innerHTML = '';
     const dotsContainer = document.getElementById('projects-carousel-dots');
     if (dotsContainer) dotsContainer.innerHTML = '';
     return;
