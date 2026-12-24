@@ -6352,3 +6352,452 @@ body.qh-dark-page .advantage-summary-banner {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   CONTACT WITH GLOBE (@scrollxui port — QUBITHRS Ink Dark + Cobalt Studio)
+   ========================================================================== */
+.qh-contact-globe-section {
+  position: relative;
+  overflow: hidden;
+  padding: 124px 0 64px;
+}
+
+.qh-contact-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  max-width: 680px;
+  margin: 0 auto 52px;
+}
+
+.qh-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.10);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  color: #93C5FD;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.qh-contact-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3B82F6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+}
+
+.qh-contact-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #EEF0F5;
+  margin: 0;
+}
+
+.qh-contact-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #94A3B8;
+  max-width: 48ch;
+  margin: 0;
+}
+
+.qh-contact-shell {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 44px;
+  max-width: 1080px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.qh-contact-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 6px;
+}
+
+.qh-contact-intro-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #EEF0F5;
+  margin: 0 0 6px;
+  letter-spacing: -0.015em;
+}
+
+.qh-contact-intro-copy {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #94A3B8;
+  max-width: 40ch;
+  margin: 0;
+}
+
+.qh-contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qh-channel-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  text-decoration: none;
+  color: #94A3B8;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.qh-channel-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(24, 28, 39, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  flex-shrink: 0;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.qh-channel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.qh-channel-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+.qh-channel-val {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #CBD5E1;
+  transition: color 0.2s ease;
+}
+
+.qh-channel-row:hover .qh-channel-val {
+  color: #FFFFFF;
+}
+
+.qh-channel-row:hover .qh-channel-icon {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.42);
+  color: #60A5FA;
+}
+
+.qh-contact-globe-wrap {
+  position: relative;
+  width: 100%;
+  height: 238px;
+  overflow: hidden;
+  border-radius: 16px;
+  margin-top: 2px;
+}
+
+.qh-contact-globe-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.qh-contact-globe-stage.is-grabbing {
+  cursor: grabbing;
+}
+
+.qh-contact-globe-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.qh-contact-globe-stage.is-loaded canvas {
+  opacity: 1;
+}
+
+.qh-contact-globe-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    #0B0D14 4%,
+    rgba(11, 13, 20, 0.65) 42%,
+    rgba(11, 13, 20, 0.0) 82%
+  );
+}
+
+.qh-contact-globe-caption {
+  position: absolute;
+  left: 4px;
+  bottom: 8px;
+  z-index: 2;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #64748B;
+}
+
+.qh-contact-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.qh-contact-steps-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+.qh-contact-steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #94A3B8;
+  line-height: 1.5;
+}
+
+.qh-contact-steps-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qh-contact-steps-list li span.qh-step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #60A5FA;
+}
+
+/* Right Column Elevated Dark Card */
+.qh-contact-card {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #10131C;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+  padding: 32px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.qh-contact-card-head h2 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #EEF0F5;
+  margin: 0 0 4px;
+}
+
+.qh-contact-card-head p {
+  font-size: 0.88rem;
+  color: #94A3B8;
+  margin: 0;
+}
+
+/* Dotted Radial Separator (@scrollxui FormDots) */
+.qh-form-dots {
+  width: 100%;
+  height: 10px;
+  position: relative;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.22);
+  background-image: radial-gradient(circle, currentColor 0.85px, transparent 0.85px);
+  background-size: 6px 100%;
+  background-repeat: repeat-x;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.qh-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qh-contact-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.qh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qh-field-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+
+.qh-contact-card .form-input,
+.qh-contact-card .form-select,
+.qh-contact-card .form-textarea {
+  width: 100%;
+  background: rgba(22, 26, 37, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.92rem;
+  color: #EEF0F5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.qh-contact-card .form-select option {
+  background: #10131C;
+  color: #EEF0F5;
+}
+
+.qh-contact-card .form-input::placeholder,
+.qh-contact-card .form-textarea::placeholder {
+  color: #64748B;
+}
+
+.qh-contact-card .form-input:focus,
+.qh-contact-card .form-select:focus,
+.qh-contact-card .form-textarea:focus {
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+  background: rgba(26, 31, 44, 0.95);
+  outline: none;
+}
+
+.qh-contact-card .form-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.qh-contact-legal {
+  font-size: 0.8rem;
+  color: #64748B;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.qh-contact-legal a {
+  color: #CBD5E1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.qh-contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 12px;
+  border: none;
+  background: #FFFFFF;
+  color: #0B0D14;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.qh-contact-submit:hover {
+  background: #E2E8F0;
+}
+
+.qh-contact-submit svg {
+  transition: transform 0.2s ease;
+}
+
+.qh-contact-submit:hover svg {
+  transform: translateX(4px);
+}
+
+.qh-contact-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 960px) {
+  .qh-contact-shell {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .qh-contact-globe-wrap {
+    height: 220px;
+  }
+
+  .qh-contact-globe-caption {
+    left: 12px;
+    right: 12px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .qh-contact-globe-section {
+    padding: 104px 0 44px;
+  }
+
+  .qh-contact-header {
+    margin-bottom: 34px;
+  }
+
+  .qh-contact-card {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .qh-contact-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .qh-contact-card .form-input,
+  .qh-contact-card .form-select,
+  .qh-contact-card .form-textarea {
+    font-size: 16px;
+    min-height: 46px;
+  }
+}
