@@ -423,14 +423,14 @@ body.qh-dark-page {
   transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.btn-clean-primary:hover {
+.btn-clean-primary:not(.qh-origin-btn):hover {
   background: #FFFFFF;
   border-color: #FFFFFF;
   color: #07080D;
 }
 
 .btn-clean-primary:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
 .btn-clean-ghost {
@@ -451,7 +451,7 @@ body.qh-dark-page {
   transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.btn-clean-ghost:hover {
+.btn-clean-ghost:not(.qh-origin-btn):hover {
   background: #232836;
   border-color: var(--border-strong);
 }
@@ -1822,7 +1822,7 @@ body.qh-dark-page {
   transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.clean-cta-email-btn:hover {
+.clean-cta-email-btn:not(.qh-origin-btn):hover {
   background: #232836;
   border-color: var(--border-strong);
 }

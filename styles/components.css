@@ -4453,6 +4453,7 @@ html:has(.qh-slide) {
   color: #FFFFFF;
 }
 
+/* Solid Primary Action Variant (Quiet Resting Polish — Hover Ink Flood Handled by OriginButton) */
 .qh-btn-solid {
   background: #EEF0F5 !important;
   color: #07080D !important;
@@ -4460,7 +4461,7 @@ html:has(.qh-slide) {
   font-weight: 600;
 }
 
-.qh-btn-solid:hover {
+.qh-btn-solid:not(.qh-origin-btn):hover {
   background: #FFFFFF !important;
   color: #07080D !important;
 }
@@ -5402,11 +5403,11 @@ button[type="submit"],
 }
 
 /* Primary Action Button (High-Contrast Ink Surface #EEF0F5 / #07080D) */
-body.qh-dark-page .btn-primary,
-body.qh-dark-page button[type="submit"],
-body.qh-dark-page #contact-submit-btn,
-body.qh-dark-page .drawer-cta-btn,
-body.qh-dark-page .luxury-cta {
+body.qh-dark-page .btn-primary:not(.qh-origin-btn),
+body.qh-dark-page button[type="submit"]:not(.qh-origin-btn),
+body.qh-dark-page #contact-submit-btn:not(.qh-origin-btn),
+body.qh-dark-page .drawer-cta-btn:not(.qh-origin-btn),
+body.qh-dark-page .luxury-cta:not(.qh-origin-btn) {
   background: #EEF0F5 !important;
   color: #07080D !important;
   border: 1px solid #EEF0F5 !important;
@@ -5414,58 +5415,58 @@ body.qh-dark-page .luxury-cta {
   box-shadow: none !important;
 }
 
-body.qh-dark-page .btn-primary span,
-body.qh-dark-page button[type="submit"] span,
-body.qh-dark-page #contact-submit-btn span,
-body.qh-dark-page .drawer-cta-btn span,
-body.qh-dark-page .luxury-cta span {
+body.qh-dark-page .btn-primary:not(.qh-origin-btn) span,
+body.qh-dark-page button[type="submit"]:not(.qh-origin-btn) span,
+body.qh-dark-page #contact-submit-btn:not(.qh-origin-btn) span,
+body.qh-dark-page .drawer-cta-btn:not(.qh-origin-btn) span,
+body.qh-dark-page .luxury-cta:not(.qh-origin-btn) span {
   background: transparent !important;
   color: #07080D !important;
   font-weight: 600 !important;
 }
 
-body.qh-dark-page .btn-primary svg,
-body.qh-dark-page button[type="submit"] svg,
-body.qh-dark-page #contact-submit-btn svg,
-body.qh-dark-page .drawer-cta-btn svg,
-body.qh-dark-page .luxury-cta svg {
+body.qh-dark-page .btn-primary:not(.qh-origin-btn) svg,
+body.qh-dark-page button[type="submit"]:not(.qh-origin-btn) svg,
+body.qh-dark-page #contact-submit-btn:not(.qh-origin-btn) svg,
+body.qh-dark-page .drawer-cta-btn:not(.qh-origin-btn) svg,
+body.qh-dark-page .luxury-cta:not(.qh-origin-btn) svg {
   color: #07080D !important;
   stroke: #07080D !important;
 }
 
-body.qh-dark-page .btn-primary:hover,
-body.qh-dark-page button[type="submit"]:hover,
-body.qh-dark-page #contact-submit-btn:hover,
-body.qh-dark-page .drawer-cta-btn:hover,
-body.qh-dark-page .luxury-cta:hover {
+body.qh-dark-page .btn-primary:not(.qh-origin-btn):hover,
+body.qh-dark-page button[type="submit"]:not(.qh-origin-btn):hover,
+body.qh-dark-page #contact-submit-btn:not(.qh-origin-btn):hover,
+body.qh-dark-page .drawer-cta-btn:not(.qh-origin-btn):hover,
+body.qh-dark-page .luxury-cta:not(.qh-origin-btn):hover {
   background: #FFFFFF !important;
   color: #07080D !important;
   border-color: #FFFFFF !important;
 }
 
 /* Secondary Action Buttons (Quiet #1A1E28 Raised Surface) */
-body.qh-dark-page .btn-secondary,
-.btn-secondary {
+body.qh-dark-page .btn-secondary:not(.qh-origin-btn),
+.btn-secondary:not(.qh-origin-btn) {
   background: #1A1E28 !important;
   color: #EEF0F5 !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   font-weight: 500 !important;
 }
 
-body.qh-dark-page .btn-secondary span,
-.btn-secondary span {
+body.qh-dark-page .btn-secondary:not(.qh-origin-btn) span,
+.btn-secondary:not(.qh-origin-btn) span {
   background: transparent !important;
   color: #EEF0F5 !important;
 }
 
-body.qh-dark-page .btn-secondary svg,
-.btn-secondary svg {
+body.qh-dark-page .btn-secondary:not(.qh-origin-btn) svg,
+.btn-secondary:not(.qh-origin-btn) svg {
   color: #EEF0F5 !important;
   stroke: #EEF0F5 !important;
 }
 
-body.qh-dark-page .btn-secondary:hover,
-.btn-secondary:hover {
+body.qh-dark-page .btn-secondary:not(.qh-origin-btn):hover,
+.btn-secondary:not(.qh-origin-btn):hover {
   background: #232836 !important;
   border-color: rgba(255, 255, 255, 0.24) !important;
   color: #FFFFFF !important;
@@ -5543,7 +5544,7 @@ body.qh-dark-page .footer .footer-links a:hover {
   color: var(--text-primary) !important;
 }
 
-body.qh-dark-page .footer .footer-email-pill {
+body.qh-dark-page .footer .footer-email-pill:not(.qh-origin-btn) {
   background: rgba(13, 16, 24, 0.86) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -5552,11 +5553,11 @@ body.qh-dark-page .footer .footer-email-pill {
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
 }
 
-body.qh-dark-page .footer .footer-email-pill svg {
+body.qh-dark-page .footer .footer-email-pill:not(.qh-origin-btn) svg {
   color: var(--text-secondary) !important;
 }
 
-body.qh-dark-page .footer .footer-connect-btn {
+body.qh-dark-page .footer .footer-connect-btn:not(.qh-origin-btn) {
   background: rgba(13, 16, 24, 0.86) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -5565,7 +5566,7 @@ body.qh-dark-page .footer .footer-connect-btn {
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
 }
 
-body.qh-dark-page .footer .footer-connect-btn:hover {
+body.qh-dark-page .footer .footer-connect-btn:not(.qh-origin-btn):hover {
   background: #1A1E28 !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
   color: var(--text-primary) !important;
@@ -7117,5 +7118,153 @@ body.qh-dark-page .clean-block-desc {
     justify-content: center;
     padding: 10px 12px;
     font-size: 0.82rem;
+  }
+}
+
+
+/* ==========================================================================
+   UNIVERSAL ORIGIN BUTTON SYSTEM (@lyanchouss/daliagents PORT)
+   Cursor-origin radial ink fill (0.5s cubic-bezier(0.16, 1, 0.3, 1))
+   ========================================================================== */
+
+.qh-origin-btn {
+  --ob-bg: #171716;
+  --ob-fg: #f6f3ec;
+  --ob-border: rgba(255, 255, 255, 0.14);
+  --ob-fill: #fafafa;
+  --ob-hover-fg: #090b10;
+  --ob-hover-border: rgba(255, 255, 255, 0.92);
+
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+
+  background: var(--ob-bg) !important;
+  color: var(--ob-fg) !important;
+  border: 1px solid var(--ob-border) !important;
+  border-radius: 12px !important;
+  letter-spacing: -0.015em;
+  transition:
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Preserve full-pill silhouette for portfolio overlay actions */
+.qh-origin-btn.qh-mmw-btn-primary,
+.qh-origin-btn.qh-mmw-btn-secondary {
+  border-radius: 999px !important;
+}
+
+/* Compact styling for clean service navigation & pager buttons */
+.qh-origin-btn.btn-back-services {
+  padding: 8px 14px;
+  min-height: 36px;
+  --ob-bg: rgba(20, 23, 32, 0.78);
+  --ob-border: rgba(255, 255, 255, 0.12);
+}
+
+.qh-origin-btn.clean-pager-btn {
+  padding: 6px 13px;
+  min-height: 34px;
+  border-radius: 10px !important;
+}
+
+/* Solid Primary CTA Variant (Porcelain resting -> Deep Obsidian ink fill from cursor) */
+.qh-origin-btn.qh-origin-btn--solid,
+.qh-origin-btn.scope-option-btn.active,
+.qh-origin-btn.scope-chip-btn.active {
+  --ob-bg: #f6f3ec;
+  --ob-fg: #090b10;
+  --ob-border: rgba(246, 243, 236, 0.92);
+  --ob-fill: #131722;
+  --ob-hover-fg: #f6f3ec;
+  --ob-hover-border: rgba(255, 255, 255, 0.28);
+  font-weight: 600 !important;
+}
+
+/* Expanding radial circle anchored at pointer/center entry coordinates */
+.qh-origin-fill {
+  position: absolute;
+  left: var(--qh-ob-x, 50%);
+  top: var(--qh-ob-y, 50%);
+  width: var(--qh-ob-size, 0px);
+  height: var(--qh-ob-size, 0px);
+  border-radius: 9999px;
+  background: var(--ob-fill);
+  pointer-events: none;
+  z-index: -1;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.qh-origin-btn.is-origin-fill > .qh-origin-fill {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.qh-origin-btn.is-origin-fill {
+  color: var(--ob-hover-fg) !important;
+  border-color: var(--ob-hover-border) !important;
+}
+
+.qh-origin-btn span:not(.qh-origin-fill),
+.qh-origin-btn svg {
+  color: inherit !important;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scope Option Sublabel Inversion */
+.qh-origin-btn.scope-option-btn .scope-option-sub {
+  color: #94a3b8 !important;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qh-origin-btn.scope-option-btn.active .scope-option-sub {
+  color: #334155 !important;
+}
+
+.qh-origin-btn.scope-option-btn.is-origin-fill .scope-option-sub {
+  color: #475569 !important;
+}
+
+.qh-origin-btn.scope-option-btn.active.is-origin-fill .scope-option-sub {
+  color: #cbd5e1 !important;
+}
+
+/* Active Tap Scale (whileTap scale 0.985) */
+.qh-origin-btn.is-origin-pressed {
+  transform: scale(0.985) !important;
+}
+
+/* Focus Ring & Disabled State */
+.qh-origin-btn:focus-visible {
+  outline: none !important;
+  box-shadow:
+    0 0 0 2px #0b0d14,
+    0 0 0 4px rgba(246, 243, 236, 0.28) !important;
+}
+
+.qh-origin-btn:disabled,
+.qh-origin-btn[aria-disabled="true"],
+.qh-origin-btn[aria-busy="true"] {
+  pointer-events: none;
+  opacity: 0.52;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qh-origin-btn,
+  .qh-origin-fill,
+  .qh-origin-btn span:not(.qh-origin-fill),
+  .qh-origin-btn svg {
+    transition-duration: 0.01ms !important;
+  }
+
+  .qh-origin-btn.is-origin-pressed {
+    transform: none !important;
   }
 }
