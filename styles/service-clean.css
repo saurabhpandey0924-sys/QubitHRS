@@ -1761,18 +1761,6 @@ body.qh-dark-page {
   max-width: 510px;
 }
 
-.clean-cta-badge {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-signal-soft);
-  border: 1px solid rgba(59, 130, 246, 0.28);
-  color: var(--accent-signal-ink);
-  display: inline-block;
-  margin-bottom: 16px;
-}
-
 .clean-cta-title {
   font-family: var(--font-heading);
   font-size: clamp(1.65rem, 3.2vw, 2.25rem);

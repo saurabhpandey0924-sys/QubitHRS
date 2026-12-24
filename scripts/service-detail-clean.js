@@ -1319,7 +1319,6 @@
           </video>
           <div class="clean-cta-scrim" aria-hidden="true"></div>
           <div class="clean-cta-content">
-            <div class="clean-cta-badge">Project Kickoff</div>
             <h2 class="clean-cta-title">Ready to engineer your solution?</h2>
             <p class="clean-cta-subtitle">
               Share your requirements with our engineering leads for a clear architectural outline, milestone plan, and scoped proposal within 1 business day.
