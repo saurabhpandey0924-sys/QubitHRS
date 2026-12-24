@@ -6372,29 +6372,6 @@ body.qh-dark-page .advantage-summary-banner {
   margin: 0 auto 52px;
 }
 
-.qh-contact-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(59, 130, 246, 0.10);
-  border: 1px solid rgba(59, 130, 246, 0.28);
-  color: #93C5FD;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
-.qh-contact-pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #3B82F6;
-  box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
-}
-
 .qh-contact-title {
   font-family: var(--font-heading);
   font-size: clamp(2.15rem, 4.4vw, 3.35rem);
