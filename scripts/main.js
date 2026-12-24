@@ -599,17 +599,17 @@ window.openServiceSlide = function (serviceId) {
   slideWrapper.innerHTML = `
     <!-- Top Action Nav -->
     <div class="slide-top-nav">
-      <button type="button" class="btn-back-to-services" data-action="close-slide" aria-label="Back to all divisions">
+      <button type="button" class="btn-back-to-services" data-action="close-slide" aria-label="Back to all services">
         <span>&larr;</span>
-        <span>Back to divisions</span>
+        <span>Back to services</span>
       </button>
 
       <div class="slide-pager-nav">
-        <span class="slide-pager-counter">Division ${currIdx + 1} of ${services.length}</span>
-        <button type="button" class="slide-pager-btn" data-open-slide="${prevService.id}" title="Previous: ${prevService.title}" aria-label="Previous division">
+        <span class="slide-pager-counter">Service ${currIdx + 1} of ${services.length}</span>
+        <button type="button" class="slide-pager-btn" data-open-slide="${prevService.id}" title="Previous: ${prevService.title}" aria-label="Previous service">
           &larr; Prev
         </button>
-        <button type="button" class="slide-pager-btn" data-open-slide="${nextService.id}" title="Next: ${nextService.title}" aria-label="Next division">
+        <button type="button" class="slide-pager-btn" data-open-slide="${nextService.id}" title="Next: ${nextService.title}" aria-label="Next service">
           Next &rarr;
         </button>
       </div>
@@ -819,11 +819,11 @@ function initServiceDetailPage() {
       </a>
 
       <div class="slide-pager-nav">
-        <span class="slide-pager-counter">Division ${currIdx + 1} of ${services.length}</span>
-        <a href="${prevService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Previous: ${prevService.title}" aria-label="Previous division">
+        <span class="slide-pager-counter">Service ${currIdx + 1} of ${services.length}</span>
+        <a href="${prevService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Previous: ${prevService.title}" aria-label="Previous service">
           &larr; Prev
         </a>
-        <a href="${nextService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Next: ${nextService.title}" aria-label="Next division">
+        <a href="${nextService.id}.html" target="_blank" rel="noopener noreferrer" class="slide-pager-btn" title="Next: ${nextService.title}" aria-label="Next service">
           Next &rarr;
         </a>
       </div>
@@ -1608,7 +1608,7 @@ function initCinematicSlideNav() {
     slide.setAttribute('role', 'link');
     const titleEl = slide.querySelector('.qh-slide-title');
     if (titleEl) {
-      slide.setAttribute('aria-label', `${titleEl.textContent.trim()} — Open division details`);
+      slide.setAttribute('aria-label', `${titleEl.textContent.trim()} — Open service details`);
     }
 
     slide.addEventListener('click', (e) => {

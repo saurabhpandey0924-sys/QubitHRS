@@ -503,7 +503,7 @@ const PORTFOLIO_DATA = {
   services: [
     {
       "id": "data-analytics",
-      "division": "Division 01",
+      "division": "Service 01",
       "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"m19 9-5 5-4-4-3 3\"/></svg>",
       "title": "Data Analytics & Business Intelligence",
       "subtitle": "Unified cloud data setup, automated ETL pipelines, and clear executive reporting dashboards.",
@@ -516,7 +516,7 @@ const PORTFOLIO_DATA = {
     },
     {
       "id": "ai-automation",
-      "division": "Division 02",
+      "division": "Service 02",
       "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>",
       "title": "AI & Intelligent Automation",
       "subtitle": "Practical AI copilots, private RAG knowledge search, and automated business workflows.",
@@ -529,7 +529,7 @@ const PORTFOLIO_DATA = {
     },
     {
       "id": "software-web",
-      "division": "Division 03",
+      "division": "Service 03",
       "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/><polyline points=\"7 8 10 10 7 12\"/><line x1=\"13\" x2=\"17\" y1=\"12\" x2=\"17\" y2=\"12\"/></svg>",
       "title": "Software & Custom Web Development",
       "subtitle": "We develop scalable web applications, business portals, ERP systems, CRM solutions, and mobile apps tailored to your business needs.",
@@ -542,7 +542,7 @@ const PORTFOLIO_DATA = {
     },
     {
       "id": "cloud-devops",
-      "division": "Division 04",
+      "division": "Service 04",
       "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/><polyline points=\"12 12 12 16 14 14\"/></svg>",
       "title": "Cloud & DevOps Engineering",
       "subtitle": "Scalable cloud setup, automated CI/CD deployment pipelines, container orchestration, and server reliability.",
@@ -555,7 +555,7 @@ const PORTFOLIO_DATA = {
     },
     {
       "id": "cybersecurity-defense",
-      "division": "Division 05",
+      "division": "Service 05",
       "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"m9 12 2 2 4-4\"/></svg>",
       "title": "Cybersecurity & Digital Defense",
       "subtitle": "Shield digital applications, server infrastructure, and customer records with zero-trust architecture, penetration testing, and security audits.",
