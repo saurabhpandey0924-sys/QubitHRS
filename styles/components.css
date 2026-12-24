@@ -790,7 +790,7 @@
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
-.floating-chat-btn:hover {
+.floating-chat-btn:not(.qh-origin-btn):hover {
   background: #1A1E28;
   border-color: var(--border-strong);
   color: #FFFFFF;
@@ -5477,7 +5477,7 @@ body.qh-dark-page .btn-glow {
 }
 
 /* Floating Chat Button on Dark Pages */
-body.qh-dark-page #floating-chat {
+body.qh-dark-page #floating-chat:not(.qh-origin-btn) {
   background: #11141C !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow: var(--shadow-md) !important;
@@ -7203,7 +7203,27 @@ body.qh-dark-page .clean-block-desc {
   will-change: transform;
 }
 
-.qh-origin-btn.is-origin-fill > .qh-origin-fill {
+/* Keep fixed positioning and outer tooltip visibility on floating chat widget */
+.qh-origin-btn.floating-chat-btn {
+  position: fixed !important;
+  overflow: visible !important;
+  z-index: 999 !important;
+  padding: 0;
+  --ob-bg: #11141c;
+  --ob-border: rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-md);
+}
+
+.qh-origin-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.qh-origin-btn.is-origin-fill .qh-origin-fill {
   transform: translate(-50%, -50%) scale(1);
 }
 
@@ -7212,10 +7232,14 @@ body.qh-dark-page .clean-block-desc {
   border-color: var(--ob-hover-border) !important;
 }
 
-.qh-origin-btn span:not(.qh-origin-fill),
+.qh-origin-btn span:not(.qh-origin-fill):not(.qh-origin-clip):not(.chat-tooltip),
 .qh-origin-btn svg {
   color: inherit !important;
   transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qh-origin-btn .chat-tooltip {
+  color: #eef0f5 !important;
 }
 
 /* Scope Option Sublabel Inversion */

@@ -30,6 +30,7 @@
     '.service-card-cta',
     '.nav-cta-btn',
     '.btn-hero-primary',
+    '.floating-chat-btn',
     '[data-origin-button]'
   ].join(', ');
 
@@ -56,7 +57,6 @@
     '.carousel-dot',
     '.clean-3d-dot',
     '.ps-dot',
-    '.floating-chat-btn',
     '[data-origin-ignore]'
   ].join(', ');
 
@@ -80,10 +80,30 @@
   }
 
   function ensureFillLayer(el) {
+    const needsClipWrapper = el.classList.contains('floating-chat-btn') || el.getAttribute('data-origin-overflow') === 'visible';
+    let host = el;
+
+    if (needsClipWrapper) {
+      let clip = null;
+      for (let i = 0; i < el.children.length; i++) {
+        if (el.children[i].classList && el.children[i].classList.contains('qh-origin-clip')) {
+          clip = el.children[i];
+          break;
+        }
+      }
+      if (!clip) {
+        clip = document.createElement('span');
+        clip.className = 'qh-origin-clip';
+        clip.setAttribute('aria-hidden', 'true');
+        el.insertBefore(clip, el.firstChild);
+      }
+      host = clip;
+    }
+
     let fill = null;
-    for (let i = 0; i < el.children.length; i++) {
-      if (el.children[i].classList && el.children[i].classList.contains('qh-origin-fill')) {
-        fill = el.children[i];
+    for (let i = 0; i < host.children.length; i++) {
+      if (host.children[i].classList && host.children[i].classList.contains('qh-origin-fill')) {
+        fill = host.children[i];
         break;
       }
     }
@@ -91,7 +111,7 @@
       fill = document.createElement('span');
       fill.className = 'qh-origin-fill';
       fill.setAttribute('aria-hidden', 'true');
-      el.insertBefore(fill, el.firstChild);
+      host.insertBefore(fill, host.firstChild);
     }
     return fill;
   }
