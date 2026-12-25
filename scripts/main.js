@@ -387,7 +387,7 @@ function renderIndustries(industries) {
     <div class="luxury-accordion-stage" id="luxury-accordion">
       ${validIndustries.map((ind, idx) => `
         <div class="luxury-panel ${idx === 0 ? 'active' : ''}" data-industry="${ind.category || ind.id || 'all'}" style="--l-accent: ${ind.accentColor || '#FFFFFF'};">
-          <div class="luxury-panel-bg" style="background-image: url('${ind.image || 'assets/images/project-fintech.jpg'}');"></div>
+          ${ind.image ? `<div class="luxury-panel-bg" style="background-image: url('${ind.image}');"></div>` : ''}
           <div class="luxury-collapsed-title">${ind.num || '0' + (idx + 1)} / ${ind.badge ? ind.badge.split('&')[0].trim().toUpperCase() : 'INDUSTRY'}</div>
           <div class="luxury-content">
             <span class="luxury-badge">${ind.badge || 'Enterprise'}</span>

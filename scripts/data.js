@@ -152,7 +152,7 @@ const PORTFOLIO_DATA = {
       glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Omnichannel Retail & Cloud POS Ecosystems",
       desc: "Unified cloud POS, live multi-store inventory synchronization, customer loyalty programs, and automated barcode checkout.",
-      image: "assets/images/project-ecommerce.jpg",
+      image: "",
       metricsList: [
         { value: "<1s", label: "Inventory Sync" },
         { value: "Multi-Store", label: "Cloud POS" },
@@ -169,7 +169,7 @@ const PORTFOLIO_DATA = {
       glowColor: "rgba(59, 130, 246, 0.25)",
       title: "HIPAA Telehealth & Encrypted Medical Portals",
       desc: "End-to-end encrypted telemedicine platforms, automated doctor scheduling, WebRTC live video consultations, and HL7/FHIR health sync.",
-      image: "assets/images/project-cybersecurity.jpg",
+      image: "",
       metricsList: [
         { value: "WebRTC", label: "HD Consults" },
         { value: "E2EE", label: "Encrypted Vault" },
@@ -186,7 +186,7 @@ const PORTFOLIO_DATA = {
       glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Interactive Classrooms & Scalable LMS Platforms",
       desc: "Scalable video streaming architectures, interactive browser code playgrounds, proctored examinations, and verifiable certificates.",
-      image: "assets/images/project-ai.jpg",
+      image: "",
       metricsList: [
         { value: "Adaptive", label: "HLS Streaming" },
         { value: "Live", label: "Code Sandboxes" },
@@ -203,7 +203,7 @@ const PORTFOLIO_DATA = {
       glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Smart Kitchen KDS & Digital Tabletop Ordering",
       desc: "QR-based digital tabletop ordering, real-time Kitchen Display Systems (KDS), automated aggregator sync, and table reservation engines.",
-      image: "assets/images/project-ecommerce.jpg",
+      image: "",
       metricsList: [
         { value: "Real-Time", label: "Kitchen KDS" },
         { value: "QR Order", label: "Tabletop UX" },
@@ -220,7 +220,7 @@ const PORTFOLIO_DATA = {
       glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Smart Factory ERP & Supply Chain Telemetry",
       desc: "IoT machine telemetry monitoring, predictive equipment maintenance, automated bill-of-materials (BOM), and raw material inventory forecasting.",
-      image: "assets/images/project-api.jpg",
+      image: "",
       metricsList: [
         { value: "MQTT / Edge", label: "Telemetry" },
         { value: "Predictive", label: "Maintenance" },
@@ -237,7 +237,7 @@ const PORTFOLIO_DATA = {
       glowColor: "rgba(59, 130, 246, 0.25)",
       title: "High-Frequency Trading & Payment Gateways",
       desc: "Sub-50ms trading terminals, multi-currency ledger reconciliation, PCI-DSS ready checkout flows, and algorithmic fraud protection.",
-      image: "assets/images/project-fintech.jpg",
+      image: "",
       metricsList: [
         { value: "<100ms", label: "API Routing" },
         { value: "Audit-Trail", label: "Ledger Core" },
@@ -254,7 +254,7 @@ const PORTFOLIO_DATA = {
       glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Rapid MVP & Scalable Multi-Tenant Platforms",
       desc: "Production-ready web apps shipped in milestone sprints with multi-tenant databases, Stripe subscription billing, and operational analytics.",
-      image: "assets/images/project-ai.jpg",
+      image: "",
       metricsList: [
         { value: "2-4 Wks", label: "MVP Sprints" },
         { value: "Multi-Tenant", label: "SaaS Core" },
@@ -271,7 +271,7 @@ const PORTFOLIO_DATA = {
       glowColor: "rgba(59, 130, 246, 0.25)",
       title: "Low-Latency Headless Commerce & Flash Sales",
       desc: "Fast headless storefronts built to improve checkout conversion rates, sync multi-warehouse inventory across marketplaces, and handle traffic spikes cleanly.",
-      image: "assets/images/project-ecommerce.jpg",
+      image: "",
       metricsList: [
         { value: "<1.2s", label: "Edge Storefront" },
         { value: "SSR", label: "SEO Architecture" },
