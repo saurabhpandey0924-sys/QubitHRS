@@ -773,23 +773,23 @@
   const PROCESS_MEDIA_MAP = {
     'data-analytics': {
       video: 'assets/videos/division-05-api-integration.mp4',
-      poster: 'assets/images/division-01-analytics-hero.jpg',
+      poster: 'assets/images/poster-data.jpg',
     },
     'ai-automation': {
       video: 'assets/videos/division-03-ai-automation.mp4',
-      poster: 'assets/images/project-ai.jpg',
+      poster: 'assets/images/poster-ai.jpg',
     },
     'software-web': {
       video: 'assets/videos/division-01-web-dev.mp4',
-      poster: 'assets/images/project-fintech.jpg',
+      poster: 'assets/images/poster-web.jpg',
     },
     'cloud-devops': {
       video: 'assets/videos/division-02-saas-cloud.mp4',
-      poster: 'assets/images/project-api.jpg',
+      poster: 'assets/images/poster-cloud.jpg',
     },
     'cybersecurity-defense': {
       video: 'assets/videos/division-06-cybersecurity.mp4',
-      poster: 'assets/images/project-cybersecurity.jpg',
+      poster: 'assets/images/poster-cyber.jpg',
     },
   };
 
@@ -1252,7 +1252,7 @@
                   loop
                   playsinline
                   autoplay
-                  preload="metadata"
+                  preload="none"
                   disablepictureinpicture
                   disableremoteplayback
                   poster="${escapeHtml(processPoster)}"
@@ -1313,7 +1313,7 @@
              SECTION 10: CTA (Final Contact & Project Kickoff)
              ======================================================== -->
         <section class="clean-cta-box" id="service-cta">
-          <video class="clean-cta-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+          <video class="clean-cta-video" muted loop playsinline preload="none" poster="assets/images/poster-cta.jpg" aria-hidden="true"
             disablepictureinpicture disableremoteplayback>
             <source src="assets/videos/cta-builders-stage.mp4" type="video/mp4">
           </video>
@@ -1436,6 +1436,7 @@
     const safePlay = () => {
       vid.muted = true;
       vid.defaultMuted = true;
+      if (vid.preload !== 'auto') vid.preload = 'auto';
       const p = vid.play();
       if (p !== undefined) {
         p.catch(() => {
@@ -1451,7 +1452,7 @@
         if (!entry) return;
         if (entry.isIntersecting) safePlay();
         else vid.pause();
-      }, { threshold: 0.1 });
+      }, { rootMargin: '350px 0px', threshold: 0.05 });
       io.observe(ctaBox);
     } else {
       safePlay();
@@ -2440,14 +2441,24 @@
       if (!e) return;
       live = e.isIntersecting;
       if (mediaVideo) {
+        mediaVideo.muted = true;
+        mediaVideo.defaultMuted = true;
         if (live && !reduce) {
-          mediaVideo.play().catch(() => { });
+          if (mediaVideo.preload !== 'auto') mediaVideo.preload = 'auto';
+          const p = mediaVideo.play();
+          if (p !== undefined) {
+            p.catch(() => {
+              mediaVideo.addEventListener('canplay', () => {
+                if (live && !reduce) mediaVideo.play().catch(() => { });
+              }, { once: true });
+            });
+          }
         } else {
           mediaVideo.pause();
         }
       }
       if (live) requestUpdate();
-    });
+    }, { rootMargin: '300px 0px', threshold: 0.01 });
     io.observe(section);
 
     let ro = null;

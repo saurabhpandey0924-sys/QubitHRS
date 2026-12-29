@@ -28,8 +28,9 @@
   <link rel="alternate icon" type="image/png" href="favicon.png">
 
   <!-- Stylesheets -->
+  <link rel="preload" as="image" href="assets/images/poster-prisma.jpg">
   <link rel="stylesheet" href="styles/main.css?v=37">
-  <link rel="stylesheet" href="styles/components.css?v=56">
+  <link rel="stylesheet" href="styles/components.css?v=57">
   <link rel="stylesheet" href="styles/responsive.css?v=39">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"ContactPage","name":"Contact QUBITHRS Technology Solutions","url":"https://qubithrs.com/contact.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is your typical project timeline?","acceptedAnswer":{"@type":"Answer","text":"Projects are structured into milestone-based sprints with weekly walkthroughs and clear review deliverables agreed upon during discovery."}},{"@type":"Question","name":"How is intellectual property handled?","acceptedAnswer":{"@type":"Answer","text":"Upon final milestone payment under an executed agreement, custom-authored source code, repositories, and deliverables transfer to the client."}},{"@type":"Question","name":"How fast do you respond to project inquiries?","acceptedAnswer":{"@type":"Answer","text":"Our solutions engineering team reviews and responds to all inquiries within 24 hours."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://qubithrs.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://qubithrs.com/contact.html"}]}]}
@@ -39,7 +40,7 @@
   <!-- PrismaHero Ambient Website Background -->
   <div class="qh-prisma-backdrop" aria-hidden="true">
     <video class="qh-prisma-video" autoplay muted loop playsinline preload="auto"
-      disablepictureinpicture disableremoteplayback>
+      disablepictureinpicture disableremoteplayback poster="assets/images/poster-prisma.jpg">
       <source src="assets/videos/prisma-ambient-bg.mp4" type="video/mp4">
     </video>
     <div class="qh-prisma-noise"></div>
@@ -307,8 +308,8 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <video class="qh-footer-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
-      disablepictureinpicture disableremoteplayback>
+    <video class="qh-footer-video" autoplay muted loop playsinline preload="none" aria-hidden="true"
+      disablepictureinpicture disableremoteplayback poster="assets/images/poster-footer.jpg">
       <source src="assets/videos/footer-editorial-crowd.mp4" type="video/mp4">
     </video>
     <div class="qh-footer-scrim" aria-hidden="true"></div>
@@ -413,6 +414,6 @@
   <script src="scripts/liquid-accordion.js?v=1"></script>
   <script src="scripts/origin-button.js?v=2"></script>
   <script src="scripts/fuzzy-critter-footer.js?v=1"></script>
-  <script src="scripts/main.js?v=43"></script>
+  <script src="scripts/main.js?v=44"></script>
 </body>
 </html>

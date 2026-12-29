@@ -2145,10 +2145,11 @@ body.drawer-open .qh-hamburger-btn {
   height: 100%;
   object-fit: cover;
   object-position: center 78%;
-  opacity: 0.42;
-  filter: contrast(1.06) brightness(0.84);
+  opacity: 0.40;
   z-index: 0;
   pointer-events: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .qh-footer-scrim {
@@ -4356,22 +4357,22 @@ html:has(.qh-slide) {
   object-position: center;
   z-index: 1;
   pointer-events: none;
-  filter: brightness(0.84) contrast(1.06);
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .qh-hero-slide .qh-slide-bg {
   opacity: 1;
-  filter: brightness(0.86) contrast(1.08);
 }
 
 .qh-slide-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
-      rgba(7, 8, 13, 0.34) 0%,
-      rgba(11, 13, 20, 0.12) 38%,
+      rgba(7, 8, 13, 0.36) 0%,
+      rgba(11, 13, 20, 0.22) 38%,
       rgba(11, 13, 20, 0.62) 72%,
-      rgba(11, 13, 20, 0.92) 100%);
+      rgba(11, 13, 20, 0.90) 100%);
   z-index: 2;
   pointer-events: none;
 }
@@ -5700,9 +5701,8 @@ body.qh-dark-page .mission-vision-simple-grid .mv-statement {
     object-fit: cover !important;
     object-position: center 28% !important;
     opacity: 1 !important;
-    transform: none !important;
+    transform: translateZ(0) !important;
     transition: none !important;
-    filter: brightness(0.88) contrast(1.06) !important;
   }
 
   /* Balanced gradient: upper viewport keeps video crisp, bottom guarantees text contrast */
@@ -6787,7 +6787,7 @@ body.qh-dark-page .advantage-summary-banner {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #07080D;
+  background: #07080D url("../assets/images/poster-prisma.jpg") center 42% / cover no-repeat;
 }
 
 .qh-prisma-video {
@@ -6797,11 +6797,8 @@ body.qh-dark-page .advantage-summary-banner {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  filter: brightness(0.76) contrast(1.06);
-}
-
-body.qh-cinema-theme .qh-prisma-video {
-  filter: brightness(0.86) contrast(1.08);
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .qh-prisma-noise {

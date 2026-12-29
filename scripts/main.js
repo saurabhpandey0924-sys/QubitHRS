@@ -1433,14 +1433,16 @@ function initScrollAnimations() {
   // Also observe skill columns directly
   document.querySelectorAll('.skills-column').forEach(el => observer.observe(el));
 
-  // Defensively ensure background slide, footer, and global Prisma videos play smoothly on desktop & mobile
-  const slideVideos = document.querySelectorAll('video.qh-slide-bg, video.qh-footer-video, video.qh-prisma-video');
+  // Defensively ensure background slide, footer, and global Prisma videos play smoothly without lag or black frames
+  const slideVideos = document.querySelectorAll('video.qh-slide-bg, video.qh-footer-video');
+  const prismaVideos = document.querySelectorAll('video.qh-prisma-video');
+  const allBgVideos = document.querySelectorAll('video.qh-slide-bg, video.qh-footer-video, video.qh-prisma-video');
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveDataEnabled = Boolean(navigator.connection && navigator.connection.saveData);
 
-  if (slideVideos.length > 0) {
-    // 1. Force audio muted state on JavaScript property level for iOS Safari & Android WebKit
-    slideVideos.forEach(vid => {
+  if (allBgVideos.length > 0) {
+    // 1. Force audio muted + inline flags at JS property level for iOS Safari & Android WebKit
+    allBgVideos.forEach(vid => {
       vid.muted = true;
       vid.defaultMuted = true;
       vid.setAttribute('playsinline', 'true');
@@ -1451,65 +1453,144 @@ function initScrollAnimations() {
       }
     });
 
-    // 2. Skip all playback triggers when reduced-motion or save-data is active
+    // 2. Skip playback scheduling when reduced-motion or save-data is active
     if (!prefersReducedMotion && !saveDataEnabled) {
-      const safePlay = (vid) => {
+      const primeVideo = (vid) => {
         if (!vid) return;
-        vid.muted = true;
-        vid.defaultMuted = true;
-        if (vid.preload === 'none') {
+        if (vid.preload !== 'auto') {
           vid.preload = 'auto';
         }
-        const p = vid.play();
-        if (p !== undefined) {
-          p.catch(() => {
-            vid.addEventListener('canplay', () => {
-              vid.play().catch(() => {});
-            }, { once: true });
-          });
+        if (vid.networkState === 0 && typeof vid.load === 'function') {
+          try { vid.load(); } catch (e) { }
         }
       };
 
-      if ('IntersectionObserver' in window) {
-        const videoObserver = new IntersectionObserver((entries) => {
+      const safePlay = (vid) => {
+        if (!vid || document.hidden) return;
+        vid.muted = true;
+        vid.defaultMuted = true;
+        primeVideo(vid);
+
+        if (!vid._qhCanPlayBound) {
+          vid._qhCanPlayBound = true;
+          vid.addEventListener('canplay', () => {
+            if (vid.dataset.qhActive === '1' && vid.paused && !document.hidden) {
+              vid.play().catch(() => {});
+            }
+          });
+        }
+
+        const p = vid.play();
+        if (p !== undefined) {
+          p.catch(() => {});
+        }
+      };
+
+      const isCinemaPage = document.body.classList.contains('qh-cinema-theme');
+
+      // Manage global Prisma ambient backdrop cleanly
+      if (prismaVideos.length > 0) {
+        if (!isCinemaPage) {
+          // Inner pages keep Prisma backdrop visible continuously
+          prismaVideos.forEach(v => {
+            v.dataset.qhActive = '1';
+            safePlay(v);
+          });
+        } else if ('IntersectionObserver' in window) {
+          // On home cinema page, pause Prisma backdrop while opaque full-screen service slides cover it
+          const uncoveredTargets = [
+            document.getElementById('home'),
+            document.getElementById('closing'),
+          ].filter(Boolean);
+
+          const syncPrismaCinema = () => {
+            const anyOpen = uncoveredTargets.some(t => t.dataset.qhUncovered === '1');
+            prismaVideos.forEach(v => {
+              v.dataset.qhActive = anyOpen ? '1' : '0';
+              if (anyOpen) safePlay(v);
+              else v.pause();
+            });
+          };
+
+          if (uncoveredTargets.length > 0) {
+            const cinemaObs = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                entry.target.dataset.qhUncovered = entry.isIntersecting ? '1' : '0';
+              });
+              syncPrismaCinema();
+            }, { rootMargin: '250px 0px 250px 0px', threshold: 0.01 });
+
+            uncoveredTargets.forEach(t => {
+              const r = t.getBoundingClientRect();
+              t.dataset.qhUncovered = (r.bottom > -250 && r.top < window.innerHeight + 250) ? '1' : '0';
+              cinemaObs.observe(t);
+            });
+            syncPrismaCinema();
+          } else {
+            prismaVideos.forEach(v => {
+              v.dataset.qhActive = '1';
+              safePlay(v);
+            });
+          }
+        }
+      }
+
+      // Pre-warm nearby slide/footer videos before scroll reaches them, play strictly on-screen
+      if ('IntersectionObserver' in window && slideVideos.length > 0) {
+        const warmObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              primeVideo(entry.target);
+            }
+          });
+        }, { rootMargin: '700px 0px 700px 0px', threshold: 0.01 });
+
+        const playObserver = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             const vid = entry.target;
             if (entry.isIntersecting) {
+              vid.dataset.qhActive = '1';
               safePlay(vid);
             } else {
+              vid.dataset.qhActive = '0';
               vid.pause();
             }
           });
-        }, { threshold: 0.1 });
+        }, { rootMargin: '60px 0px 60px 0px', threshold: 0.01 });
 
         slideVideos.forEach(vid => {
-          videoObserver.observe(vid);
+          warmObserver.observe(vid);
+          playObserver.observe(vid);
+          const rect = vid.getBoundingClientRect();
+          if (rect.bottom > -60 && rect.top < window.innerHeight + 60) {
+            vid.dataset.qhActive = '1';
+            safePlay(vid);
+          } else if (rect.top < window.innerHeight + 700 && rect.bottom > -700) {
+            primeVideo(vid);
+          }
         });
       }
 
-      // 3. Immediate eager start for hero video (do not call load() if source is already bound)
-      const heroVid = document.getElementById('hero-bg-video');
-      if (heroVid) {
-        heroVid.playsInline = true;
-        if (!heroVid.currentSrc && !heroVid.src && heroVid.querySelector('source')) {
-          heroVid.src = heroVid.querySelector('source').src;
-          heroVid.load();
+      // Pause/resume cleanly when switching browser tabs
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          allBgVideos.forEach(v => v.pause());
+        } else {
+          allBgVideos.forEach(v => {
+            if (v.dataset.qhActive === '1') safePlay(v);
+          });
         }
-        safePlay(heroVid);
-      }
+      });
 
-      // 4. Mobile User-Interaction Unlock (only when motion & data-saving allow playback)
+      // Mobile interaction unlock for strict autoplay policies
       const unlockMobileVideos = () => {
-        slideVideos.forEach(v => {
+        allBgVideos.forEach(v => {
           v.muted = true;
           v.defaultMuted = true;
-          if (v.paused && v.getBoundingClientRect().top < window.innerHeight * 1.4) {
+          if (v.dataset.qhActive === '1' && v.paused) {
             safePlay(v);
           }
         });
-        window.removeEventListener('touchstart', unlockMobileVideos);
-        window.removeEventListener('scroll', unlockMobileVideos);
-        window.removeEventListener('click', unlockMobileVideos);
       };
 
       window.addEventListener('touchstart', unlockMobileVideos, { passive: true, once: true });

@@ -36,8 +36,9 @@
   <link rel="icon" type="image/png" href="favicon.png">
 
   <!-- Stylesheets -->
+  <link rel="preload" as="image" href="assets/images/poster-prisma.jpg">
   <link rel="stylesheet" href="styles/main.css?v=37">
-  <link rel="stylesheet" href="styles/components.css?v=56">
+  <link rel="stylesheet" href="styles/components.css?v=57">
   <link rel="stylesheet" href="styles/responsive.css?v=39">
 
   <!-- JSON-LD Structured Data Schema -->
@@ -91,7 +92,7 @@
   <!-- PrismaHero Ambient Website Background -->
   <div class="qh-prisma-backdrop" aria-hidden="true">
     <video class="qh-prisma-video" id="hero-bg-video" autoplay muted loop playsinline preload="auto"
-      disablepictureinpicture disableremoteplayback>
+      disablepictureinpicture disableremoteplayback poster="assets/images/poster-prisma.jpg">
       <source src="assets/videos/prisma-ambient-bg.mp4" type="video/mp4">
     </video>
     <div class="qh-prisma-noise"></div>
@@ -375,7 +376,7 @@
        ========================================================================== -->
   <section class="qh-slide" id="division-01">
     <video class="qh-slide-bg" muted loop playsinline="true" webkit-playsinline="true" preload="none"
-      disablepictureinpicture="true" disableremoteplayback="true" poster="assets/images/project-fintech.jpg"
+      disablepictureinpicture="true" disableremoteplayback="true" poster="assets/images/poster-data.jpg"
       id="division-01-bg-video">
       <source src="assets/videos/division-05-api-integration.mp4" type="video/mp4">
     </video>
@@ -404,7 +405,7 @@
        ========================================================================== -->
   <section class="qh-slide" id="division-02">
     <video class="qh-slide-bg" muted loop playsinline="true" webkit-playsinline="true" preload="none"
-      disablepictureinpicture="true" disableremoteplayback="true" poster="assets/images/project-ai.jpg"
+      disablepictureinpicture="true" disableremoteplayback="true" poster="assets/images/poster-ai.jpg"
       id="division-02-bg-video">
       <source src="assets/videos/division-03-ai-automation.mp4" type="video/mp4">
     </video>
@@ -434,7 +435,7 @@
        ========================================================================== -->
   <section class="qh-slide" id="division-03">
     <video class="qh-slide-bg" muted loop playsinline="true" webkit-playsinline="true" preload="none"
-      disablepictureinpicture="true" disableremoteplayback="true" poster="assets/images/project-ecommerce.jpg"
+      disablepictureinpicture="true" disableremoteplayback="true" poster="assets/images/poster-web.jpg"
       id="division-03-bg-video">
       <source src="assets/videos/division-01-web-dev.mp4" type="video/mp4">
     </video>
@@ -464,7 +465,7 @@
        ========================================================================== -->
   <section class="qh-slide" id="division-04">
     <video class="qh-slide-bg" muted loop playsinline="true" webkit-playsinline="true" preload="none"
-      disablepictureinpicture="true" disableremoteplayback="true" id="division-04-bg-video">
+      disablepictureinpicture="true" disableremoteplayback="true" poster="assets/images/poster-cloud.jpg" id="division-04-bg-video">
       <source src="assets/videos/division-02-saas-cloud.mp4" type="video/mp4">
     </video>
     <div class="qh-slide-overlay"></div>
@@ -492,7 +493,7 @@
        ========================================================================== -->
   <section class="qh-slide" id="division-05">
     <video class="qh-slide-bg" muted loop playsinline="true" webkit-playsinline="true" preload="none"
-      disablepictureinpicture="true" disableremoteplayback="true" poster="assets/images/project-cybersecurity.jpg"
+      disablepictureinpicture="true" disableremoteplayback="true" poster="assets/images/poster-cyber.jpg"
       id="division-05-bg-video">
       <source src="assets/videos/division-06-cybersecurity.mp4" type="video/mp4">
     </video>
@@ -565,8 +566,8 @@
        SCENE 8: MINIMALIST QH FOOTER
        ========================================================================== -->
   <footer class="footer">
-    <video class="qh-footer-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
-      disablepictureinpicture disableremoteplayback>
+    <video class="qh-footer-video" autoplay muted loop playsinline preload="none" aria-hidden="true"
+      disablepictureinpicture disableremoteplayback poster="assets/images/poster-footer.jpg">
       <source src="assets/videos/footer-editorial-crowd.mp4" type="video/mp4">
     </video>
     <div class="qh-footer-scrim" aria-hidden="true"></div>
@@ -694,7 +695,7 @@
   <script src="scripts/contact.js?v=35"></script>
   <script src="scripts/origin-button.js?v=2"></script>
   <script src="scripts/fuzzy-critter-footer.js?v=1"></script>
-  <script src="scripts/main.js?v=43"></script>
+  <script src="scripts/main.js?v=44"></script>
 </body>
 
 </html>

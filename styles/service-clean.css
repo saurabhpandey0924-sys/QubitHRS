@@ -1412,15 +1412,15 @@ body.qh-dark-page {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: brightness(0.76) saturate(1.06);
-  transform: scale(1.02);
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .htl-media-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 13, 20, 0.12) 0%, rgba(11, 13, 20, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(11, 13, 20, 0.22) 0%, rgba(11, 13, 20, 0.80) 100%);
   pointer-events: none;
 }
 
@@ -1735,6 +1735,8 @@ body.qh-dark-page {
   opacity: 0.94;
   z-index: 0;
   pointer-events: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .clean-cta-scrim {

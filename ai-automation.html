@@ -33,9 +33,10 @@
   <link rel="alternate icon" type="image/png" href="favicon.png">
 
   <!-- Stylesheets -->
+  <link rel="preload" as="image" href="assets/images/poster-prisma.jpg">
   <link rel="stylesheet" href="styles/main.css?v=37">
-  <link rel="stylesheet" href="styles/components.css?v=56">
-  <link rel="stylesheet" href="styles/service-clean.css?v=20">
+  <link rel="stylesheet" href="styles/components.css?v=57">
+  <link rel="stylesheet" href="styles/service-clean.css?v=21">
   <link rel="stylesheet" href="styles/responsive.css?v=39">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"Service","name":"AI & Intelligent Automation","provider":{"@type":"Organization","name":"QUBITHRS Technology Solutions","url":"https://qubithrs.com"},"url":"https://qubithrs.com/ai-automation.html","areaServed":"Worldwide"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://qubithrs.com/"},{"@type":"ListItem","position":2,"name":"AI & Intelligent Automation","item":"https://qubithrs.com/ai-automation.html"}]}]}
@@ -46,7 +47,7 @@
   <!-- PrismaHero Ambient Website Background -->
   <div class="qh-prisma-backdrop" aria-hidden="true">
     <video class="qh-prisma-video" autoplay muted loop playsinline preload="auto"
-      disablepictureinpicture disableremoteplayback>
+      disablepictureinpicture disableremoteplayback poster="assets/images/poster-prisma.jpg">
       <source src="assets/videos/prisma-ambient-bg.mp4" type="video/mp4">
     </video>
     <div class="qh-prisma-noise"></div>
@@ -166,13 +167,13 @@
 
   <!-- MAIN SERVICE CONTENT -->
   <main id="service-detail-container" data-division="ai-automation">
-    <!-- Rendered dynamically by scripts/service-detail-clean.js?v=60 -->
+    <!-- Rendered dynamically by scripts/service-detail-clean.js?v=61 -->
   </main>
 
   <!-- FOOTER -->
   <footer class="footer">
-    <video class="qh-footer-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
-      disablepictureinpicture disableremoteplayback>
+    <video class="qh-footer-video" autoplay muted loop playsinline preload="none" aria-hidden="true"
+      disablepictureinpicture disableremoteplayback poster="assets/images/poster-footer.jpg">
       <source src="assets/videos/footer-editorial-crowd.mp4" type="video/mp4">
     </video>
     <div class="qh-footer-scrim" aria-hidden="true"></div>
@@ -292,12 +293,12 @@
   <script src="scripts/data.js?v=39"></script>
   <script src="scripts/liquid-accordion.js?v=1"></script>
   <script src="scripts/hero-3d-spline.js?v=2"></script>
-  <script src="scripts/service-detail-clean.js?v=60"></script>
+  <script src="scripts/service-detail-clean.js?v=61"></script>
   <script src="scripts/modal.js?v=35"></script>
   <script src="scripts/contact.js?v=35"></script>
   <script src="scripts/origin-button.js?v=2"></script>
   <script src="scripts/fuzzy-critter-footer.js?v=1"></script>
-  <script src="scripts/main.js?v=43"></script>
+  <script src="scripts/main.js?v=44"></script>
 </body>
 
 </html>
